@@ -1,0 +1,15 @@
+{
+  "path": ["app", "resources", "routes", "config"],
+  "format": ["php", "javascript", "markup", "css"],
+  "ignore": [
+    "**/vendor/**",
+    "**/node_modules/**",
+    "**/storage/**",
+    "**/*.min.js"
+  ],
+  "minLines": 5,
+  "minTokens": 50,
+  "threshold": 5,
+  "reporters": ["console"],
+  "gitignore": true
+}

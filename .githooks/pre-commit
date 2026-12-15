@@ -1,0 +1,6 @@
+#!/usr/bin/env sh
+set -e
+
+composer check
+npm run lint
+npm run build
