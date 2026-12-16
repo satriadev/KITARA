@@ -12,7 +12,6 @@ use App\Services\Profile\ProfileService;
 use App\Services\Profile\SkillChecklistService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Collection;
 use Illuminate\View\View;
 
 class ProfileController extends Controller
@@ -26,7 +25,7 @@ class ProfileController extends Controller
 
         return view('profile.edit')
             ->with('user', $user)
-            ->with('skillGroups', $isApplicant ? $checklist->grouped() : new Collection)
+            ->with('skillOptionGroups', $isApplicant ? $checklist->groupedOptions() : [])
             ->with('selectedSkillIds', $isApplicant ? $checklist->selectedIds($user) : []);
     }
 

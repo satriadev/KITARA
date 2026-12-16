@@ -42,6 +42,25 @@ class SkillChecklistService
     }
 
     /**
+     * Grouped options (skill id => name) per category, ready for a
+     * checkbox group component in the view.
+     *
+     * @return array<string, array<int, string>>
+     */
+    public function groupedOptions(): array
+    {
+        $options = [];
+
+        foreach ($this->grouped() as $category => $skills) {
+            foreach ($skills as $skill) {
+                $options[$category][$skill->id] = $skill->name;
+            }
+        }
+
+        return $options;
+    }
+
+    /**
      * @return list<int>
      */
     public function selectedIds(User $user): array

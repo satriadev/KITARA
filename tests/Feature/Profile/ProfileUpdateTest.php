@@ -108,6 +108,30 @@ it('shows grouped skills with the current selection checked on the edit page', f
         ->assertSee('checked', false);
 });
 
+it('prefills name, phone, and bio from the current user on the edit page', function () {
+    $applicant = User::factory()->applicant()->create([
+        'name' => 'Rina Kartika',
+        'phone' => '081234567890',
+        'bio' => 'Penyandang tunarungu, terbiasa administrasi data.',
+    ]);
+
+    $this->actingAs($applicant)
+        ->get(route('profile.edit'))
+        ->assertOk()
+        ->assertSee('value="Rina Kartika"', false)
+        ->assertSee('value="081234567890"', false)
+        ->assertSee('Penyandang tunarungu, terbiasa administrasi data.');
+});
+
+it('shows an empty state when no skills are available yet', function () {
+    $applicant = User::factory()->applicant()->create();
+
+    $this->actingAs($applicant)
+        ->get(route('profile.edit'))
+        ->assertOk()
+        ->assertSee('Belum ada keahlian tersedia');
+});
+
 it('redirects guests to the login page', function () {
     $this->get(route('profile.edit'))->assertRedirect(route('login'));
     $this->put(route('profile.update'), profilePayload())->assertRedirect(route('login'));
@@ -134,6 +158,18 @@ it('checklist service deduplicates submitted skill ids', function () {
     app(SkillChecklistService::class)->sync($applicant, [$skill->id, $skill->id]);
 
     expect($applicant->skills()->count())->toBe(1);
+});
+
+it('checklist service builds grouped options keyed by skill id', function () {
+    $typing = Skill::factory()->create(['name' => 'Mengetik Cepat', 'category' => 'office']);
+    $design = Skill::factory()->create(['name' => 'Desain Grafis', 'category' => 'design']);
+
+    $options = app(SkillChecklistService::class)->groupedOptions();
+
+    expect($options)->toBe([
+        'design' => [$design->id => 'Desain Grafis'],
+        'office' => [$typing->id => 'Mengetik Cepat'],
+    ]);
 });
 
 it('checklist service groups every skill by category', function () {

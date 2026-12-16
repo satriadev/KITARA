@@ -88,6 +88,24 @@ it('renders modal dialog and speak button hooks', function () {
         ->toContain('Bacakan');
 });
 
+it('prefixes checkbox group ids when one field is rendered in several groups', function () {
+    $this->withoutVite();
+    view()->share('errors', new ViewErrorBag);
+
+    $html = Blade::render(<<<'BLADE'
+        <x-ui.checkbox-group name="skills" id-prefix="skills-0" legend="Administrasi" :options="[1 => 'Excel']" />
+        <x-ui.checkbox-group name="skills" id-prefix="skills-1" legend="Desain" :options="[2 => 'Grafis']" />
+        BLADE);
+
+    expect($html)
+        ->toContain('id="skills-0"')
+        ->toContain('id="skills-1"')
+        ->toContain('id="skills-0-0"')
+        ->toContain('id="skills-1-0"')
+        ->toContain('name="skills[]"')
+        ->and(substr_count($html, 'id="skills-0"'))->toBe(1);
+});
+
 it('renders layout landmarks, language, skip link, and title', function () {
     $this->withoutVite();
 
