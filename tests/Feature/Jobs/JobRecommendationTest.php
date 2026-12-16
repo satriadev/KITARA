@@ -164,6 +164,48 @@ it('shows the scored job list and detail to applicants over HTTP', function () {
         ->assertSee('Kecocokan 100%');
 });
 
+it('shows matched, missing skills, accommodations, and filters over HTTP', function () {
+    $employer = User::factory()->employer()->create();
+    $applicant = User::factory()->applicant()->create();
+    $excel = Skill::factory()->create(['name' => 'Microsoft Excel']);
+    $canva = Skill::factory()->create(['name' => 'Canva']);
+    $wheelchair = Accommodation::factory()->create(['name' => 'Akses Kursi Roda']);
+    $applicant->skills()->attach($excel);
+
+    $matching = approvedJobWithSkills($employer, [$excel], [$canva], [
+        'title' => 'Staf Administrasi',
+        'work_type' => WorkType::Remote->value,
+    ]);
+    $matching->accommodations()->attach($wheelchair);
+
+    approvedJobWithSkills($employer, [$canva], [], [
+        'title' => 'Desainer Tidak Cocok',
+        'work_type' => WorkType::Onsite->value,
+    ]);
+
+    $this->actingAs($applicant)
+        ->get(route('jobs.index', ['q' => 'administrasi', 'work_type' => 'remote', 'accommodations' => [$wheelchair->id]]))
+        ->assertOk()
+        ->assertSee('Staf Administrasi')
+        ->assertSee('Microsoft Excel')
+        ->assertSee('Canva')
+        ->assertSee('Akses Kursi Roda')
+        ->assertDontSee('Desainer Tidak Cocok');
+
+    $this->actingAs($applicant)
+        ->get(route('jobs.index', ['only_matched' => '0']))
+        ->assertOk()
+        ->assertSee('Desainer Tidak Cocok')
+        ->assertSee('Kecocokan 0%');
+
+    $this->actingAs($applicant)
+        ->get(route('jobs.show', $matching))
+        ->assertOk()
+        ->assertSee('Keahlian yang cocok')
+        ->assertSee('Masih kurang')
+        ->assertSee('Akomodasi yang Disediakan');
+});
+
 it('forbids pending job detail and non-applicant roles', function () {
     $employer = User::factory()->employer()->create();
     $applicant = User::factory()->applicant()->create();

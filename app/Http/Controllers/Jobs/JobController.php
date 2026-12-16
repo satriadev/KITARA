@@ -21,8 +21,11 @@ class JobController extends Controller
         $user = $request->user();
         abort_if($user === null, 401);
 
+        $filter = $this->filterFrom($request);
+
         return view('jobs.index')
-            ->with('scoredJobs', $recommendations->forApplicant($user, $this->filterFrom($request)))
+            ->with('scoredJobs', $recommendations->forApplicant($user, $filter))
+            ->with('filter', $filter)
             ->with('workTypes', WorkType::options())
             ->with('accommodationOptions', $jobs->accommodationOptions());
     }

@@ -26,6 +26,20 @@
     >Daftar</a>
 @endguest
 @auth
+    @if (auth()->user()?->role->value === 'applicant')
+        <a
+            href="{{ route('jobs.index') }}"
+            @if (request()->routeIs('jobs.*')) aria-current="page" @endif
+            class="inline-flex min-h-11 items-center rounded-lg px-3 font-bold text-ink hover:bg-brand-soft {{ request()->routeIs('jobs.*') ? 'bg-brand-soft text-brand' : '' }}"
+        >Lowongan</a>
+    @endif
+    @if (auth()->user()?->role->value === 'employer')
+        <a
+            href="{{ route('employer.jobs.index') }}"
+            @if (request()->routeIs('employer.jobs.*')) aria-current="page" @endif
+            class="inline-flex min-h-11 items-center rounded-lg px-3 font-bold text-ink hover:bg-brand-soft {{ request()->routeIs('employer.jobs.*') ? 'bg-brand-soft text-brand' : '' }}"
+        >Lowongan Saya</a>
+    @endif
     @if (auth()->user()?->role->value === 'admin')
         <a
             href="{{ route('admin.dashboard') }}"
