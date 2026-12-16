@@ -10,6 +10,8 @@ use Illuminate\View\Component;
 
 class Field extends Component
 {
+    public string $inputId;
+
     public ?string $hintId;
 
     public string $errorId;
@@ -20,9 +22,11 @@ class Field extends Component
         public string $name,
         public string $label,
         public ?string $hint = null,
+        ?string $id = null,
     ) {
-        $this->hintId = $hint !== null && $hint !== '' ? $name.'-hint' : null;
-        $this->errorId = $name.'-error';
+        $this->inputId = $id ?? $name;
+        $this->hintId = $hint !== null && $hint !== '' ? $this->inputId.'-hint' : null;
+        $this->errorId = $this->inputId.'-error';
         $errors = app('view')->shared('errors') ?? session('errors');
         $this->error = $errors instanceof ViewErrorBag ? $errors->first($name) : null;
     }

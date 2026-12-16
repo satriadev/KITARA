@@ -88,6 +88,70 @@ it('renders modal dialog and speak button hooks', function () {
         ->toContain('Bacakan');
 });
 
+it('prefixes checkbox group ids when one field is rendered in several groups', function () {
+    $this->withoutVite();
+    view()->share('errors', new ViewErrorBag);
+
+    $html = Blade::render(<<<'BLADE'
+        <x-ui.checkbox-group name="skills" id-prefix="skills-0" legend="Administrasi" :options="[1 => 'Excel']" />
+        <x-ui.checkbox-group name="skills" id-prefix="skills-1" legend="Desain" :options="[2 => 'Grafis']" />
+        BLADE);
+
+    expect($html)
+        ->toContain('id="skills-0"')
+        ->toContain('id="skills-1"')
+        ->toContain('id="skills-0-0"')
+        ->toContain('id="skills-1-0"')
+        ->toContain('name="skills[]"')
+        ->and(substr_count($html, 'id="skills-0"'))->toBe(1);
+});
+
+it('renders an accessible admin table with scoped column headers', function () {
+    $this->withoutVite();
+    view()->share('errors', new ViewErrorBag);
+
+    $html = Blade::render(<<<'BLADE'
+        <x-ui.table caption="Jumlah pengguna" :columns="['Peran', 'Jumlah']">
+            <tr><td>Pelamar</td><td>3</td></tr>
+        </x-ui.table>
+        BLADE);
+
+    expect($html)
+        ->toContain('<caption class="sr-only">Jumlah pengguna</caption>')
+        ->toContain('<th scope="col"')
+        ->toContain('Peran')
+        ->toContain('<td>Pelamar</td>');
+});
+
+it('renders a GET filter bar as a search form', function () {
+    $this->withoutVite();
+    view()->share('errors', new ViewErrorBag);
+
+    $html = Blade::render(<<<'BLADE'
+        <x-form.filter-bar action="/admin/contoh" label="Cari lowongan" />
+        BLADE);
+
+    expect($html)
+        ->toContain('role="search"')
+        ->toContain('aria-label="Cari lowongan"')
+        ->toContain('action="/admin/contoh"')
+        ->toContain('Terapkan Filter');
+});
+
+it('renders the admin layout with labelled admin navigation', function () {
+    $this->withoutVite();
+
+    $html = Blade::render('<x-layout.admin title="Panel"><h1>Panel</h1></x-layout.admin>');
+
+    expect($html)
+        ->toContain('lang="id"')
+        ->toContain('<title>Panel — KITARA</title>')
+        ->toContain('href="#main-content"')
+        ->toContain('<nav aria-label="Administrasi"')
+        ->toContain('Panel Admin')
+        ->toContain('<main id="main-content"');
+});
+
 it('renders layout landmarks, language, skip link, and title', function () {
     $this->withoutVite();
 
@@ -100,5 +164,7 @@ it('renders layout landmarks, language, skip link, and title', function () {
         ->toContain('<header')
         ->toContain('<nav aria-label="Utama"')
         ->toContain('<main id="main-content"')
-        ->toContain('<footer');
+        ->toContain('<footer')
+        ->toContain('images/brand/logo_txt_right.svg')
+        ->toContain('images/brand/logo_white.svg');
 });

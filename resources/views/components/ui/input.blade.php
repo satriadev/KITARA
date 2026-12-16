@@ -1,5 +1,6 @@
 @props([
     'name',
+    'id' => null,
     'type' => 'text',
     'value' => null,
     'autocomplete' => null,
@@ -8,7 +9,7 @@
 ])
 @aware(['hintId' => null, 'errorId' => null, 'error' => null])
 <input
-    id="{{ $name }}"
+    id="{{ $id ?? $name }}"
     name="{{ $name }}"
     type="{{ $type }}"
     value="{{ $type === 'password' ? '' : old($name, $value ?? '') }}"
