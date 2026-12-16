@@ -33,6 +33,11 @@
             class="inline-flex min-h-11 items-center rounded-lg px-3 font-bold text-warning-ink hover:bg-brand-soft"
         >Verifikasi OTP</a>
     @endif
+    <a
+        href="{{ route('profile.edit') }}"
+        @if (request()->routeIs('profile.edit')) aria-current="page" @endif
+        class="inline-flex min-h-11 items-center rounded-lg px-3 font-bold text-ink hover:bg-brand-soft {{ request()->routeIs('profile.edit') ? 'bg-brand-soft text-brand' : '' }}"
+    >Profil</a>
     <form method="post" action="{{ route('logout') }}">
         @csrf
         <button

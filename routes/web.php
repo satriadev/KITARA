@@ -11,6 +11,7 @@ Route::get('/', function () {
 });
 
 require __DIR__.'/auth.php';
+require __DIR__.'/profile.php';
 
 if (app()->isLocal()) {
     Route::get('/styleguide', function () {
