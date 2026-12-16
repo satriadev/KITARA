@@ -73,7 +73,7 @@ Perbarui status setiap selesai (command `/done T-xx`). Gunakan `/next-task S` at
 
 | ID | Tugas | Pemilik | Bergantung | Status |
 |---|---|---|---|---|
-| T-33 | Seeder demo realistis; `migrate:fresh --seed` < 30 detik | S | T-26 | TODO |
+| T-landing | Landing page utama (hero, tiga CTA peran, statistik cepat) | S | - | DONE |
 | T-34 | Penyapuan refaktor: jalankan `/review` per domain, perbaiki temuan, ukur metrik (JSCPD, PHPMD) | S+P | T-32 | TODO |
 | T-35 | README final: versi, instalasi, akun demo, perintah, arsitektur singkat, cara tes | P | T-33 | TODO |
 | T-36 | Bedah kode silang: masing-masing menjelaskan 3 file acak ke rekan; rapikan nama yang membingungkan; tag `sprint-1` | S+P | T-34 | TODO |
