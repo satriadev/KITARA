@@ -94,7 +94,7 @@ Alur satu arah: `routes` -> middleware -> `FormRequest` -> `Controller` -> `Serv
 6. Jangan push, jangan menambah dependensi, dan jangan mengubah file di luar lingkup tugas **tanpa bertanya**.
 
 Dependensi yang sudah disetujui: `pestphp/pest`, `pest-plugin-laravel`, `pest-plugin-arch`, `larastan/larastan`,
-`phpmd/phpmd`, `laravel/pint`, `laravel/boost` (dev); `alpinejs`, `eslint`, `@eslint/js`, `globals`, `prettier`, `jscpd` (npm).
+`phpmd/phpmd`, `laravel/pint`, `laravel/boost` (dev); `blade-ui-kit/blade-heroicons` (runtime); `alpinejs`, `eslint`, `@eslint/js`, `globals`, `prettier`, `jscpd`, `@fontsource/atkinson-hyperlegible` (npm).
 Selain itu: tanya dulu.
 
 ## Dokumen rujukan

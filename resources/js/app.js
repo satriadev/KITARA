@@ -1,4 +1,10 @@
 import Alpine from 'alpinejs';
+import './alpine/accessibilityPanel';
+import './alpine/autoFocus';
+import './alpine/charCount';
+import './alpine/dropdown';
+import './alpine/modal';
+import './alpine/speech';
 
 window.Alpine = Alpine;
 
