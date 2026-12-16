@@ -100,5 +100,7 @@ it('renders layout landmarks, language, skip link, and title', function () {
         ->toContain('<header')
         ->toContain('<nav aria-label="Utama"')
         ->toContain('<main id="main-content"')
-        ->toContain('<footer');
+        ->toContain('<footer')
+        ->toContain('images/brand/logo_txt_right.svg')
+        ->toContain('images/brand/logo_white.svg');
 });
