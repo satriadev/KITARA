@@ -1,5 +1,5 @@
 <div class="flex flex-col gap-1">
-    <label for="{{ $name }}" class="font-bold text-ink">{{ $label }}</label>
+    <label for="{{ $inputId }}" class="font-bold text-ink">{{ $label }}</label>
 
     @if ($hintId)
         <p id="{{ $hintId }}" class="text-sm text-ink-muted">{{ $hint }}</p>

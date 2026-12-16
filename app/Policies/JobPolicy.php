@@ -32,4 +32,10 @@ class JobPolicy
     {
         return $job->employer_id === $user->id;
     }
+
+    public function moderate(User $user, Job $job): bool
+    {
+        return $user->role === Role::Admin
+            && $job->status === JobStatus::Pending;
+    }
 }

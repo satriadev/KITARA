@@ -4,34 +4,7 @@
 ])
 <!DOCTYPE html>
 <html lang="id" data-text-size="md" data-contrast="normal">
-    <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        @if ($description)
-            <meta name="description" content="{{ $description }}">
-        @endif
-        <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
-
-        <title>{{ $title ? $title.' — KITARA' : 'KITARA' }}</title>
-
-        <script>
-            (() => {
-                try {
-                    const size = localStorage.getItem('kitara-text-size');
-                    if (['md', 'lg', 'xl'].includes(size)) {
-                        document.documentElement.dataset.textSize = size;
-                    }
-                    if (localStorage.getItem('kitara-contrast') === 'high') {
-                        document.documentElement.dataset.contrast = 'high';
-                    }
-                } catch {
-                    // Preferences are optional; defaults already set above.
-                }
-            })();
-        </script>
-
-        @vite(['resources/css/app.css', 'resources/js/app.js'])
-    </head>
+    <x-layout.head :title="$title" :description="$description" />
     <body {{ $attributes->merge(['class' => 'flex min-h-screen flex-col bg-surface font-sans text-ink antialiased']) }}>
         <x-a11y.skip-link />
 
@@ -69,22 +42,7 @@
             </div>
         </header>
 
-        @if (session('success') || session('status') || session('error') || session('warning'))
-            <div class="mx-auto w-full max-w-6xl space-y-3 px-4 pt-4">
-                @if (session('success'))
-                    <x-ui.alert variant="success" title="Berhasil">{{ session('success') }}</x-ui.alert>
-                @endif
-                @if (session('status'))
-                    <x-ui.alert variant="success" title="Berhasil">{{ session('status') }}</x-ui.alert>
-                @endif
-                @if (session('warning'))
-                    <x-ui.alert variant="warning" title="Perhatian">{{ session('warning') }}</x-ui.alert>
-                @endif
-                @if (session('error'))
-                    <x-ui.alert variant="danger" title="Terjadi kesalahan">{{ session('error') }}</x-ui.alert>
-                @endif
-            </div>
-        @endif
+        <x-layout.flash-messages />
 
         <main id="main-content" tabindex="-1" class="mx-auto w-full max-w-6xl flex-1 px-4 py-8">
             {{ $slot }}
