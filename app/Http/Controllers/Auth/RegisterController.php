@@ -11,6 +11,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Auth\RegisterRequest;
 use App\Services\Auth\RegistrationService;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Support\Facades\Auth;
 
 class RegisterController extends Controller
 {
@@ -19,7 +20,7 @@ class RegisterController extends Controller
         $validated = $request->validated();
         $disabilityType = $validated['disability_type'] ?? null;
 
-        $registrationService->register(new RegistrationData(
+        $user = $registrationService->register(new RegistrationData(
             name: $validated['name'],
             email: $validated['email'],
             password: $validated['password'],
@@ -29,6 +30,10 @@ class RegisterController extends Controller
                 : DisabilityType::from($disabilityType),
         ));
 
-        return redirect('/')->with('success', 'Registrasi berhasil. Silakan verifikasi kode OTP yang dikirim ke email Anda.');
+        Auth::login($user);
+        $request->session()->regenerate();
+
+        return redirect()->route('otp.notice')
+            ->with('success', 'Registrasi berhasil. Silakan verifikasi kode OTP yang dikirim ke email Anda.');
     }
 }

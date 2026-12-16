@@ -6,25 +6,10 @@ namespace App\Http\Requests\Auth;
 
 use App\Enums\DisabilityType;
 use App\Enums\Role;
-use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
-class RegisterRequest extends FormRequest
+class RegisterRequest extends AuthRequest
 {
-    public function authorize(): bool
-    {
-        return true;
-    }
-
-    protected function prepareForValidation(): void
-    {
-        $email = $this->input('email');
-
-        if (is_string($email)) {
-            $this->merge(['email' => mb_strtolower(trim($email))]);
-        }
-    }
-
     /**
      * @return array<string, mixed>
      */
@@ -54,12 +39,9 @@ class RegisterRequest extends FormRequest
      */
     public function messages(): array
     {
-        return [
+        return array_merge(parent::messages(), [
             'name.required' => 'Nama wajib diisi.',
-            'email.required' => 'Alamat email wajib diisi.',
-            'email.email' => 'Alamat email harus berupa alamat email yang benar.',
             'email.unique' => 'Alamat email sudah digunakan.',
-            'password.required' => 'Kata sandi wajib diisi.',
             'password.min' => 'Kata sandi minimal 8 karakter.',
             'password.confirmed' => 'Konfirmasi kata sandi tidak cocok.',
             'role.required' => 'Peran wajib dipilih.',
@@ -67,21 +49,6 @@ class RegisterRequest extends FormRequest
             'disability_type.required_if' => 'Jenis disabilitas wajib dipilih untuk pelamar.',
             'disability_type.prohibited_if' => 'Jenis disabilitas hanya untuk pelamar.',
             'disability_type.in' => 'Jenis disabilitas yang dipilih tidak tersedia.',
-        ];
-    }
-
-    /**
-     * @return array<string, string>
-     */
-    public function attributes(): array
-    {
-        return [
-            'name' => 'nama',
-            'email' => 'alamat email',
-            'password' => 'kata sandi',
-            'password_confirmation' => 'konfirmasi kata sandi',
-            'role' => 'peran',
-            'disability_type' => 'jenis disabilitas',
-        ];
+        ]);
     }
 }

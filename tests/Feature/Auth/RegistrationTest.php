@@ -30,11 +30,13 @@ it('registers an applicant with a disability type and a hashed password', functi
         'email' => 'RINA@kitara.test',
     ]));
 
-    $response->assertRedirect('/')
+    $response->assertRedirect(route('otp.notice'))
         ->assertSessionHasNoErrors()
         ->assertSessionHas('success');
 
     $user = User::query()->where('email', 'rina@kitara.test')->firstOrFail();
+
+    $this->assertAuthenticatedAs($user);
 
     expect($user->name)->toBe('Rina Kartika')
         ->and($user->role)->toBe(Role::Applicant)
