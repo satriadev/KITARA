@@ -26,6 +26,13 @@
     >Daftar</a>
 @endguest
 @auth
+    @if (auth()->user()?->role->value === 'admin')
+        <a
+            href="{{ route('admin.dashboard') }}"
+            @if (request()->routeIs('admin.*')) aria-current="page" @endif
+            class="inline-flex min-h-11 items-center rounded-lg px-3 font-bold text-ink hover:bg-brand-soft {{ request()->routeIs('admin.*') ? 'bg-brand-soft text-brand' : '' }}"
+        >Admin</a>
+    @endif
     @if (auth()->user()?->email_verified_at === null)
         <a
             href="{{ route('otp.notice') }}"

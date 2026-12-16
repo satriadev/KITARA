@@ -10,4 +10,14 @@ enum Role: string
     case General = 'general';
     case Employer = 'employer';
     case Admin = 'admin';
+
+    public function label(): string
+    {
+        return match ($this) {
+            self::Applicant => 'Pelamar',
+            self::General => 'Umum',
+            self::Employer => 'Pemberi Kerja',
+            self::Admin => 'Admin',
+        };
+    }
 }

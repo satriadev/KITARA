@@ -41,7 +41,7 @@ Perbarui status setiap selesai (command `/done T-xx`). Gunakan `/next-task S` at
 | T-13 | Login/logout, middleware `EnsureOtpVerified` dan `EnsureRole`, rate limit login, tes feature | S | T-11 | DONE |
 | T-14 | `SkillChecklistService::sync` + `ProfileController` + `UpdateProfileRequest` | S | T-13 | DONE |
 | T-15 | Halaman profil + checklist keahlian per kategori (view) | P | T-14 | DONE |
-| T-16 | Kerangka Admin: rute `admin.php`, middleware peran, dashboard ringkasan (F7-A1, F7-A5) | S | T-13 | TODO |
+| T-16 | Kerangka Admin: rute `admin.php`, middleware peran, dashboard ringkasan (F7-A1, F7-A5) | S | T-13 | DONE |
 | T-17 | `x-layout.admin` dan tabel/filter admin yang aksesibel | P | T-16 | TODO |
 
 ## Hari 3 (Rab 9 Des): F2 Lowongan
