@@ -67,6 +67,16 @@
             </section>
         @endif
 
+        @if (auth()->user()?->role->value === 'applicant')
+            <form method="post" action="{{ route('jobs.apply', $scoredJob->job) }}" class="space-y-3">
+                @csrf
+                <x-form.field name="message" label="Pesan lamaran (opsional)" hint="Sampaikan singkat relevansi pengalaman Anda.">
+                    <x-ui.textarea name="message" :maxlength="2000" />
+                </x-form.field>
+                <x-ui.button type="submit" variant="primary">Kirim Lamaran</x-ui.button>
+            </form>
+        @endif
+
         <p>
             <a href="{{ route('jobs.index') }}" class="font-bold text-brand underline hover:text-brand-hover">
                 Kembali ke daftar lowongan

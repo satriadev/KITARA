@@ -32,6 +32,11 @@
             @if (request()->routeIs('jobs.*')) aria-current="page" @endif
             class="inline-flex min-h-11 items-center rounded-lg px-3 font-bold text-ink hover:bg-brand-soft {{ request()->routeIs('jobs.*') ? 'bg-brand-soft text-brand' : '' }}"
         >Lowongan</a>
+        <a
+            href="{{ route('applications.index') }}"
+            @if (request()->routeIs('applications.*')) aria-current="page" @endif
+            class="inline-flex min-h-11 items-center rounded-lg px-3 font-bold text-ink hover:bg-brand-soft {{ request()->routeIs('applications.*') ? 'bg-brand-soft text-brand' : '' }}"
+        >Lamaran Saya</a>
     @endif
     @if (auth()->user()?->role->value === 'employer')
         <a

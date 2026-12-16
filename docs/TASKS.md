@@ -54,8 +54,8 @@ Perbarui status setiap selesai (command `/done T-xx`). Gunakan `/next-task S` at
 | T-21 | `MatchingService` + `config/matching.php` + DTO; salin `docs/specs/MatchingServiceTest.php.stub`; tes hijau | S | T-05 | DONE |
 | T-22 | `JobRecommendationService` + `JobController`: daftar urut kecocokan, filter akomodasi/tipe/kata kunci, paginasi | S | T-20, T-21 | DONE |
 | T-23 | View daftar dan detail lowongan: `x-job.card`, `x-job.match-badge`, filter yang bisa dipakai keyboard | P | T-22 | DONE |
-| T-24 | `ApplicationService` (apply, updateStatus, riwayat) + tes | S | T-22 | TODO |
-| T-25 | View lamaran: riwayat pelamar, daftar pelamar employer terurut kecocokan | P | T-24 | TODO |
+| T-24 | `ApplicationService` (apply, updateStatus, riwayat) + tes | S | T-22 | DONE |
+| T-25 | View lamaran: riwayat pelamar, daftar pelamar employer terurut kecocokan | P | T-24 | DONE |
 
 ## Hari 4 (Kam 10 Des): F3 Pelatihan + F6 Aksesibilitas
 
