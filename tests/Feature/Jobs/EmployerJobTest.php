@@ -186,6 +186,59 @@ it('rejects the same skill as required and optional at once', function () {
         ->assertSessionHasErrors('optional_skill_ids');
 });
 
+it('shows required and optional skill groups plus accommodations on the create form', function () {
+    $employer = User::factory()->employer()->create();
+    Skill::factory()->create(['name' => 'Microsoft Excel', 'category' => 'Administrasi']);
+    Accommodation::factory()->create(['name' => 'Akses Kursi Roda']);
+
+    $this->actingAs($employer)
+        ->get(route('employer.jobs.create'))
+        ->assertOk()
+        ->assertSee('Wajib — Administrasi')
+        ->assertSee('Pelengkap — Administrasi')
+        ->assertSee('Microsoft Excel')
+        ->assertSee('Akomodasi yang Disediakan')
+        ->assertSee('Akses Kursi Roda');
+});
+
+it('stores required and optional skills submitted from the employer form', function () {
+    $employer = User::factory()->employer()->create();
+    $required = Skill::factory()->create();
+    $optional = Skill::factory()->create();
+    $accommodation = Accommodation::factory()->create();
+
+    $this->actingAs($employer)
+        ->post(route('employer.jobs.store'), jobDataPayload([
+            'required_skill_ids' => [$required->id],
+            'optional_skill_ids' => [$optional->id],
+            'accommodation_ids' => [$accommodation->id],
+        ]))
+        ->assertRedirect(route('employer.jobs.index'))
+        ->assertSessionHasNoErrors();
+
+    $job = Job::query()->firstOrFail();
+
+    expect($job->skills()->wherePivot('type', 'required')->pluck('skills.id')->all())->toBe([$required->id])
+        ->and($job->skills()->wherePivot('type', 'optional')->pluck('skills.id')->all())->toBe([$optional->id])
+        ->and($job->accommodations()->pluck('accommodations.id')->all())->toBe([$accommodation->id]);
+});
+
+it('prefills the edit form with the current skills and accommodations checked', function () {
+    $employer = User::factory()->employer()->create();
+    $required = Skill::factory()->create(['category' => 'Administrasi']);
+    $accommodation = Accommodation::factory()->create();
+    $job = Job::factory()->create(['employer_id' => $employer->id]);
+    $job->skills()->attach($required, ['type' => SkillType::Required->value]);
+    $job->accommodations()->attach($accommodation);
+
+    $this->actingAs($employer)
+        ->get(route('employer.jobs.edit', $job))
+        ->assertOk()
+        ->assertViewHas('selectedRequiredSkillIds', [$required->id])
+        ->assertViewHas('selectedAccommodationIds', [$accommodation->id])
+        ->assertSee('checked', false);
+});
+
 it('closes an own job over HTTP', function () {
     $employer = User::factory()->employer()->create();
     $job = Job::factory()->approved()->create(['employer_id' => $employer->id]);

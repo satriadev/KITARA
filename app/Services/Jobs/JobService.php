@@ -7,15 +7,21 @@ namespace App\Services\Jobs;
 use App\Data\Jobs\JobData;
 use App\Enums\JobStatus;
 use App\Enums\SkillType;
+use App\Enums\WorkType;
 use App\Models\Accommodation;
 use App\Models\Job;
 use App\Models\User;
+use App\Services\Profile\SkillChecklistService;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\DB;
 use InvalidArgumentException;
 
 class JobService
 {
+    public function __construct(
+        private SkillChecklistService $checklist,
+    ) {}
+
     public function create(User $employer, JobData $data): Job
     {
         return DB::transaction(function () use ($employer, $data): Job {
@@ -69,6 +75,51 @@ class JobService
             ->with(['skills', 'accommodations'])
             ->latest()
             ->paginate(10);
+    }
+
+    /**
+     * Everything the employer job form needs, including the current
+     * selection split by skill type when editing an existing job.
+     *
+     * @return array{
+     *     workTypes: array<string, string>,
+     *     skillOptionGroups: array<string, array<int, string>>,
+     *     accommodationOptions: array<int, string>,
+     *     selectedRequiredSkillIds: list<int>,
+     *     selectedOptionalSkillIds: list<int>,
+     *     selectedAccommodationIds: list<int>
+     * }
+     */
+    public function formOptions(?Job $job): array
+    {
+        $job?->loadMissing(['skills', 'accommodations']);
+
+        return [
+            'workTypes' => WorkType::options(),
+            'skillOptionGroups' => $this->checklist->groupedOptions(),
+            'accommodationOptions' => $this->accommodationOptions(),
+            'selectedRequiredSkillIds' => $this->skillIdsOfType($job, SkillType::Required),
+            'selectedOptionalSkillIds' => $this->skillIdsOfType($job, SkillType::Optional),
+            'selectedAccommodationIds' => $job === null
+                ? []
+                : $job->accommodations->modelKeys(),
+        ];
+    }
+
+    /**
+     * @return list<int>
+     */
+    private function skillIdsOfType(?Job $job, SkillType $type): array
+    {
+        if ($job === null) {
+            return [];
+        }
+
+        return $job->skills()
+            ->wherePivot('type', $type->value)
+            ->pluck('skills.id')
+            ->map(fn (mixed $id): int => (int) $id)
+            ->all();
     }
 
     /**

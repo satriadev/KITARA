@@ -49,6 +49,37 @@
                     <x-ui.input name="deadline_at" type="date" :value="$job?->deadline_at?->format('Y-m-d')" />
                 </x-form.field>
 
+                <div class="space-y-4">
+                    <h2 class="font-bold text-ink">Keahlian yang Dibutuhkan</h2>
+
+                    @forelse ($skillOptionGroups as $category => $options)
+                        <x-ui.checkbox-group
+                            name="required_skill_ids"
+                            :id-prefix="'required-'.$loop->index"
+                            :legend="'Wajib — '.$category"
+                            :options="$options"
+                            :selected="$selectedRequiredSkillIds"
+                        />
+                        <x-ui.checkbox-group
+                            name="optional_skill_ids"
+                            :id-prefix="'optional-'.$loop->index"
+                            :legend="'Pelengkap — '.$category"
+                            :options="$options"
+                            :selected="$selectedOptionalSkillIds"
+                        />
+                    @empty
+                        <p class="text-sm text-ink-muted">Daftar keahlian belum tersedia.</p>
+                    @endforelse
+                </div>
+
+                <x-ui.checkbox-group
+                    name="accommodation_ids"
+                    legend="Akomodasi yang Disediakan"
+                    hint="Centang dukungan yang disediakan perusahaan untuk peran ini."
+                    :options="$accommodationOptions"
+                    :selected="$selectedAccommodationIds"
+                />
+
                 <div class="flex flex-wrap items-center gap-3 pt-2">
                     <x-ui.button type="submit" variant="primary">
                         {{ $job ? 'Simpan Perubahan' : 'Buat Lowongan' }}

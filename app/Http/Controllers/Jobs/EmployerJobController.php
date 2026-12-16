@@ -28,11 +28,9 @@ class EmployerJobController extends Controller
             ->with('jobs', $jobs->forEmployer($user));
     }
 
-    public function create(): View
+    public function create(JobService $jobs): View
     {
-        return view('employer.jobs.form')
-            ->with('job', null)
-            ->with('workTypes', WorkType::options());
+        return $this->formView(null, $jobs);
     }
 
     public function store(StoreJobRequest $request, JobService $jobs): RedirectResponse
@@ -43,13 +41,11 @@ class EmployerJobController extends Controller
             ->with('success', 'Lowongan berhasil dibuat dan menunggu moderasi.');
     }
 
-    public function edit(Request $request, Job $job): View
+    public function edit(Request $request, JobService $jobs, Job $job): View
     {
         abort_unless($request->user()?->can('update', $job) === true, 403);
 
-        return view('employer.jobs.form')
-            ->with('job', $job)
-            ->with('workTypes', WorkType::options());
+        return $this->formView($job, $jobs);
     }
 
     public function update(UpdateJobRequest $request, JobService $jobs, Job $job): RedirectResponse
@@ -68,6 +64,13 @@ class EmployerJobController extends Controller
 
         return redirect()->route('employer.jobs.index')
             ->with('success', 'Lowongan berhasil ditutup.');
+    }
+
+    private function formView(?Job $job, JobService $jobs): View
+    {
+        return view('employer.jobs.form')
+            ->with('job', $job)
+            ->with($jobs->formOptions($job));
     }
 
     /**
