@@ -1,0 +1,45 @@
+@props([
+    'mobile' => false,
+])
+<a
+    href="{{ url('/') }}"
+    @if (request()->is('/')) aria-current="page" @endif
+    class="inline-flex min-h-11 items-center rounded-lg px-3 font-bold text-ink hover:bg-brand-soft {{ request()->is('/') ? 'bg-brand-soft text-brand' : '' }}"
+>Beranda</a>
+@if (app()->isLocal())
+    <a
+        href="{{ url('/styleguide') }}"
+        @if (request()->is('styleguide')) aria-current="page" @endif
+        class="inline-flex min-h-11 items-center rounded-lg px-3 font-bold text-ink hover:bg-brand-soft {{ request()->is('styleguide') ? 'bg-brand-soft text-brand' : '' }}"
+    >Styleguide</a>
+@endif
+@guest
+    <a
+        href="{{ route('login') }}"
+        @if (request()->routeIs('login')) aria-current="page" @endif
+        class="inline-flex min-h-11 items-center rounded-lg px-3 font-bold text-ink hover:bg-brand-soft {{ request()->routeIs('login') ? 'bg-brand-soft text-brand' : '' }}"
+    >Masuk</a>
+    <a
+        href="{{ route('register') }}"
+        @if (request()->routeIs('register')) aria-current="page" @endif
+        class="inline-flex min-h-11 items-center rounded-lg px-3 font-bold text-brand hover:bg-brand-soft {{ request()->routeIs('register') ? 'bg-brand-soft' : '' }}"
+    >Daftar</a>
+@endguest
+@auth
+    @if (auth()->user()?->email_verified_at === null)
+        <a
+            href="{{ route('otp.notice') }}"
+            @if (request()->routeIs('otp.notice')) aria-current="page" @endif
+            class="inline-flex min-h-11 items-center rounded-lg px-3 font-bold text-warning-ink hover:bg-brand-soft"
+        >Verifikasi OTP</a>
+    @endif
+    <form method="post" action="{{ route('logout') }}">
+        @csrf
+        <button
+            type="submit"
+            class="inline-flex min-h-11 items-center rounded-lg px-3 font-bold text-ink hover:bg-brand-soft {{ $mobile ? 'w-full text-left' : '' }}"
+        >
+            Keluar
+        </button>
+    </form>
+@endauth

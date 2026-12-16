@@ -43,18 +43,7 @@
                 </a>
 
                 <nav aria-label="Utama" class="hidden items-center gap-1 md:flex">
-                    <a
-                        href="{{ url('/') }}"
-                        @if (request()->is('/')) aria-current="page" @endif
-                        class="inline-flex min-h-11 items-center rounded-lg px-3 font-bold text-ink hover:bg-brand-soft {{ request()->is('/') ? 'bg-brand-soft text-brand' : '' }}"
-                    >Beranda</a>
-                    @if (app()->isLocal())
-                        <a
-                            href="{{ url('/styleguide') }}"
-                            @if (request()->is('styleguide')) aria-current="page" @endif
-                            class="inline-flex min-h-11 items-center rounded-lg px-3 font-bold text-ink hover:bg-brand-soft {{ request()->is('styleguide') ? 'bg-brand-soft text-brand' : '' }}"
-                        >Styleguide</a>
-                    @endif
+                    <x-layout.nav-links />
                 </nav>
 
                 <div class="flex items-center gap-2">
@@ -76,10 +65,7 @@
 
             <div id="mobile-nav" x-show="open" x-cloak @keydown.escape.window="close()" class="border-t border-line px-4 py-2 md:hidden">
                 <nav aria-label="Navigasi seluler" class="flex flex-col">
-                    <a href="{{ url('/') }}" class="inline-flex min-h-11 items-center rounded-lg px-3 font-bold text-ink hover:bg-brand-soft">Beranda</a>
-                    @if (app()->isLocal())
-                        <a href="{{ url('/styleguide') }}" class="inline-flex min-h-11 items-center rounded-lg px-3 font-bold text-ink hover:bg-brand-soft">Styleguide</a>
-                    @endif
+                    <x-layout.nav-links :mobile="true" />
                 </nav>
             </div>
         </header>
