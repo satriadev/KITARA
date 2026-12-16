@@ -12,18 +12,26 @@ use InvalidArgumentException;
 
 class RegistrationService
 {
+    public function __construct(
+        private OtpService $otpService,
+    ) {}
+
     public function register(RegistrationData $data): User
     {
         if ($data->role === Role::Admin) {
             throw new InvalidArgumentException('Public registration cannot create an admin user.');
         }
 
-        return User::create([
+        $user = User::create([
             'name' => $data->name,
             'email' => $data->email,
             'password' => Hash::make($data->password),
             'role' => $data->role,
             'disability_type' => $data->role === Role::Applicant ? $data->disabilityType : null,
         ]);
+
+        $this->otpService->issue($user);
+
+        return $user;
     }
 }

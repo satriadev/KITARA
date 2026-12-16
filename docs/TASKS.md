@@ -36,7 +36,7 @@ Perbarui status setiap selesai (command `/done T-xx`). Gunakan `/next-task S` at
 | R-01 | Beli materai, isi dan tanda tangani surat orisinalitas, pindai PDF | S+P | - | TODO |
 | R-02 | Perbaiki typo laporan (accommodations, event_participants, F1 pemberi kerja, butir 4.5), ekspor PDF, **kirim sebelum 9 Des 23:59** | S+P | R-01 | TODO |
 | T-10 | `RegisterRequest`, `RegistrationService`, controller registrasi (pilihan peran, disability_type) | S | T-06 | DONE |
-| T-11 | `OtpService` (hash, 5 menit, 5 percobaan, throttle kirim ulang) + `OtpMail` + unit test | S | T-10 | TODO |
+| T-11 | `OtpService` (hash, 5 menit, 5 percobaan, throttle kirim ulang) + `OtpMail` + unit test | S | T-10 | DONE |
 | T-12 | Halaman auth: registrasi, login, verifikasi OTP, kirim ulang; galat aksesibel | P | T-08, T-10 | TODO |
 | T-13 | Login/logout, middleware `EnsureOtpVerified` dan `EnsureRole`, rate limit login, tes feature | S | T-11 | TODO |
 | T-14 | `SkillChecklistService::sync` + `ProfileController` + `UpdateProfileRequest` | S | T-13 | TODO |

@@ -5,9 +5,11 @@ declare(strict_types=1);
 use App\Data\Auth\RegistrationData;
 use App\Enums\DisabilityType;
 use App\Enums\Role;
+use App\Mail\OtpMail;
 use App\Models\User;
 use App\Services\Auth\RegistrationService;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Mail;
 
 function registerPayload(array $overrides = []): array
 {
@@ -22,6 +24,8 @@ function registerPayload(array $overrides = []): array
 }
 
 it('registers an applicant with a disability type and a hashed password', function () {
+    Mail::fake();
+
     $response = $this->post(route('register.store'), registerPayload([
         'email' => 'RINA@kitara.test',
     ]));
@@ -36,8 +40,11 @@ it('registers an applicant with a disability type and a hashed password', functi
         ->and($user->role)->toBe(Role::Applicant)
         ->and($user->disability_type)->toBe(DisabilityType::Deaf)
         ->and($user->email_verified_at)->toBeNull()
+        ->and($user->otpCodes()->count())->toBe(1)
         ->and(Hash::check('kata-sandi-rahasia', $user->password))->toBeTrue()
         ->and($user->password)->not->toBe('kata-sandi-rahasia');
+
+    Mail::assertSent(OtpMail::class, fn (OtpMail $mail): bool => $mail->hasTo('rina@kitara.test'));
 });
 
 it('registers an employer without a disability type', function () {
