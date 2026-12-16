@@ -38,4 +38,10 @@ class JobPolicy
         return $user->role === Role::Admin
             && $job->status === JobStatus::Pending;
     }
+
+    public function viewApplications(User $user, Job $job): bool
+    {
+        return $user->role === Role::Employer
+            && $job->employer_id === $user->id;
+    }
 }
