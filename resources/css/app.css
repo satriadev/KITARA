@@ -1,9 +1,293 @@
+@import '@fontsource/atkinson-hyperlegible/latin-400.css';
+@import '@fontsource/atkinson-hyperlegible/latin-700.css';
 @import 'tailwindcss';
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
 
+/*
+ * KITARA design tokens (Tailwind CSS v4).
+ *
+ * Sumber warna: logo KITARA (biru #28469E, kuning #FFC700, emas #F5A220, oranye #F27533).
+ * Semua pasangan teks/latar telah diverifikasi terhadap WCAG 2.2 AA (lihat docs/DESIGN.md).
+ * Gaya mode aksesibilitas (ukuran teks, kontras tinggi) hidup di sini karena atribut style=""
+ * dilarang di Blade (scripts/guard.php).
+ */
+
+/* 1. Palet mentah. Palet bawaan Tailwind dinonaktifkan agar tidak ada warna di luar sistem. */
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-black: #000000;
+
+  --font-sans: 'Atkinson Hyperlegible', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+
+  /* Biru logo: aksi utama, tautan, identitas */
+  --color-primary-50: #f3f7ff;
+  --color-primary-100: #ceddfe;
+  --color-primary-200: #a8c3ff;
+  --color-primary-300: #83a8ff;
+  --color-primary-400: #688eec;
+  --color-primary-500: #5175d2;
+  --color-primary-600: #3c5db8;
+  --color-primary-700: #28469e;
+  --color-primary-800: #19348a;
+  --color-primary-900: #0c2077;
+  --color-primary-950: #061556;
+
+  /* Kuning logo: aksen, lencana, cincin fokus di atas latar biru (tidak untuk teks di atas putih) */
+  --color-yellow-50: #fff6e2;
+  --color-yellow-100: #ffebbc;
+  --color-yellow-200: #fee098;
+  --color-yellow-300: #fed467;
+  --color-yellow-400: #ffc700;
+  --color-yellow-500: #d6a816;
+  --color-yellow-600: #b08a13;
+  --color-yellow-700: #8c6c06;
+  --color-yellow-800: #695003;
+  --color-yellow-900: #483601;
+  --color-yellow-950: #291e01;
+
+  /* Oranye logo: DEKORATIF saja (ilustrasi, garis, ikon besar). Tidak untuk teks putih di atasnya. */
+  --color-orange-50: #fff4f0;
+  --color-orange-100: #ffdccd;
+  --color-orange-200: #ffc3a9;
+  --color-orange-300: #fea982;
+  --color-orange-400: #fe8c55;
+  --color-orange-500: #f27533;
+  --color-orange-600: #d25802;
+  --color-orange-700: #a6470d;
+  --color-orange-800: #813301;
+  --color-orange-900: #5b2201;
+  --color-orange-950: #381201;
+
+  /* Emas logo: dekoratif saja (ornamen, garis); jangan untuk teks di atas putih */
+  --color-ember: #f5a220;
+
+  /* Netral bernuansa biru */
+  --color-neutral-50: #f3f7ff;
+  --color-neutral-100: #e8f0ff;
+  --color-neutral-200: #dce3f2;
+  --color-neutral-300: #c5ccdb;
+  --color-neutral-400: #a6acbb;
+  --color-neutral-500: #878e9c;
+  --color-neutral-600: #6a707d;
+  --color-neutral-700: #515763;
+  --color-neutral-800: #393e4a;
+  --color-neutral-900: #222833;
+  --color-neutral-950: #121721;
+
+  /* Semantik */
+  --color-success-50: #e5ffea;
+  --color-success-100: #c1efcc;
+  --color-success-200: #9adfac;
+  --color-success-300: #6fd08c;
+  --color-success-400: #5abb79;
+  --color-success-500: #44a665;
+  --color-success-600: #2d9252;
+  --color-success-700: #0c7e40;
+  --color-success-800: #085f2f;
+  --color-success-900: #05421f;
+  --color-success-950: #022710;
+  --color-warning-50: #fff5e9;
+  --color-warning-100: #fee1b9;
+  --color-warning-200: #fecc83;
+  --color-warning-300: #fcb542;
+  --color-warning-400: #eba52d;
+  --color-warning-500: #da950b;
+  --color-warning-600: #b47a0d;
+  --color-warning-700: #906104;
+  --color-warning-800: #6c4803;
+  --color-warning-900: #4b3102;
+  --color-warning-950: #2d1b00;
+  --color-danger-50: #fff4f3;
+  --color-danger-100: #fed5d0;
+  --color-danger-200: #fdb5ac;
+  --color-danger-300: #fe9286;
+  --color-danger-400: #fc6a5f;
+  --color-danger-500: #e74f46;
+  --color-danger-600: #cf3732;
+  --color-danger-700: #b7191c;
+  --color-danger-800: #8f090f;
+  --color-danger-900: #680006;
+  --color-danger-950: #420103;
 }
+
+/* 2. Token semantik. Diganti per mode (kontras tinggi) lewat atribut pada <html>. */
+:root {
+  --surface: var(--color-white);
+  --surface-alt: var(--color-neutral-50);
+  --surface-sunken: var(--color-neutral-100);
+
+  --ink: var(--color-neutral-900);
+  --ink-muted: var(--color-neutral-600);
+  --line: var(--color-neutral-300);
+  --line-strong: var(--color-neutral-500);
+
+  --brand: var(--color-primary-700);
+  --brand-hover: var(--color-primary-800);
+  --on-brand: var(--color-white);
+  --brand-soft: var(--color-primary-50);
+
+  --accent: var(--color-yellow-400);
+  --on-accent: var(--color-neutral-900);
+
+  --danger: var(--color-danger-700);
+  --danger-hover: var(--color-danger-800);
+
+  --focus: var(--color-primary-700);
+
+  --success-surface: var(--color-success-50);
+  --success-line: var(--color-success-300);
+  --success-ink: var(--color-success-800);
+  --success-icon: var(--color-success-700);
+
+  --warning-surface: var(--color-warning-100);
+  --warning-line: var(--color-warning-300);
+  --warning-ink: var(--color-warning-900);
+  --warning-icon: var(--color-warning-700);
+
+  --danger-surface: var(--color-danger-50);
+  --danger-line: var(--color-danger-300);
+  --danger-ink: var(--color-danger-800);
+  --danger-icon: var(--color-danger-700);
+
+  --info-surface: var(--color-primary-50);
+  --info-line: var(--color-primary-300);
+  --info-ink: var(--color-primary-800);
+  --info-icon: var(--color-primary-700);
+}
+
+/* Dipakai sebagai: bg-surface, text-ink, text-ink-muted, border-line, bg-brand text-on-brand, bg-success-surface text-success-ink, dst. */
+@theme inline {
+  --color-surface: var(--surface);
+  --color-surface-alt: var(--surface-alt);
+  --color-surface-sunken: var(--surface-sunken);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-brand: var(--brand);
+  --color-brand-hover: var(--brand-hover);
+  --color-brand-soft: var(--brand-soft);
+  --color-on-brand: var(--on-brand);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-danger: var(--danger);
+  --color-danger-hover: var(--danger-hover);
+  --color-focus: var(--focus);
+  --color-success-surface: var(--success-surface);
+  --color-success-line: var(--success-line);
+  --color-success-ink: var(--success-ink);
+  --color-success-icon: var(--success-icon);
+  --color-warning-surface: var(--warning-surface);
+  --color-warning-line: var(--warning-line);
+  --color-warning-ink: var(--warning-ink);
+  --color-warning-icon: var(--warning-icon);
+  --color-danger-surface: var(--danger-surface);
+  --color-danger-line: var(--danger-line);
+  --color-danger-ink: var(--danger-ink);
+  --color-danger-icon: var(--danger-icon);
+  --color-info-surface: var(--info-surface);
+  --color-info-line: var(--info-line);
+  --color-info-ink: var(--info-ink);
+  --color-info-icon: var(--info-icon);
+}
+
+/* 3. Mode kontras tinggi (F6-A1): hitam di atas putih, batas tegas, tautan selalu bergaris bawah. */
+html[data-contrast='high'] {
+  --surface: #ffffff;
+  --surface-alt: #ffffff;
+  --surface-sunken: #ffffff;
+  --ink: #000000;
+  --ink-muted: #000000;
+  --line: #000000;
+  --line-strong: #000000;
+  --brand: var(--color-primary-900);
+  --brand-hover: var(--color-primary-950);
+  --brand-soft: #ffffff;
+  --danger: var(--color-danger-800);
+  --danger-hover: var(--color-danger-900);
+  --focus: #000000;
+  --success-surface: #ffffff;
+  --success-line: #000000;
+  --success-ink: #000000;
+  --warning-surface: #ffffff;
+  --warning-line: #000000;
+  --warning-ink: #000000;
+  --danger-surface: #ffffff;
+  --danger-line: #000000;
+  --danger-ink: #000000;
+  --info-surface: #ffffff;
+  --info-line: #000000;
+  --info-ink: #000000;
+}
+
+/* 4. Dasar */
+@layer base {
+  html {
+    font-size: 100%;
+    scroll-padding-top: 5rem;
+  }
+
+  /* Ukuran teks (F6-A1): semua ukuran memakai rem sehingga ikut berskala. */
+  html[data-text-size='lg'] {
+    font-size: 112.5%;
+  }
+
+  html[data-text-size='xl'] {
+    font-size: 125%;
+  }
+
+  body {
+    background-color: var(--surface);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+  }
+
+  h1, h2, h3, h4 {
+    line-height: 1.25;
+    text-wrap: balance;
+  }
+
+  a {
+    text-underline-offset: 0.2em;
+  }
+
+  /* Elemen x-show tetap tersembunyi sampai Alpine aktif. */
+  [x-cloak] {
+    display: none !important;
+  }
+
+  /* Fokus terlihat di mana pun (WCAG 2.4.7, 2.4.11). */
+  :focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+  }
+
+  /* Latar biru/gelap: cincin fokus kuning. Tandai wadahnya dengan data-surface="brand". */
+  [data-surface='brand'] :focus-visible {
+    outline-color: var(--color-yellow-400);
+  }
+
+  html[data-contrast='high'] a {
+    text-decoration: underline;
+  }
+
+  html[data-contrast='high'] :where(input, select, textarea, button, [role='alert'], [role='status']) {
+    border-width: 2px;
+    border-color: var(--line-strong);
+  }
+}
+
+/* 5. Gerak: hormati preferensi pengguna (WCAG 2.3.3). */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
