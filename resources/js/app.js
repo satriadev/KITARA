@@ -4,6 +4,7 @@ import './alpine/autoFocus';
 import './alpine/charCount';
 import './alpine/dropdown';
 import './alpine/modal';
+import './alpine/registrationForm';
 import './alpine/speech';
 
 window.Alpine = Alpine;

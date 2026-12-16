@@ -1,0 +1,17 @@
+<?php
+
+declare(strict_types=1);
+
+use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\JobModerationController;
+use Illuminate\Support\Facades\Route;
+
+Route::middleware(['auth', 'otp.verified', 'role:admin'])
+    ->prefix('admin')
+    ->name('admin.')
+    ->group(function (): void {
+        Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
+        Route::get('/jobs/pending', [JobModerationController::class, 'queue'])->name('jobs.pending');
+        Route::post('/jobs/{job}/approve', [JobModerationController::class, 'approve'])->name('jobs.approve');
+        Route::post('/jobs/{job}/reject', [JobModerationController::class, 'reject'])->name('jobs.reject');
+    });

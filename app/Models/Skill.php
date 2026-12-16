@@ -8,7 +8,11 @@ use Database\Factories\SkillFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\Pivot;
 
+/**
+ * @property-read Pivot $pivot  Pivot row when accessed through a belongsToMany relation.
+ */
 class Skill extends Model
 {
     /** @use HasFactory<SkillFactory> */

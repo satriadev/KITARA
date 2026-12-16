@@ -35,27 +35,27 @@ Perbarui status setiap selesai (command `/done T-xx`). Gunakan `/next-task S` at
 |---|---|---|---|---|
 | R-01 | Beli materai, isi dan tanda tangani surat orisinalitas, pindai PDF | S+P | - | TODO |
 | R-02 | Perbaiki typo laporan (accommodations, event_participants, F1 pemberi kerja, butir 4.5), ekspor PDF, **kirim sebelum 9 Des 23:59** | S+P | R-01 | TODO |
-| T-10 | `RegisterRequest`, `RegistrationService`, controller registrasi (pilihan peran, disability_type) | S | T-06 | TODO |
-| T-11 | `OtpService` (hash, 5 menit, 5 percobaan, throttle kirim ulang) + `OtpMail` + unit test | S | T-10 | TODO |
-| T-12 | Halaman auth: registrasi, login, verifikasi OTP, kirim ulang; galat aksesibel | P | T-08, T-10 | TODO |
-| T-13 | Login/logout, middleware `EnsureOtpVerified` dan `EnsureRole`, rate limit login, tes feature | S | T-11 | TODO |
-| T-14 | `SkillChecklistService::sync` + `ProfileController` + `UpdateProfileRequest` | S | T-13 | TODO |
-| T-15 | Halaman profil + checklist keahlian per kategori (view) | P | T-14 | TODO |
-| T-16 | Kerangka Admin: rute `admin.php`, middleware peran, dashboard ringkasan (F7-A1, F7-A5) | S | T-13 | TODO |
-| T-17 | `x-layout.admin` dan tabel/filter admin yang aksesibel | P | T-16 | TODO |
+| T-10 | `RegisterRequest`, `RegistrationService`, controller registrasi (pilihan peran, disability_type) | S | T-06 | DONE |
+| T-11 | `OtpService` (hash, 5 menit, 5 percobaan, throttle kirim ulang) + `OtpMail` + unit test | S | T-10 | DONE |
+| T-12 | Halaman auth: registrasi, login, verifikasi OTP, kirim ulang; galat aksesibel | P | T-08, T-10 | DONE |
+| T-13 | Login/logout, middleware `EnsureOtpVerified` dan `EnsureRole`, rate limit login, tes feature | S | T-11 | DONE |
+| T-14 | `SkillChecklistService::sync` + `ProfileController` + `UpdateProfileRequest` | S | T-13 | DONE |
+| T-15 | Halaman profil + checklist keahlian per kategori (view) | P | T-14 | DONE |
+| T-16 | Kerangka Admin: rute `admin.php`, middleware peran, dashboard ringkasan (F7-A1, F7-A5) | S | T-13 | DONE |
+| T-17 | `x-layout.admin` dan tabel/filter admin yang aksesibel | P | T-16 | DONE |
 
 ## Hari 3 (Rab 9 Des): F2 Lowongan
 
 | ID | Tugas | Pemilik | Bergantung | Status |
 |---|---|---|---|---|
-| T-18 | `JobService`, `JobPolicy`, `StoreJobRequest`, CRUD lowongan employer + tes | S | T-13 | TODO |
-| T-19 | Form lowongan employer (keahlian wajib/pelengkap, akomodasi) + daftar lowongan milik employer | P | T-18 | TODO |
-| T-20 | `JobModerationService` + antrean persetujuan lowongan di Admin (F2-A2, F7-A2) | S | T-16, T-18 | TODO |
-| T-21 | `MatchingService` + `config/matching.php` + DTO; salin `docs/specs/MatchingServiceTest.php.stub`; tes hijau | S | T-05 | TODO |
-| T-22 | `JobRecommendationService` + `JobController`: daftar urut kecocokan, filter akomodasi/tipe/kata kunci, paginasi | S | T-20, T-21 | TODO |
-| T-23 | View daftar dan detail lowongan: `x-job.card`, `x-job.match-badge`, filter yang bisa dipakai keyboard | P | T-22 | TODO |
-| T-24 | `ApplicationService` (apply, updateStatus, riwayat) + tes | S | T-22 | TODO |
-| T-25 | View lamaran: riwayat pelamar, daftar pelamar employer terurut kecocokan | P | T-24 | TODO |
+| T-18 | `JobService`, `JobPolicy`, `StoreJobRequest`, CRUD lowongan employer + tes | S | T-13 | DONE |
+| T-19 | Form lowongan employer (keahlian wajib/pelengkap, akomodasi) + daftar lowongan milik employer | P | T-18 | DONE |
+| T-20 | `JobModerationService` + antrean persetujuan lowongan di Admin (F2-A2, F7-A2) | S | T-16, T-18 | DONE |
+| T-21 | `MatchingService` + `config/matching.php` + DTO; salin `docs/specs/MatchingServiceTest.php.stub`; tes hijau | S | T-05 | DONE |
+| T-22 | `JobRecommendationService` + `JobController`: daftar urut kecocokan, filter akomodasi/tipe/kata kunci, paginasi | S | T-20, T-21 | DONE |
+| T-23 | View daftar dan detail lowongan: `x-job.card`, `x-job.match-badge`, filter yang bisa dipakai keyboard | P | T-22 | DONE |
+| T-24 | `ApplicationService` (apply, updateStatus, riwayat) + tes | S | T-22 | DONE |
+| T-25 | View lamaran: riwayat pelamar, daftar pelamar employer terurut kecocokan | P | T-24 | DONE |
 
 ## Hari 4 (Kam 10 Des): F3 Pelatihan + F6 Aksesibilitas
 
