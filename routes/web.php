@@ -10,6 +10,8 @@ Route::get('/', function () {
     return view('welcome');
 });
 
+require __DIR__.'/auth.php';
+
 if (app()->isLocal()) {
     Route::get('/styleguide', function () {
         $errors = new ViewErrorBag;

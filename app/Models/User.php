@@ -20,6 +20,17 @@ class User extends Authenticatable
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
 
+    /** @var list<string> */
+    protected $fillable = [
+        'name',
+        'email',
+        'password',
+        'role',
+        'disability_type',
+        'phone',
+        'bio',
+    ];
+
     /** @var array<string, string> */
     protected $casts = [
         'email_verified_at' => 'datetime',
