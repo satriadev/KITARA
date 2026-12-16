@@ -19,15 +19,15 @@ Perbarui status setiap selesai (command `/done T-xx`). Gunakan `/next-task S` at
 
 | ID | Tugas | Pemilik | Bergantung | Status |
 |---|---|---|---|---|
-| T-01 | Scaffold Laravel 13 (`laravel new kitara`: tanpa starter kit, Pest, MySQL), salin starter kit, `git init`, repo GitHub, set `php ^8.3` | S+P | - | TODO |
+| T-01 | Scaffold Laravel 13 (`laravel new kitara`: tanpa starter kit, Pest, MySQL), salin starter kit, `git init`, repo GitHub, set `php ^8.3` | S+P | - | DONE |
 | T-02 | Pasang tooling (Pest + arch, Larastan, PHPMD, ESLint, Prettier, JSCPD, Boost), skrip `composer check`, `composer check` hijau di proyek kosong | S | T-01 | DONE |
 | T-03 | Aktifkan CI (GitHub Actions matriks PHP 8.3 + 8.5), hook pre-commit, kerangka README | P | T-01 | DONE |
 | T-04 | Migrasi batch 1: users (+role, disability_type), otp_codes, skills, user_skills, accommodations, jobs, job_skills, job_accommodations, applications | S | T-02 | DONE |
 | T-05 | Enum (Role, DisabilityType, JobStatus, SkillType, ApplicationStatus), model + relasi + factory batch 1, tes relasi | S | T-04 | DONE |
 | T-06 | Seeder: skills (~30), accommodations (~8), akun demo (lihat PRD §6), contoh lowongan | S | T-05 | DONE |
-| T-07 | Layout dasar: `x-layout.app`, header/nav responsif, footer, skip-link, flash alert, token warna Tailwind yang lolos kontras AA | P | T-03 | TODO |
-| T-08 | Komponen UI: button, input, textarea, select, checkbox-group, alert, badge, card, modal, empty-state, form errors | P | T-07 | TODO |
-| T-09 | Panel aksesibilitas bagian 1: `Alpine.data('accessibilityPanel')`, ukuran teks + kontras tinggi, simpan di localStorage (F6-A1) | P | T-08 | TODO |
+| T-07 | Layout dasar: `x-layout.app`, header/nav responsif, footer, skip-link, flash alert, token warna Tailwind yang lolos kontras AA | P | T-03 | DONE |
+| T-08 | Komponen UI: button, input, textarea, select, checkbox-group, alert, badge, card, modal, empty-state, form errors | P | T-07 | DONE |
+| T-09 | Panel aksesibilitas bagian 1: `Alpine.data('accessibilityPanel')`, ukuran teks + kontras tinggi, simpan di localStorage (F6-A1) | P | T-08 | DONE |
 
 ## Hari 2 (Sel 8 Des): F1 Akun + kerangka Admin  ·  Kirim laporan hari ini
 
