@@ -1,0 +1,182 @@
+<?php
+
+declare(strict_types=1);
+
+use App\Data\Jobs\JobFilter;
+use App\Enums\JobStatus;
+use App\Enums\MatchScope;
+use App\Enums\SkillType;
+use App\Enums\WorkType;
+use App\Models\Accommodation;
+use App\Models\Job;
+use App\Models\Skill;
+use App\Models\User;
+use App\Services\Jobs\JobRecommendationService;
+
+function approvedJobWithSkills(User $employer, array $required = [], array $optional = [], array $attributes = []): Job
+{
+    $job = Job::factory()->approved()->create(array_merge([
+        'employer_id' => $employer->id,
+    ], $attributes));
+
+    foreach ($required as $skill) {
+        $job->skills()->attach($skill, ['type' => SkillType::Required->value]);
+    }
+
+    foreach ($optional as $skill) {
+        $job->skills()->attach($skill, ['type' => SkillType::Optional->value]);
+    }
+
+    return $job;
+}
+
+function scoredJobIds($paginator): array
+{
+    return array_map(
+        static fn ($scored): int => $scored->job->id,
+        $paginator->items(),
+    );
+}
+
+it('orders approved jobs by match percentage descending', function () {
+    $employer = User::factory()->employer()->create();
+    $applicant = User::factory()->applicant()->create();
+    $excel = Skill::factory()->create();
+    $writing = Skill::factory()->create();
+    $design = Skill::factory()->create();
+    $applicant->skills()->attach([$excel->id, $design->id]);
+
+    $full = approvedJobWithSkills($employer, [$excel]);
+    $partial = approvedJobWithSkills($employer, [$excel, $writing], [$design]);
+    $none = approvedJobWithSkills($employer, [$writing]);
+    $noRequirements = approvedJobWithSkills($employer);
+
+    Job::factory()->create([
+        'employer_id' => $employer->id,
+        'status' => JobStatus::Pending,
+        'title' => 'Masih Pending',
+    ]);
+
+    $result = app(JobRecommendationService::class)->forApplicant(
+        $applicant,
+        new JobFilter(null, null, [], 1, MatchScope::All),
+    );
+
+    $orderedIds = scoredJobIds($result);
+    $topTwo = [$orderedIds[0], $orderedIds[1]];
+    sort($topTwo);
+
+    $expectedTopTwo = [$full->id, $noRequirements->id];
+    sort($expectedTopTwo);
+
+    expect($topTwo)->toBe($expectedTopTwo)
+        ->and(array_slice($orderedIds, 2))->toBe([$partial->id, $none->id])
+        ->and($result->items()[2]->match->percentage)->toBe(57);
+});
+
+it('hides zero percent matches when only matched jobs are requested', function () {
+    $employer = User::factory()->employer()->create();
+    $applicant = User::factory()->applicant()->create();
+    $skill = Skill::factory()->create();
+
+    $matching = approvedJobWithSkills($employer, [$skill]);
+    approvedJobWithSkills($employer, [Skill::factory()->create()]);
+    $applicant->skills()->attach($skill);
+
+    $result = app(JobRecommendationService::class)->forApplicant(
+        $applicant,
+        new JobFilter(null, null, [], 1, MatchScope::Matched),
+    );
+
+    expect(scoredJobIds($result))->toBe([$matching->id]);
+});
+
+it('filters by keyword, work type, accommodations, and excludes expired jobs', function () {
+    $employer = User::factory()->employer()->create();
+    $applicant = User::factory()->applicant()->create();
+    $wheelchair = Accommodation::factory()->create(['name' => 'Akses Kursi Roda']);
+    $remoteSupport = Accommodation::factory()->create(['name' => 'Kerja Jarak Jauh']);
+
+    $match = approvedJobWithSkills($employer, [], [], [
+        'title' => 'Staf Administrasi',
+        'work_type' => WorkType::Remote->value,
+    ]);
+    $match->accommodations()->attach([$wheelchair->id, $remoteSupport->id]);
+
+    $wrongType = approvedJobWithSkills($employer, [], [], [
+        'title' => 'Staf Administrasi Lapangan',
+        'work_type' => WorkType::Onsite->value,
+    ]);
+    $wrongType->accommodations()->attach([$wheelchair->id, $remoteSupport->id]);
+
+    $missingAccommodation = approvedJobWithSkills($employer, [], [], [
+        'title' => 'Staf Administrasi',
+        'work_type' => WorkType::Remote->value,
+    ]);
+    $missingAccommodation->accommodations()->attach($wheelchair->id);
+
+    approvedJobWithSkills($employer, [], [], [
+        'title' => 'Staf Administrasi Kedaluwarsa',
+        'work_type' => WorkType::Remote->value,
+        'deadline_at' => now()->subDay(),
+    ]);
+
+    $result = app(JobRecommendationService::class)->forApplicant(
+        $applicant,
+        new JobFilter('administrasi', WorkType::Remote, [$wheelchair->id, $remoteSupport->id], 1, MatchScope::All),
+    );
+
+    expect(scoredJobIds($result))->toBe([$match->id]);
+});
+
+it('paginates recommendations at ten per page', function () {
+    $employer = User::factory()->employer()->create();
+    $applicant = User::factory()->applicant()->create();
+
+    for ($i = 1; $i <= 12; $i++) {
+        approvedJobWithSkills($employer, [], [], ['title' => "Lowongan {$i}"]);
+    }
+
+    $service = app(JobRecommendationService::class);
+
+    expect($service->forApplicant($applicant, new JobFilter(null, null, [], 1))->total())->toBe(12)
+        ->and($service->forApplicant($applicant, new JobFilter(null, null, [], 1))->items())->toHaveCount(10)
+        ->and($service->forApplicant($applicant, new JobFilter(null, null, [], 2))->items())->toHaveCount(2);
+});
+
+it('shows the scored job list and detail to applicants over HTTP', function () {
+    $employer = User::factory()->employer()->create();
+    $applicant = User::factory()->applicant()->create();
+    $skill = Skill::factory()->create();
+    $applicant->skills()->attach($skill);
+    $job = approvedJobWithSkills($employer, [$skill], [], ['title' => 'Staf Administrasi']);
+
+    $this->actingAs($applicant)
+        ->get(route('jobs.index'))
+        ->assertOk()
+        ->assertSee('Staf Administrasi')
+        ->assertSee('Kecocokan 100%');
+
+    $this->actingAs($applicant)
+        ->get(route('jobs.show', $job))
+        ->assertOk()
+        ->assertSee('Staf Administrasi')
+        ->assertSee('Kecocokan 100%');
+});
+
+it('forbids pending job detail and non-applicant roles', function () {
+    $employer = User::factory()->employer()->create();
+    $applicant = User::factory()->applicant()->create();
+    $pending = Job::factory()->create([
+        'employer_id' => $employer->id,
+        'status' => JobStatus::Pending,
+    ]);
+
+    $this->actingAs($applicant)
+        ->get(route('jobs.show', $pending))
+        ->assertForbidden();
+
+    $this->actingAs($employer)
+        ->get(route('jobs.index'))
+        ->assertForbidden();
+});

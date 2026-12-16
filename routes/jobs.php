@@ -3,7 +3,13 @@
 declare(strict_types=1);
 
 use App\Http\Controllers\Jobs\EmployerJobController;
+use App\Http\Controllers\Jobs\JobController;
 use Illuminate\Support\Facades\Route;
+
+Route::middleware(['auth', 'otp.verified', 'role:applicant'])->group(function (): void {
+    Route::get('/jobs', [JobController::class, 'index'])->name('jobs.index');
+    Route::get('/jobs/{job}', [JobController::class, 'show'])->name('jobs.show');
+});
 
 Route::middleware(['auth', 'otp.verified', 'role:employer'])
     ->prefix('employer/jobs')
