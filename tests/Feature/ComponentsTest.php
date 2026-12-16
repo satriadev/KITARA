@@ -106,6 +106,52 @@ it('prefixes checkbox group ids when one field is rendered in several groups', f
         ->and(substr_count($html, 'id="skills-0"'))->toBe(1);
 });
 
+it('renders an accessible admin table with scoped column headers', function () {
+    $this->withoutVite();
+    view()->share('errors', new ViewErrorBag);
+
+    $html = Blade::render(<<<'BLADE'
+        <x-ui.table caption="Jumlah pengguna" :columns="['Peran', 'Jumlah']">
+            <tr><td>Pelamar</td><td>3</td></tr>
+        </x-ui.table>
+        BLADE);
+
+    expect($html)
+        ->toContain('<caption class="sr-only">Jumlah pengguna</caption>')
+        ->toContain('<th scope="col"')
+        ->toContain('Peran')
+        ->toContain('<td>Pelamar</td>');
+});
+
+it('renders a GET filter bar as a search form', function () {
+    $this->withoutVite();
+    view()->share('errors', new ViewErrorBag);
+
+    $html = Blade::render(<<<'BLADE'
+        <x-form.filter-bar action="/admin/contoh" label="Cari lowongan" />
+        BLADE);
+
+    expect($html)
+        ->toContain('role="search"')
+        ->toContain('aria-label="Cari lowongan"')
+        ->toContain('action="/admin/contoh"')
+        ->toContain('Terapkan Filter');
+});
+
+it('renders the admin layout with labelled admin navigation', function () {
+    $this->withoutVite();
+
+    $html = Blade::render('<x-layout.admin title="Panel"><h1>Panel</h1></x-layout.admin>');
+
+    expect($html)
+        ->toContain('lang="id"')
+        ->toContain('<title>Panel — KITARA</title>')
+        ->toContain('href="#main-content"')
+        ->toContain('<nav aria-label="Administrasi"')
+        ->toContain('Panel Admin')
+        ->toContain('<main id="main-content"');
+});
+
 it('renders layout landmarks, language, skip link, and title', function () {
     $this->withoutVite();
 
