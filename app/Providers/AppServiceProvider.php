@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Providers;
 
+use App\Services\Matching\MatchingService;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\ServiceProvider;
 
@@ -14,7 +15,10 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        $this->app->bind(MatchingService::class, fn (): MatchingService => new MatchingService(
+            requiredWeight: (int) config('matching.required_weight', 3),
+            optionalWeight: (int) config('matching.optional_weight', 1),
+        ));
     }
 
     /**

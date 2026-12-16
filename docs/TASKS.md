@@ -51,7 +51,7 @@ Perbarui status setiap selesai (command `/done T-xx`). Gunakan `/next-task S` at
 | T-18 | `JobService`, `JobPolicy`, `StoreJobRequest`, CRUD lowongan employer + tes | S | T-13 | DONE |
 | T-19 | Form lowongan employer (keahlian wajib/pelengkap, akomodasi) + daftar lowongan milik employer | P | T-18 | DONE |
 | T-20 | `JobModerationService` + antrean persetujuan lowongan di Admin (F2-A2, F7-A2) | S | T-16, T-18 | DONE |
-| T-21 | `MatchingService` + `config/matching.php` + DTO; salin `docs/specs/MatchingServiceTest.php.stub`; tes hijau | S | T-05 | TODO |
+| T-21 | `MatchingService` + `config/matching.php` + DTO; salin `docs/specs/MatchingServiceTest.php.stub`; tes hijau | S | T-05 | DONE |
 | T-22 | `JobRecommendationService` + `JobController`: daftar urut kecocokan, filter akomodasi/tipe/kata kunci, paginasi | S | T-20, T-21 | TODO |
 | T-23 | View daftar dan detail lowongan: `x-job.card`, `x-job.match-badge`, filter yang bisa dipakai keyboard | P | T-22 | TODO |
 | T-24 | `ApplicationService` (apply, updateStatus, riwayat) + tes | S | T-22 | TODO |
