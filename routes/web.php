@@ -13,6 +13,7 @@ Route::get('/', function () {
 require __DIR__.'/auth.php';
 require __DIR__.'/profile.php';
 require __DIR__.'/admin.php';
+require __DIR__.'/jobs.php';
 
 if (app()->isLocal()) {
     Route::get('/styleguide', function () {

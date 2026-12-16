@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Models;
 
 use App\Enums\JobStatus;
+use App\Enums\WorkType;
 use Database\Factories\JobFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -33,6 +34,7 @@ class Job extends Model
 
     /** @var array<string, string> */
     protected $casts = [
+        'work_type' => WorkType::class,
         'status' => JobStatus::class,
         'deadline_at' => 'datetime',
         'reviewed_at' => 'datetime',
