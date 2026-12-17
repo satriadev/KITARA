@@ -1,0 +1,1 @@
+<x-layout.app title="Gangguan sistem"><main class="mx-auto max-w-xl text-center"><h1 class="text-3xl font-bold text-ink">500 — Gangguan sistem</h1><p class="mt-3 text-ink-muted">Terjadi kendala tak terduga. Silakan coba kembali beberapa saat lagi.</p><p class="mt-6"><x-ui.button href="{{ url('/') }}">Kembali ke beranda</x-ui.button></p></main></x-layout.app>

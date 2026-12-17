@@ -29,12 +29,12 @@ Perbarui status setiap selesai (command `/done T-xx`). Gunakan `/next-task S` at
 | T-05b | **(Wajib)** Konfigurasi Eloquent ketat di `AppServiceProvider` (`Model::shouldBeStrict(! app()->isProduction())`: cegah lazy loading, atribut hilang, dan atribut diabaikan); audit indeks dan foreign key migrasi batch 1; tes bahwa lazy loading melempar galat | S | T-05 | DONE |
 | T-06 | Seeder: skills (~30), accommodations (~8), akun demo (lihat PRD §6), contoh lowongan | S | T-05 | DONE |
 | T-07 | Layout dasar: `x-layout.app`, header/nav responsif, footer, skip-link, flash alert, token warna Tailwind yang lolos kontras AA | P | T-03 | DONE |
-| T-07c | **(Wajib)** Aset merek: logo SVG (penuh, putih, mark "K"), `favicon.svg` + `favicon.ico`, `apple-touch-icon.png`, `og-image.png` di `public/`; komponen `x-brand.logo`; meta `<head>` (title per halaman, description, Open Graph) | P | T-07b | TODO |
-| T-07d | **(Wajib)** Lokalisasi Indonesia: `lang/id` (validation, auth, pagination, passwords), `APP_LOCALE=id`, `Carbon::setLocale('id')`, format tanggal Indonesia (`translatedFormat`) | S | T-01 | TODO |
+| T-07c | **(Wajib)** Aset merek: logo SVG (penuh, putih, mark "K"), `favicon.svg` + `favicon.ico`, `apple-touch-icon.png`, `og-image.png` di `public/`; komponen `x-brand.logo`; meta `<head>` (title per halaman, description, Open Graph) | P | T-07b | DONE |
+| T-07d | **(Wajib)** Lokalisasi Indonesia: `lang/id` (validation, auth, pagination, passwords), `APP_LOCALE=id`, `Carbon::setLocale('id')`, format tanggal Indonesia (`translatedFormat`) | S | T-01 | DONE |
 | T-08 | Komponen UI: button, input, textarea, select, checkbox-group, alert, badge, card, modal, empty-state, form errors | P | T-07 | DONE |
-| T-08d | **(Wajib)** `x-ui.pagination`: publikasikan `laravel-pagination`, ganti view bawaan dengan versi Indonesia (`nav aria-label`, `aria-current="page"`, Sebelumnya/Berikutnya, target 44 px), set `Paginator::defaultView` di `AppServiceProvider` | P | T-08b | TODO |
+| T-08d | **(Wajib)** `x-ui.pagination`: publikasikan `laravel-pagination`, ganti view bawaan dengan versi Indonesia (`nav aria-label`, `aria-current="page"`, Sebelumnya/Belikutnya, target 44 px), set `Paginator::defaultView` di `AppServiceProvider` | P | T-08b | DONE |
 | T-09 | Modul Alpine `accessibilityPanel` (tampilan panel aksesibilitas: tombol tetap, pilihan ukuran teks 3 tingkat + kontras tinggi) | P | T-08 | DONE |
-| T-09b | **(Wajib)** Sisi tampilan panel aksesibilitas: komponen `x-a11y.panel` (tombol tetap, pilihan ukuran teks 3 tingkat + kontras tinggi), pasang di `x-layout.app`, terapkan preferensi saat halaman dimuat, uji keyboard. T-09 hanya mencakup sisi Alpine | P | T-09 | TODO |
+| T-09b | **(Wajib)** Sisi tampilan panel aksesibilitas: komponen `x-a11y.panel` (tombol tetap, pilihan ukuran teks 3 tingkat + kontras tinggi), pasang di `x-layout.app`, terapkan preferensi saat halaman dimuat, uji keyboard. T-09 hanya mencakup sisi Alpine | P | T-09 | DONE |
 
 ## Hari 2 (Sel 8 Des): F1 Akun + kerangka Admin  ·  Kirim laporan hari ini
 
@@ -45,11 +45,11 @@ Perbarui status setiap selesai (command `/done T-xx`). Gunakan `/next-task S` at
 | T-10 | `RegisterRequest`, `RegistrationService`, controller registrasi (pilihan peran, disability_type) | S | T-06 | DONE |
 | T-11 | `OtpService` (hash, 5 menit, 5 percobaan, throttle kirim ulang) + `OtpMail` + unit test | S | T-10 | DONE |
 | T-12 | Halaman auth: registrasi, login, verifikasi OTP, kirim ulang; galat aksesibel | P | T-08, T-10 | DONE |
-| T-12b | **(Wajib)** Beranda tamu: hero + tagline + tombol Daftar/Masuk, "Cara kerja" 3 langkah, sorotan fitur, ajakan per peran. `HomeController` hanya mengembalikan view, tanpa query | P | T-08b, T-12 | TODO |
-| T-12c | **(Wajib)** Halaman statis: Tentang KITARA, Kebijakan Privasi (mengacu UU 27/2022), Syarat & Ketentuan. Tambahkan checkbox persetujuan pada registrasi (aturan `accepted` di `RegisterRequest`) yang menautkan ke halaman itu | P (+S validasi) | T-12 | TODO |
-| T-12d | **(Disarankan)** Halaman galat 403, 404, 419, 429, 500 berbahasa Indonesia, aksesibel, dengan tautan kembali (`resources/views/errors/`) | P | T-07b | TODO |
+| T-12b | **(Wajib)** Beranda tamu: hero + tagline + tombol Daftar/Masuk, "Cara kerja" 3 langkah, sorotan fitur, ajakan per peran. `HomeController` hanya mengembalikan view, tanpa query | P | T-08b, T-12 | DONE |
+| T-12c | **(Wajib)** Halaman statis: Tentang KITARA, Kebijakan Privasi (mengacu UU 27/2022), Syarat & Ketentuan. Tambahkan checkbox persetujuan pada registrasi (aturan `accepted` di `RegisterRequest`) yang menautkan ke halaman itu | P (+S validasi) | T-12 | DONE |
+| T-12d | **(Disarankan)** Halaman galat 403, 404, 419, 429, 500 berbahasa Indonesia, aksesibel, dengan tautan kembali (`resources/views/errors/`) | P | T-07b | DONE |
 | T-13 | Login/logout, middleware `EnsureOtpVerified` dan `EnsureRole`, rate limit login, tes feature | S | T-11 | DONE |
-| T-13b | **(Wajib)** Pengalihan setelah login sesuai peran: applicant → daftar lowongan, employer → lowongan miliknya, admin → dashboard, general → Komunitas. Sementara rute belum ada, arahkan ke profil lalu perbarui | S | T-13 | TODO |
+| T-13b | **(Wajib)** Pengalihan setelah login sesuai peran: applicant → daftar lowongan, employer → lowongan miliknya, admin → dashboard, general → Komunitas. Sementara rute belum ada, arahkan ke profil lalu perbarui | S | T-13 | DONE |
 | T-14 | `SkillChecklistService::sync` + `ProfileController` + `UpdateProfileRequest` | S | T-13 | DONE |
 | T-15 | Halaman profil + checklist keahlian per kategori (view) | P | T-14 | DONE |
 | T-16 | Kerangka Admin: rute `admin.php`, middleware peran, dashboard ringkasan (F7-A1, F7-A5) | S | T-13 | DONE |

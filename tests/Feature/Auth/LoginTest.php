@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Enums\Role;
 use App\Models\User;
 
 it('logs in a verified user, regenerates session, and redirects home', function () {
@@ -17,7 +18,7 @@ it('logs in a verified user, regenerates session, and redirects home', function 
         'password' => 'kata-sandi-rahasia',
     ]);
 
-    $response->assertRedirect('/')
+    $response->assertRedirect(route('jobs.index'))
         ->assertSessionHasNoErrors();
 
     $this->assertAuthenticatedAs($user);
@@ -84,6 +85,25 @@ it('rate limits login after five failed attempts within a minute', function () {
     expect(session('errors')->first('email'))->toContain('Terlalu banyak percobaan masuk');
     $this->assertGuest();
 });
+
+it('redirects employer and admin users to their dashboards after login', function (string $role, string $routeName) {
+    $user = User::factory()->create([
+        'email' => $role.'@kitara.test',
+        'password' => 'kata-sandi-rahasia',
+        'role' => Role::from($role),
+        'disability_type' => null,
+    ]);
+
+    $this->post(route('login.store'), [
+        'email' => $role.'@kitara.test',
+        'password' => 'kata-sandi-rahasia',
+    ])->assertRedirect(route($routeName));
+
+    $this->assertAuthenticatedAs($user);
+})->with([
+    ['employer', 'employer.jobs.index'],
+    ['admin', 'admin.dashboard'],
+]);
 
 it('logs out an authenticated user and invalidates the session', function () {
     $user = User::factory()->create();
