@@ -15,8 +15,9 @@
     @if ($description)
         <meta name="description" content="{{ $description }}">
     @endif
+    <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="any">
     <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
-    <link rel="apple-touch-icon" href="{{ asset('apple-touch-icon.svg') }}">
+    <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('apple-touch-icon.png') }}">
 
     <title>{{ $title ? $title.' — KITARA' : 'KITARA' }}</title>
 
