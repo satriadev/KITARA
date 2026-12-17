@@ -78,8 +78,8 @@ Perbarui status setiap selesai (command `/done T-xx`). Gunakan `/next-task S` at
 | ID | Tugas | Pemilik | Bergantung | Status |
 |---|---|---|---|---|
 |---|---|---|---|---|
-| C-01 | **(Wajib)** Tulis konten pelatihan: ±8 modul (judul, ringkasan, 4–6 langkah) berbahasa Indonesia sederhana (wawancara, penyusunan jawaban, Excel dasar, komunikasi tulis, desain dasar, input data, dll.) beserta pemetaan keahlian → modul untuk seeder T-26. Kerjakan **sebelum** T-26 | P | - | TODO |
-| T-26 | Migrasi batch 2: trainings, skill_trainings, training_progress; model, factory, seeder konten (~8 modul) | S | T-05, C-01 | TODO |
+| C-01 | **(Wajib)** Tulis konten pelatihan: ±8 modul (judul, ringkasan, 4–6 langkah) berbahasa Indonesia sederhana (wawancara, penyusunan jawaban, Excel dasar, komunikasi tulis, desain dasar, input data, dll.) beserta pemetaan keahlian → modul untuk seeder T-26. Kerjakan **sebelum** T-26 | P | - | DONE |
+| T-26 | Migrasi batch 2: trainings, skill_trainings, training_progress; model, factory, seeder konten (~8 modul) | S | T-05, C-01 | DONE |
 | T-31b | **(Wajib)** Uji responsif pada 360, 768, 1280 px untuk semua halaman: navigasi seluler, tabel bisa digulir mendatar, filter tidak menutup layar. Simpan tangkapan layar sebagai bukti | P | T-28 | TODO |
 | T-32b | **(Wajib)** Audit performa: tanpa N+1, indeks, eager loading; Lighthouse Performance ≥ 85 pada beranda dan daftar lowongan; font hanya latin 400/700; catat `php artisan optimize` di README | S | T-28 | TODO |
 | T-27 | `TrainingService`, `TrainingSuggestionService` (saran dari keahlian yang kurang) + tes | S | T-26, T-21 | TODO |
