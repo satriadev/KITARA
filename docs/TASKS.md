@@ -53,7 +53,7 @@ Perbarui status setiap selesai (command `/done T-xx`). Gunakan `/next-task S` at
 | T-14 | `SkillChecklistService::sync` + `ProfileController` + `UpdateProfileRequest` | S | T-13 | DONE |
 | T-15 | Halaman profil + checklist keahlian per kategori (view) | P | T-14 | DONE |
 | T-16 | Kerangka Admin: rute `admin.php`, middleware peran, dashboard ringkasan (F7-A1, F7-A5) | S | T-13 | DONE |
-| T-16b | **(Wajib)** View dashboard Admin: kartu ringkasan lowongan menunggu, acara menunggu, laporan terbuka, pengguna per peran (F7-A1). T-16 hanya mencakup sisi server | P | T-16, T-17 | TODO |
+| T-16b | **(Wajib)** View dashboard Admin: kartu ringkasan lowongan menunggu, acara menunggu, laporan terbuka, pengguna per peran (F7-A1). T-16 hanya mencakup sisi server | P | T-16, T-17 | DONE |
 | T-17 | `x-layout.admin` dan tabel/filter admin yang aksesibel | P | T-16 | DONE |
 
 ## Hari 3 (Rab 9 Des): F2 Lowongan
@@ -63,15 +63,15 @@ Perbarui status setiap selesai (command `/done T-xx`). Gunakan `/next-task S` at
 | T-18 | `JobService`, `JobPolicy`, `StoreJobRequest`, CRUD lowongan employer + tes | S | T-13 | DONE |
 | T-19 | Form lowongan employer (keahlian wajib/pelengkap, akomodasi) + daftar lowongan milik employer | P | T-18 | DONE |
 | T-20 | `JobModerationService` + antrean persetujuan lowongan di Admin (F2-A2, F7-A2) | S | T-16, T-18 | DONE |
-| T-20b | **(Wajib)** View antrean persetujuan lowongan di Admin: daftar `pending`, detail, aksi setujui/tolak dengan catatan (F7-A2) | P | T-17, T-20 | TODO |
+| T-20b | **(Wajib)** View antrean persetujuan lowongan di Admin: daftar `pending`, detail, aksi setujui/tolak dengan catatan (F7-A2) | P | T-17, T-20 | DONE |
 | T-21 | `MatchingService` + `config/matching.php` + DTO; salin `docs/specs/MatchingServiceTest.php.stub`; tes hijau | S | T-05 | DONE |
 | T-22 | `JobRecommendationService` + `JobController`: daftar urut kecocokan, filter akomodasi/tipe/kata kunci, paginasi; **lowongan tanpa persyaratan keahlian = 100%** | S | T-20, T-21 | DONE |
-| T-22b | **(Disarankan)** Lowongan lewat tenggat atau berstatus `closed` tidak tampil di daftar dan tidak bisa dilamar; tes | S | T-22, T-24 | TODO |
+| T-22b | **(Disarankan)** Lowongan lewat tenggat atau berstatus `closed` tidak tampil di daftar dan tidak bisa dilamar; tes | S | T-22, T-24 | DONE |
 | T-23 | View daftar dan detail lowongan: `x-job.card`, `x-job.match-badge`, filter yang bisa dipakai keyboard | P | T-22 | DONE |
-| T-23b | **(Disarankan)** *Empty state*: pelamar belum mengisi checklist → ajak ke profil; hasil filter kosong → saran ubah filter | P | T-23 | TODO |
+| T-23b | **(Disarankan)** *Empty state*: pelamar belum mengisi checklist → ajak ke profil; hasil filter kosong → saran ubah filter | P | T-23 | DONE |
 | T-24 | `ApplicationService` (apply, updateStatus, riwayat) + tes | S | T-22 | DONE |
 | T-25 | View lamaran: riwayat pelamar, daftar pelamar employer terurut kecocokan | P | T-24 | DONE |
-| T-25b | **(Wajib)** Tes otorisasi: dataset Pest peran (tamu, applicant, general, employer, admin) × rute utama, memastikan 200/302/403 sesuai matriks di `docs/ARCHITECTURE.md` §6 | S | T-25 | TODO |
+| T-25b | **(Wajib)** Tes otorisasi: dataset Pest peran (tamu, applicant, general, employer, admin) × rute utama, memastikan 200/302/403 sesuai matriks di `docs/ARCHITECTURE.md` §6 | S | T-25 | DONE |
 
 ## Hari 4 (Kam 10 Des): F3 Pelatihan + F6 Aksesibilitas
 

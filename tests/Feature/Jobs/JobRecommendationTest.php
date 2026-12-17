@@ -144,6 +144,27 @@ it('paginates recommendations at ten per page', function () {
         ->and($service->forApplicant($applicant, new JobFilter(null, null, [], 2))->items())->toHaveCount(2);
 });
 
+it('does not show approved closed jobs or expired approved jobs', function () {
+    $employer = User::factory()->employer()->create();
+    $applicant = User::factory()->applicant()->create();
+
+    Job::factory()->closed()->create([
+        'employer_id' => $employer->id,
+        'title' => 'Lowongan Ditutup',
+    ]);
+    approvedJobWithSkills($employer, [], [], [
+        'title' => 'Lowongan Kedaluwarsa',
+        'deadline_at' => now()->subDay(),
+    ]);
+
+    $result = app(JobRecommendationService::class)->forApplicant(
+        $applicant,
+        new JobFilter(null, null, [], 1, MatchScope::All),
+    );
+
+    expect(scoredJobIds($result))->toBe([]);
+});
+
 it('shows the scored job list and detail to applicants over HTTP', function () {
     $employer = User::factory()->employer()->create();
     $applicant = User::factory()->applicant()->create();

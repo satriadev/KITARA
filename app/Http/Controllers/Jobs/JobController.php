@@ -26,6 +26,7 @@ class JobController extends Controller
         return view('jobs.index')
             ->with('scoredJobs', $recommendations->forApplicant($user, $filter))
             ->with('filter', $filter)
+            ->with('hasChecklist', $user->skills()->exists())
             ->with('workTypes', WorkType::options())
             ->with('accommodationOptions', $jobs->accommodationOptions());
     }
