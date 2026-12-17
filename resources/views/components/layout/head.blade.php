@@ -5,10 +5,18 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#27449B">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="{{ $title ? $title.' — KITARA' : 'KITARA' }}">
+    @if ($description)
+        <meta property="og:description" content="{{ $description }}">
+    @endif
+    <meta property="og:image" content="{{ asset('og-image.svg') }}">
     @if ($description)
         <meta name="description" content="{{ $description }}">
     @endif
     <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
+    <link rel="apple-touch-icon" href="{{ asset('apple-touch-icon.svg') }}">
 
     <title>{{ $title ? $title.' — KITARA' : 'KITARA' }}</title>
 

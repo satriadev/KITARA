@@ -32,7 +32,7 @@ Perbarui status setiap selesai (command `/done T-xx`). Gunakan `/next-task S` at
 | T-07c | **(Wajib)** Aset merek: logo SVG (penuh, putih, mark "K"), `favicon.svg` + `favicon.ico`, `apple-touch-icon.png`, `og-image.png` di `public/`; komponen `x-brand.logo`; meta `<head>` (title per halaman, description, Open Graph) | P | T-07b | DONE |
 | T-07d | **(Wajib)** Lokalisasi Indonesia: `lang/id` (validation, auth, pagination, passwords), `APP_LOCALE=id`, `Carbon::setLocale('id')`, format tanggal Indonesia (`translatedFormat`) | S | T-01 | DONE |
 | T-08 | Komponen UI: button, input, textarea, select, checkbox-group, alert, badge, card, modal, empty-state, form errors | P | T-07 | DONE |
-| T-08d | **(Wajib)** `x-ui.pagination`: publikasikan `laravel-pagination`, ganti view bawaan dengan versi Indonesia (`nav aria-label`, `aria-current="page"`, Sebelumnya/Belikutnya, target 44 px), set `Paginator::defaultView` di `AppServiceProvider` | P | T-08b | DONE |
+| T-08d | **(Wajib)** `x-ui.pagination`: publikasikan `laravel-pagination`, ganti view bawaan dengan versi Indonesia (`nav aria-label`, `aria-current="page"`, Sebelumnya/Berikutnya, target 44 px), set `Paginator::defaultView` di `AppServiceProvider` | P | T-08b | DONE |
 | T-09 | Modul Alpine `accessibilityPanel` (tampilan panel aksesibilitas: tombol tetap, pilihan ukuran teks 3 tingkat + kontras tinggi) | P | T-08 | DONE |
 | T-09b | **(Wajib)** Sisi tampilan panel aksesibilitas: komponen `x-a11y.panel` (tombol tetap, pilihan ukuran teks 3 tingkat + kontras tinggi), pasang di `x-layout.app`, terapkan preferensi saat halaman dimuat, uji keyboard. T-09 hanya mencakup sisi Alpine | P | T-09 | DONE |
 
