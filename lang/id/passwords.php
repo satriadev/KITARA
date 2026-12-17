@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 return [
     'reset' => 'Kata sandi Anda telah diatur ulang.',
     'sent' => 'Kami telah mengirim tautan pengaturan ulang kata sandi melalui email.',
