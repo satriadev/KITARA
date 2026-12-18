@@ -31,6 +31,17 @@ class TrainingService
     }
 
     /**
+     * The given user's progress on one module, if they started it.
+     */
+    public function progressFor(User $user, Training $training): ?TrainingProgress
+    {
+        return TrainingProgress::query()
+            ->where('user_id', $user->id)
+            ->where('training_id', $training->id)
+            ->first();
+    }
+
+    /**
      * Mark one step (numbered from 1) as done for the user. Marking a
      * step that is already done keeps the same progress, and the
      * module is completed once every step is done (F3-A2).

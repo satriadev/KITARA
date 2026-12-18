@@ -37,6 +37,11 @@
             @if (request()->routeIs('applications.*')) aria-current="page" @endif
             class="inline-flex min-h-11 items-center rounded-lg px-3 font-bold text-ink hover:bg-brand-soft {{ request()->routeIs('applications.*') ? 'bg-brand-soft text-brand' : '' }}"
         >Lamaran Saya</a>
+        <a
+            href="{{ route('trainings.index') }}"
+            @if (request()->routeIs('trainings.*')) aria-current="page" @endif
+            class="inline-flex min-h-11 items-center rounded-lg px-3 font-bold text-ink hover:bg-brand-soft {{ request()->routeIs('trainings.*') ? 'bg-brand-soft text-brand' : '' }}"
+        >Pelatihan</a>
     @endif
     @if (auth()->user()?->role->value === 'employer')
         <a

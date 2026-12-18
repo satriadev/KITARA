@@ -56,6 +56,20 @@
             </section>
         </div>
 
+        @if ($trainingSuggestions->isNotEmpty())
+            <section aria-labelledby="training-suggestions-heading" class="space-y-3">
+                <h2 id="training-suggestions-heading" class="font-bold text-ink">Pelatihan yang disarankan</h2>
+                <p class="text-ink-muted">
+                    Modul berikut membantu keahlian yang masih kurang pada lowongan ini.
+                </p>
+                <div class="grid gap-4 sm:grid-cols-2">
+                    @foreach ($trainingSuggestions as $training)
+                        <x-training.suggestion-card :training="$training" />
+                    @endforeach
+                </div>
+            </section>
+        @endif
+
         @if ($scoredJob->job->accommodations->isNotEmpty())
             <section aria-labelledby="accommodations-heading">
                 <h2 id="accommodations-heading" class="font-bold text-ink">Akomodasi yang Disediakan</h2>
