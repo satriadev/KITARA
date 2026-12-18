@@ -3,6 +3,7 @@ import './alpine/accessibilityPanel';
 import './alpine/autoFocus';
 import './alpine/charCount';
 import './alpine/dropdown';
+import './alpine/interviewPractice';
 import './alpine/modal';
 import './alpine/registrationForm';
 import './alpine/speech';

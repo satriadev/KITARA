@@ -46,5 +46,9 @@
                 </li>
             @endforeach
         </ol>
+
+        @if ($training->slug === 'penyusunan-jawaban-wawancara')
+            @include('trainings.partials.interview-practice')
+        @endif
     </article>
 </x-layout.app>

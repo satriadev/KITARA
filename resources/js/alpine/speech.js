@@ -13,7 +13,9 @@ const speech = {
             return text;
         }
 
-        return document.getElementById(targetId)?.textContent?.trim() ?? '';
+        const target = document.getElementById(targetId);
+
+        return target?.value ?? target?.textContent?.trim() ?? '';
     },
 
     toggle(text, targetId) {

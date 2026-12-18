@@ -121,3 +121,22 @@ it('hides training suggestions when the applicant already matches every skill', 
         ->assertOk()
         ->assertDontSee('Pelatihan yang disarankan');
 });
+
+it('shows the interview answer practice only on the answer building module', function () {
+    $applicant = User::factory()->applicant()->create();
+    $practice = Training::factory()->create(['slug' => 'penyusunan-jawaban-wawancara']);
+    $other = Training::factory()->create(['slug' => 'modul-lainnya']);
+
+    $this->actingAs($applicant)
+        ->get(route('trainings.show', $practice))
+        ->assertOk()
+        ->assertSee('Latihan menyusun jawaban wawancara')
+        ->assertSee('Pertanyaan umum')
+        ->assertSee('Jawaban Anda')
+        ->assertSee('tidak disimpan di server');
+
+    $this->actingAs($applicant)
+        ->get(route('trainings.show', $other))
+        ->assertOk()
+        ->assertDontSee('Latihan menyusun jawaban wawancara');
+});
