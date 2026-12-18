@@ -80,13 +80,13 @@ Perbarui status setiap selesai (command `/done T-xx`). Gunakan `/next-task S` at
 |---|---|---|---|---|
 | C-01 | **(Wajib)** Tulis konten pelatihan: ±8 modul (judul, ringkasan, 4–6 langkah) berbahasa Indonesia sederhana (wawancara, penyusunan jawaban, Excel dasar, komunikasi tulis, desain dasar, input data, dll.) beserta pemetaan keahlian → modul untuk seeder T-26. Kerjakan **sebelum** T-26 | P | - | DONE |
 | T-26 | Migrasi batch 2: trainings, skill_trainings, training_progress; model, factory, seeder konten (~8 modul) | S | T-05, C-01 | DONE |
-| T-31b | **(Wajib)** Uji responsif pada 360, 768, 1280 px untuk semua halaman: navigasi seluler, tabel bisa digulir mendatar, filter tidak menutup layar. Simpan tangkapan layar sebagai bukti | P | T-28 | TODO |
-| T-32b | **(Wajib)** Audit performa: tanpa N+1, indeks, eager loading; Lighthouse Performance ≥ 85 pada beranda dan daftar lowongan; font hanya latin 400/700; catat `php artisan optimize` di README | S | T-28 | TODO |
+| T-31b | **(Wajib)** Uji responsif pada 360, 768, 1280 px untuk semua halaman: navigasi seluler, tabel bisa digulir mendatar, filter tidak menutup layar. Simpan tangkapan layar sebagai bukti | P | T-28 | DONE |
+| T-32b | **(Wajib)** Audit performa: tanpa N+1, indeks, eager loading; Lighthouse Performance ≥ 85 pada beranda dan daftar lowongan; font hanya latin 400/700; catat `php artisan optimize` di README | S | T-28 | DONE |
 | T-27 | `TrainingService`, `TrainingSuggestionService` (saran dari keahlian yang kurang) + tes | S | T-26, T-21 | DONE |
 | T-28 | View pelatihan: daftar, detail bertahap, progres; kartu saran pelatihan di detail lowongan | P | T-27, T-23 | DONE |
 | T-29 | Modul "Penyusunan Jawaban Wawancara" (F3-A4) | P | T-28 | DONE |
 | T-30 | `Alpine.data('speech')` + `x-a11y.speak-button` (TTS id-ID, tombol berhenti, fallback) dipasang di lowongan dan pelatihan | P | T-09, T-23 | DONE |
-| T-31 | Audit aksesibilitas: keyboard, fokus, kontras, label, heading; Lighthouse ≥ 90 pada 5 halaman (F6-A4) | P | T-28, T-30 | TODO |
+| T-31 | Audit aksesibilitas: keyboard, fokus, kontras, label, heading; Lighthouse ≥ 90 pada 5 halaman (F6-A4) | P | T-28, T-30 | DONE |
 | T-32 | Tes feature alur utama: registrasi->OTP->checklist->rekomendasi->lamar | S | T-24, T-27 | TODO |
 
 ## Hari 5 (Jum 11 Des): Pemantapan

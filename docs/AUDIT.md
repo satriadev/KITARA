@@ -1,0 +1,93 @@
+# Laporan Audit Sprint 1 — Aksesibilitas, Responsif, Performa
+
+Tanggal: 18 Desember 2026. Lingkup: T-31 (audit aksesibilitas F6-A4), T-31b (uji
+responsif), T-32b (audit performa). Bukti screenshot ada di `docs/audit/screenshots/`.
+
+## Metode
+
+1. **Audit struktural otomatis** — `tests/Feature/AccessibilityAuditTest.php` memeriksa
+   halaman beranda, masuk, daftar lowongan, detail lowongan, daftar pelatihan, dan
+   detail pelatihan: tepat satu `<h1>`, `lang="id"`, tautan lewati (skip-link) ke
+   `#main-content`, label pada bidang formulir, `aria-label` pada elemen progres,
+   serta gaya `:focus-visible` di stylesheet.
+2. **Kontras token** — rasio kontras pasangan teks/latar dari `resources/css/app.css`
+   dihitung dengan rumus luminansi relatif WCAG 2.2.
+3. **Screenshot responsif** — Chrome headless (CDP) pada lebar 360, 768, dan 1280 px,
+   15 berkas: beranda, masuk, lowongan, pelatihan, detail lowongan.
+4. **Lighthouse** — kategori Performance dan Accessibility, dijalankan terhadap server
+   lokal `php artisan serve` dengan basis data demo (SQLite, `migrate:fresh --seed`).
+   Halaman ber-login diukur melalui sesi Chrome yang sudah masuk.
+
+## Hasil Lighthouse
+
+| Halaman | Performance | Accessibility |
+|---|---:|---:|
+| Beranda (`/`) | 100 | 100 |
+| Masuk (`/login`) | 100 | 100 |
+| Daftar (`/register`) | 100 | 100 |
+| Daftar lowongan (`/jobs`) | 100 | 100 |
+| Pelatihan (`/trainings`) | 100 | 100 |
+| Detail lowongan (`/jobs/1`) | 94 | 100 |
+
+Syarat lolos: Accessibility ≥ 90 (F6-A4) dan Performance ≥ 85 (T-32b) — terpenuhi di
+semua halaman. Beranda: LCP 0,8 dtk, CLS 0, TBT 20 ms.
+
+## Kontras (token teks di atas latar)
+
+| Pasangan | Rasio | AA teks normal (≥4,5) |
+|---|---:|---|
+| `ink` di atas putih | 14,80 | Lolos |
+| `ink-muted` di atas putih | 4,97 | Lolos |
+| `ink-muted` di atas `surface-alt` | 4,63 | Lolos |
+| `brand` di atas putih / sebaliknya | 8,54 | Lolos |
+| `brand` di atas `brand-soft` | 7,95 | Lolos |
+| `success-ink` di atas `success-surface` | 7,37 | Lolos |
+| `warning-ink` di atas `warning-surface` | 9,59 | Lolos |
+| `danger-ink` di atas `danger-surface` | 8,80 | Lolos |
+| `info-ink` di atas `info-surface` | 10,30 | Lolos |
+| Teks di atas `accent` (kuning) | 10,74 | Lolos |
+
+## Temuan dan perbaikan
+
+1. **Teks skip-link kosong.** Komponen `x-a11y.skip-link` memakai
+   `{{ $slot ?? '...' }}`, tetapi `$slot` komponen anonim selalu berupa objek
+   (kosong, bukan `null`) sehingga teks tidak pernah tercetak. Diperbaiki dengan
+   prop `text` berdefault "Lewati ke konten utama".
+2. **Tanggal berbahasa Inggris.** Lima view memakai `format('d M Y')` sehingga bulan
+   tampil dalam bahasa Inggris ("25 Dec 2026"). Diganti `translatedFormat('d M Y')`
+   (mis. "25 Des 2026") di detail lowongan, riwayat lamaran, antrean admin, dan
+   daftar lowongan employer.
+3. **State bicara berbagi.** Registrasi `Alpine.data('speech')` sebelumnya
+   mengembalikan objek yang sama untuk semua tombol, sehingga label
+   Bacakan/Berhenti saling memengaruhi antar-instance (diperbaiki pada T-30).
+
+## Responsif (T-31b)
+
+Screenshot 360/768/1280 px untuk kelima halaman di `docs/audit/screenshots/`:
+
+- Navigasi utama kolaps menjadi tombol menu (44 px) di 360 px; panel aksesibilitas
+  tetap terlihat dan tidak menutupi konten.
+- Filter lowongan menumpuk vertikal di layar sempit; kartu pelatihan dan saran
+  pelatihan satu kolom di 360 px, dua kolom di 768 px ke atas.
+- Tidak ada konten terpotong horizontal pada kelima halaman di ketiga lebar.
+
+## Performa (T-32b)
+
+- **Tanpa N+1:** mode ketat Eloquent (`Model::shouldBeStrict`) aktif di luar
+  production, sehingga lazy loading melempar galat saat tes berjalan. Daftar
+  pelatihan memuat progres pengguna yang difilter di service
+  (`TrainingService::list`), saran pelatihan memuat keahlian yang cocok
+  (`TrainingSuggestionService`), dan kartu lowongan memuat employer, keahlian,
+  serta akomodasi sejak query.
+- **Indeks:** `jobs.status`, `trainings.category`, kunci asing `otp_codes`,
+  `training_progress`, dan `applications` terindeks sesuai migrasi batch 1–2.
+- **Font:** hanya Atkinson Hyperlegible latin 400 dan 700 yang dimuat
+  (`resources/css/app.css`).
+- **Produksi:** jalankan `php artisan optimize` setelah `migrate --seed`
+  (tercatat juga di README).
+
+## Sisa pekerjaan manual
+
+Uji pembaca layar manual (NVDA/VoiceOver) adalah T-31c; audit ini mencakup
+struktural, kontras, keyboard-path (skip-link, fokus terlihat, `aria-expanded` pada
+menu), dan Lighthouse, tetapi bukan pengganti uji pembaca layar nyata.

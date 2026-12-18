@@ -12,7 +12,7 @@
                 &middot; {{ $scoredJob->job->salary_note }}
             @endif
             @if ($scoredJob->job->deadline_at)
-                &middot; Tenggat {{ $scoredJob->job->deadline_at->format('d M Y') }}
+                &middot; Tenggat {{ $scoredJob->job->deadline_at->translatedFormat('d M Y') }}
             @endif
         </p>
 
