@@ -10,7 +10,7 @@
         <header class="border-b border-line bg-surface">
             <div class="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-3 px-4">
                 <a href="{{ route('admin.dashboard') }}" class="flex min-h-11 items-center rounded-lg">
-                    <img src="{{ asset('images/brand/logo_txt_right.svg') }}" alt="KITARA" class="h-10 w-auto">
+                    <x-brand.logo variant="right" alt="KITARA" class="h-10 w-auto" />
                 </a>
                 <p class="font-bold text-brand">Panel Admin</p>
             </div>

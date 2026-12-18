@@ -1,0 +1,1 @@
+<x-layout.app title="Sesi berakhir"><main class="mx-auto max-w-xl text-center"><h1 class="text-3xl font-bold text-ink">419 — Sesi berakhir</h1><p class="mt-3 text-ink-muted">Muat ulang halaman atau masuk kembali untuk melanjutkan.</p><p class="mt-6"><x-ui.button href="{{ route('login') }}">Masuk kembali</x-ui.button></p></main></x-layout.app>

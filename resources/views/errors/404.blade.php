@@ -1,0 +1,1 @@
+<x-layout.app title="Halaman tidak ditemukan"><main class="mx-auto max-w-xl text-center"><h1 class="text-3xl font-bold text-ink">404 — Halaman tidak ditemukan</h1><p class="mt-3 text-ink-muted">Alamat yang Anda buka tidak tersedia atau sudah berpindah.</p><p class="mt-6"><x-ui.button href="{{ url('/') }}">Kembali ke beranda</x-ui.button></p></main></x-layout.app>

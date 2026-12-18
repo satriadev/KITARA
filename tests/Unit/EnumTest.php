@@ -7,6 +7,7 @@ use App\Enums\DisabilityType;
 use App\Enums\JobStatus;
 use App\Enums\Role;
 use App\Enums\SkillType;
+use App\Enums\TrainingCategory;
 
 it('defines the expected role values', function () {
     expect(array_column(Role::cases(), 'value'))
@@ -30,4 +31,9 @@ it('defines the expected skill type values', function () {
 it('defines the expected application status values', function () {
     expect(array_column(ApplicationStatus::cases(), 'value'))
         ->toBe(['submitted', 'reviewed', 'interview', 'accepted', 'rejected']);
+});
+
+it('defines the expected training category values', function () {
+    expect(array_column(TrainingCategory::cases(), 'value'))
+        ->toBe(['interview', 'answer_building', 'technical']);
 });

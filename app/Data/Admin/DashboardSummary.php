@@ -14,5 +14,7 @@ readonly class DashboardSummary
     public function __construct(
         public int $pendingJobs,
         public array $userCounts,
+        public int $pendingEvents = 0,
+        public int $openReports = 0,
     ) {}
 }
