@@ -11,7 +11,7 @@
         <header x-data="dropdown" class="border-b border-line bg-surface">
             <div class="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-3 px-4">
                 <a href="{{ url('/') }}" class="flex min-h-11 items-center rounded-lg">
-                    <img src="{{ asset('images/brand/logo_txt_right.svg') }}" alt="KITARA" class="h-10 w-auto">
+                    <x-brand.logo variant="right" alt="KITARA" class="h-10 w-auto" />
                 </a>
 
                 <nav aria-label="Utama" class="hidden items-center gap-1 md:flex">
@@ -51,7 +51,7 @@
         <footer data-surface="brand" class="bg-neutral-900 text-white">
             <div class="mx-auto flex w-full max-w-6xl flex-col gap-2 px-4 py-8">
                 <div class="flex items-center gap-2">
-                    <img src="{{ asset('images/brand/logo_white.svg') }}" alt="" class="h-8 w-auto">
+                    <x-brand.logo variant="white" alt="" class="h-8 w-auto" />
                     <span class="text-lg font-bold">KITARA</span>
                 </div>
                 <p class="text-sm text-neutral-200">

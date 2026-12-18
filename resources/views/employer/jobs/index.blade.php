@@ -13,7 +13,7 @@
                         <p class="mt-1 text-sm text-ink-muted">
                             {{ $job->location }} &middot; {{ $job->work_type->label() }}
                             @if ($job->deadline_at)
-                                &middot; Tenggat {{ $job->deadline_at->format('d M Y') }}
+                                &middot; Tenggat {{ $job->deadline_at->translatedFormat('d M Y') }}
                             @endif
                         </p>
                         @if ($job->moderation_note)

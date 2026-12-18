@@ -4,6 +4,12 @@ declare(strict_types=1);
 
 use App\Models\User;
 
+it('renders static policy and terms views', function () {
+    $this->get(route('about'))->assertOk()->assertSee('Tentang KITARA');
+    $this->get(route('privacy'))->assertOk()->assertSee('Kebijakan Privasi')->assertSee('Undang-Undang RI Nomor 27 Tahun 2022');
+    $this->get(route('terms'))->assertOk()->assertSee('Syarat & Ketentuan');
+});
+
 it('renders the registration page with accessible landmarks and form labels', function () {
     $this->get(route('register'))
         ->assertOk()

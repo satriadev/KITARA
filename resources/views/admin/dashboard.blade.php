@@ -2,10 +2,20 @@
     <section aria-labelledby="admin-heading" class="space-y-6">
         <h1 id="admin-heading" class="text-2xl font-bold text-ink">Dashboard Admin</h1>
 
-        <x-ui.card>
-            <p class="text-sm font-bold text-ink-muted">Lowongan menunggu moderasi</p>
-            <p class="mt-1 text-3xl font-bold text-ink">{{ $summary->pendingJobs }}</p>
-        </x-ui.card>
+        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <x-ui.card>
+                <p class="text-sm font-bold text-ink-muted">Lowongan menunggu moderasi</p>
+                <p class="mt-1 text-3xl font-bold text-ink">{{ $summary->pendingJobs }}</p>
+            </x-ui.card>
+            <x-ui.card>
+                <p class="text-sm font-bold text-ink-muted">Acara menunggu moderasi</p>
+                <p class="mt-1 text-3xl font-bold text-ink">{{ $summary->pendingEvents }}</p>
+            </x-ui.card>
+            <x-ui.card>
+                <p class="text-sm font-bold text-ink-muted">Laporan terbuka</p>
+                <p class="mt-1 text-3xl font-bold text-ink">{{ $summary->openReports }}</p>
+            </x-ui.card>
+        </div>
 
         <x-ui.card>
             <x-slot:header>

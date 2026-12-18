@@ -1,0 +1,1 @@
+<x-layout.app title="Akses ditolak"><main class="mx-auto max-w-xl text-center"><h1 class="text-3xl font-bold text-ink">403 — Akses ditolak</h1><p class="mt-3 text-ink-muted">Anda tidak memiliki izin untuk membuka halaman ini.</p><p class="mt-6"><x-ui.button href="{{ url('/') }}">Kembali ke beranda</x-ui.button></p></main></x-layout.app>

@@ -12,7 +12,7 @@
                             </a>
                         </h2>
                         <p class="mt-1 text-sm text-ink-muted">
-                            {{ $application->job->location }} &middot; {{ $application->created_at->format('d M Y') }}
+                            {{ $application->job->location }} &middot; {{ $application->created_at->translatedFormat('d M Y') }}
                         </p>
                     </div>
                     <x-ui.badge

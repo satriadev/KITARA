@@ -68,6 +68,17 @@
                     <x-ui.input name="password_confirmation" type="password" autocomplete="new-password" required />
                 </x-form.field>
 
+                <label for="accepted" class="flex min-h-11 cursor-pointer items-start gap-2 text-ink">
+                    <input id="accepted" type="checkbox" name="accepted" value="1" class="mt-1 size-5 shrink-0 accent-brand" required @checked(old('accepted') === '1')>
+                    <span>
+                        Saya menyetujui
+                        <a href="{{ route('terms') }}" class="font-bold text-brand underline" target="_blank" rel="noopener">Syarat & Ketentuan</a>
+                        dan
+                        <a href="{{ route('privacy') }}" class="font-bold text-brand underline" target="_blank" rel="noopener">Kebijakan Privasi</a>
+                        KITARA.
+                    </span>
+                </label>
+
                 <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
                     <x-ui.button type="submit" variant="primary">Daftar</x-ui.button>
                     <a href="{{ route('login') }}" class="font-bold text-brand underline hover:text-brand-hover">

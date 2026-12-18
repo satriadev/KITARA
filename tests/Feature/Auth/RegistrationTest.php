@@ -20,6 +20,7 @@ function registerPayload(array $overrides = []): array
         'password_confirmation' => 'kata-sandi-rahasia',
         'role' => Role::Applicant->value,
         'disability_type' => DisabilityType::Deaf->value,
+        'accepted' => '1',
     ], $overrides);
 }
 
@@ -47,6 +48,14 @@ it('registers an applicant with a disability type and a hashed password', functi
         ->and($user->password)->not->toBe('kata-sandi-rahasia');
 
     Mail::assertSent(OtpMail::class, fn (OtpMail $mail): bool => $mail->hasTo('rina@kitara.test'));
+});
+
+it('requires acceptance of terms and privacy policy', function () {
+    $this->post(route('register.store'), registerPayload([
+        'accepted' => null,
+    ]))->assertSessionHasErrors('accepted');
+
+    expect(User::query()->count())->toBe(0);
 });
 
 it('registers an employer without a disability type', function () {

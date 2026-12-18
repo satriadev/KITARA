@@ -11,6 +11,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Job;
 use App\Services\Jobs\JobRecommendationService;
 use App\Services\Jobs\JobService;
+use App\Services\Training\TrainingSuggestionService;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
@@ -26,18 +27,26 @@ class JobController extends Controller
         return view('jobs.index')
             ->with('scoredJobs', $recommendations->forApplicant($user, $filter))
             ->with('filter', $filter)
+            ->with('hasChecklist', $user->skills()->exists())
             ->with('workTypes', WorkType::options())
             ->with('accommodationOptions', $jobs->accommodationOptions());
     }
 
-    public function show(Request $request, JobRecommendationService $recommendations, Job $job): View
-    {
+    public function show(
+        Request $request,
+        JobRecommendationService $recommendations,
+        TrainingSuggestionService $suggestions,
+        Job $job,
+    ): View {
         $user = $request->user();
         abort_if($user === null, 401);
         abort_unless($user->can('view', $job), 403);
 
+        $scoredJob = $recommendations->scoreJob($job, $user);
+
         return view('jobs.show')
-            ->with('scoredJob', $recommendations->scoreJob($job, $user));
+            ->with('scoredJob', $scoredJob)
+            ->with('trainingSuggestions', $suggestions->forMissingSkills($scoredJob->match->missingSkillIds));
     }
 
     private function filterFrom(Request $request): JobFilter

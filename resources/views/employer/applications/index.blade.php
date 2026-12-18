@@ -10,7 +10,7 @@
                 <div class="flex flex-wrap items-start justify-between gap-3">
                     <div>
                         <h2 class="font-bold text-ink">{{ $scoredApplication->application->user->name }}</h2>
-                        <p class="mt-1 text-sm text-ink-muted">{{ $scoredApplication->application->created_at->format('d M Y') }}</p>
+                        <p class="mt-1 text-sm text-ink-muted">{{ $scoredApplication->application->created_at->translatedFormat('d M Y') }}</p>
                     </div>
                     <x-job.match-badge :percentage="$scoredApplication->match->percentage" />
                 </div>

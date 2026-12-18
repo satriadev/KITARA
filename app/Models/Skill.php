@@ -35,4 +35,12 @@ class Skill extends Model
     {
         return $this->belongsToMany(Job::class, 'job_skills')->withPivot('type');
     }
+
+    /**
+     * @return BelongsToMany<Training, $this>
+     */
+    public function trainings(): BelongsToMany
+    {
+        return $this->belongsToMany(Training::class, 'skill_trainings');
+    }
 }

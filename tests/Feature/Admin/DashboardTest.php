@@ -50,7 +50,9 @@ it('shows the summary to a verified admin', function () {
         ->get(route('admin.dashboard'))
         ->assertOk()
         ->assertSee('Dashboard Admin')
-        ->assertSee('Lowongan menunggu moderasi');
+        ->assertSee('Lowongan menunggu moderasi')
+        ->assertSee('Acara menunggu moderasi')
+        ->assertSee('Laporan terbuka');
 });
 
 it('forbids non-admin roles from the admin dashboard', function (Role $role) {
