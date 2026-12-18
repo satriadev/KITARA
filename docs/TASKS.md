@@ -87,7 +87,7 @@ Perbarui status setiap selesai (command `/done T-xx`). Gunakan `/next-task S` at
 | T-29 | Modul "Penyusunan Jawaban Wawancara" (F3-A4) | P | T-28 | DONE |
 | T-30 | `Alpine.data('speech')` + `x-a11y.speak-button` (TTS id-ID, tombol berhenti, fallback) dipasang di lowongan dan pelatihan | P | T-09, T-23 | DONE |
 | T-31 | Audit aksesibilitas: keyboard, fokus, kontras, label, heading; Lighthouse ≥ 90 pada 5 halaman (F6-A4) | P | T-28, T-30 | DONE |
-| T-32 | Tes feature alur utama: registrasi->OTP->checklist->rekomendasi->lamar | S | T-24, T-27 | TODO |
+| T-32 | Tes feature alur utama: registrasi->OTP->checklist->rekomendasi->lamar | S | T-24, T-27 | DONE |
 
 ## Hari 5 (Jum 11 Des): Pemantapan
 
