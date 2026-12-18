@@ -45,12 +45,18 @@
         @forelse ($scoredJobs as $scoredJob)
             <x-job.card :scored-job="$scoredJob" />
         @empty
-            <x-ui.empty-state title="Tidak ada lowongan yang cocok">
-                Coba longgarkan filter, atau lengkapi checklist keahlian di profil Anda.
-                <x-slot:action>
-                    <x-ui.button :href="route('profile.edit')" variant="secondary">Lengkapi Profil</x-ui.button>
-                </x-slot:action>
-            </x-ui.empty-state>
+            @if (! $hasChecklist)
+                <x-ui.empty-state title="Checklist keahlian belum diisi">
+                    Lengkapi profil dan pilih keahlian agar lowongan dapat dihitung kecocokannya.
+                    <x-slot:action>
+                        <x-ui.button :href="route('profile.edit')" variant="primary">Lengkapi Checklist</x-ui.button>
+                    </x-slot:action>
+                </x-ui.empty-state>
+            @else
+                <x-ui.empty-state title="Tidak ada lowongan yang cocok">
+                    Coba ubah kata kunci, tipe kerja, atau akomodasi pada filter di atas.
+                </x-ui.empty-state>
+            @endif
         @endforelse
 
         {{ $scoredJobs->links() }}

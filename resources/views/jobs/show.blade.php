@@ -12,13 +12,16 @@
                 &middot; {{ $scoredJob->job->salary_note }}
             @endif
             @if ($scoredJob->job->deadline_at)
-                &middot; Tenggat {{ $scoredJob->job->deadline_at->format('d M Y') }}
+                &middot; Tenggat {{ $scoredJob->job->deadline_at->translatedFormat('d M Y') }}
             @endif
         </p>
 
         <section aria-labelledby="description-heading">
-            <h2 id="description-heading" class="font-bold text-ink">Deskripsi</h2>
-            <p class="mt-2 text-ink">{{ $scoredJob->job->description }}</p>
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <h2 id="description-heading" class="font-bold text-ink">Deskripsi</h2>
+                <x-a11y.speak-button target="job-description" />
+            </div>
+            <p id="job-description" class="mt-2 text-ink">{{ $scoredJob->job->description }}</p>
         </section>
 
         <div class="grid gap-4 sm:grid-cols-2">
@@ -55,6 +58,20 @@
                 @endif
             </section>
         </div>
+
+        @if ($trainingSuggestions->isNotEmpty())
+            <section aria-labelledby="training-suggestions-heading" class="space-y-3">
+                <h2 id="training-suggestions-heading" class="font-bold text-ink">Pelatihan yang disarankan</h2>
+                <p class="text-ink-muted">
+                    Modul berikut membantu keahlian yang masih kurang pada lowongan ini.
+                </p>
+                <div class="grid gap-4 sm:grid-cols-2">
+                    @foreach ($trainingSuggestions as $training)
+                        <x-training.suggestion-card :training="$training" />
+                    @endforeach
+                </div>
+            </section>
+        @endif
 
         @if ($scoredJob->job->accommodations->isNotEmpty())
             <section aria-labelledby="accommodations-heading">

@@ -70,4 +70,12 @@ class User extends Authenticatable
     {
         return $this->hasMany(Application::class);
     }
+
+    /**
+     * @return HasMany<TrainingProgress, $this>
+     */
+    public function trainingProgress(): HasMany
+    {
+        return $this->hasMany(TrainingProgress::class);
+    }
 }

@@ -1,0 +1,1 @@
+<x-layout.app title="Terlalu banyak percobaan"><main class="mx-auto max-w-xl text-center"><h1 class="text-3xl font-bold text-ink">429 — Terlalu banyak percobaan</h1><p class="mt-3 text-ink-muted">Silakan tunggu beberapa saat sebelum mencoba lagi.</p><p class="mt-6"><x-ui.button href="{{ url('/') }}">Kembali ke beranda</x-ui.button></p></main></x-layout.app>

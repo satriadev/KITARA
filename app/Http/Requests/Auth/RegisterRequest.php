@@ -25,6 +25,7 @@ class RegisterRequest extends AuthRequest
             'email' => ['required', 'string', 'email', 'max:255', Rule::unique('users', 'email')],
             'password' => ['required', 'string', 'min:8', 'confirmed'],
             'role' => ['required', Rule::in($registerableRoles)],
+            'accepted' => ['accepted'],
             'disability_type' => [
                 Rule::requiredIf($this->input('role') === Role::Applicant->value),
                 'nullable',
@@ -46,6 +47,7 @@ class RegisterRequest extends AuthRequest
             'password.confirmed' => 'Konfirmasi kata sandi tidak cocok.',
             'role.required' => 'Peran wajib dipilih.',
             'role.in' => 'Peran yang dipilih tidak tersedia.',
+            'accepted.accepted' => 'Anda wajib menyetujui Syarat & Ketentuan dan Kebijakan Privasi.',
             'disability_type.required_if' => 'Jenis disabilitas wajib dipilih untuk pelamar.',
             'disability_type.prohibited_if' => 'Jenis disabilitas hanya untuk pelamar.',
             'disability_type.in' => 'Jenis disabilitas yang dipilih tidak tersedia.',

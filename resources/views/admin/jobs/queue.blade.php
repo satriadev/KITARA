@@ -44,7 +44,7 @@
                         </div>
                         <div>
                             <dt class="font-bold text-ink">Tenggat</dt>
-                            <dd class="text-ink-muted">{{ $job->deadline_at?->format('d M Y') ?? '—' }}</dd>
+                            <dd class="text-ink-muted">{{ $job->deadline_at?->translatedFormat('d M Y') ?? '—' }}</dd>
                         </div>
                     </dl>
                 </div>
