@@ -68,6 +68,29 @@ it('labels the login and interview practice fields', function () {
         ->assertSee('aria-label="Progres modul', false);
 });
 
+it('exposes landmarks and labelled controls for screen readers', function () {
+    $employer = User::factory()->employer()->create();
+
+    $this->get('/')
+        ->assertOk()
+        ->assertSee('<header', false)
+        ->assertSee('<main', false)
+        ->assertSee('<footer', false)
+        ->assertSee('aria-label="Utama"', false)
+        ->assertSee('aria-label="Navigasi seluler"', false)
+        ->assertSee('aria-controls="mobile-nav"', false)
+        ->assertSee('Ukuran teks')
+        ->assertSee('Kontras');
+
+    $this->actingAs($employer)
+        ->get(route('employer.jobs.create'))
+        ->assertOk()
+        ->assertSee('<label for="title"', false)
+        ->assertSee('<label for="description"', false)
+        ->assertSee('<label for="location"', false)
+        ->assertSee('<label for="work_type"', false);
+});
+
 it('keeps a visible focus style in the stylesheet', function () {
     $css = (string) file_get_contents(resource_path('css/app.css'));
 

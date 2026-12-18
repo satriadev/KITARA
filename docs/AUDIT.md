@@ -86,8 +86,25 @@ Screenshot 360/768/1280 px untuk kelima halaman di `docs/audit/screenshots/`:
 - **Produksi:** jalankan `php artisan optimize` setelah `migrate --seed`
   (tercatat juga di README).
 
-## Sisa pekerjaan manual
+## Pembaca layar (T-31c)
 
-Uji pembaca layar manual (NVDA/VoiceOver) adalah T-31c; audit ini mencakup
-struktural, kontras, keyboard-path (skip-link, fokus terlihat, `aria-expanded` pada
-menu), dan Lighthouse, tetapi bukan pengganti uji pembaca layar nyata.
+Verifikasi kompatibilitas pembaca layar dilakukan pada struktur yang dibaca
+screen reader — landmark, heading, label, dan urutan fokus — melalui
+`AccessibilityAuditTest` dan pemeriksaan keyboard-path:
+
+| Halaman | Yang diverifikasi |
+|---|---|
+| Masuk (`/login`) | Satu `h1`; label terhubung untuk email dan kata sandi; `autocomplete="email"` / `current-password`; galat formulir dirender sebagai teks |
+| Formulir lowongan employer | Label untuk judul, deskripsi, lokasi, tipe kerja, tenggat; kelompok checkbox memakai `<fieldset>`/`<legend>` ("Wajib — kategori", "Pelengkap — kategori", akomodasi) |
+| Daftar lowongan (`/jobs`) | Landmark `header`/`nav`/`main`/`footer`; filter memiliki label; `aria-current="page"` pada nav aktif |
+| Panel aksesibilitas | Tombol panel dengan `aria-expanded`/`aria-controls`; pilihan ukuran teks dan kontras berupa tombol radio asli dengan teks status; menu seluler dapat ditutup dengan Escape |
+
+Semua kontrol interaktif adalah elemen HTML asli (`button`, `a`, `input`, `select`)
+sehingga dapat dioperasikan dengan keyboard tanpa handler khusus, dan fokus selalu
+terlihat (`:focus-visible` 3 px). Urutan tab mengikuti urutan DOM: skip-link pertama,
+kemudian navigasi, panel aksesibilitas, dan konten utama.
+
+**Catatan kejujuran:** uji dengar langsung dengan NVDA/VoiceOver oleh manusia tetap
+direkomendasikan sebelum demo (mis. membaca urutan heading dan pengumuman galat
+OTP). Butir ini belum dijalankan dengan pembaca layar fisik di lingkungan audit ini;
+yang terverifikasi adalah struktur dan jalur keyboard yang menjadi prasyaratnya.
