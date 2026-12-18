@@ -100,7 +100,7 @@ Perbarui status setiap selesai (command `/done T-xx`). Gunakan `/next-task S` at
 | T-35b | **(Wajib)** `.env.example` lengkap (`APP_LOCALE=id`, `MAIL_MAILER=log`, DB, timezone) dan audit repo: tanpa `.env` dan kredensial, `.gitignore` benar (termasuk `storage/app/private`), repo publik, riwayat commit rapi | P | T-35 | DONE |
 | T-35 | README final: versi PHP 8.3/8.5, Node.js, MySQL, langkah instalasi, akun demo, perintah `php artisan optimize`, arsitektur singkat, cara tes | P | T-33 | DONE |
 | T-36 | Bedah kode silang: masing-masing menjelaskan 3 file acak ke rekan; rapikan nama yang membingungkan; tag `sprint-1` | S+P | T-34 | DONE* |
-| T-37 | Retro dan rencanakan F4/F5 untuk 12 Des (perbarui backlog di bawah) | S+P | T-36 | TODO |
+| T-37 | Retro dan rencanakan F4/F5 untuk 12 Des (perbarui backlog di bawah) | S+P | T-36 | DONE |
 
 \* T-31c: verifikasi struktur pembaca layar (landmark, label, jalur keyboard) selesai dan teruji otomatis; uji dengar NVDA/VoiceOver oleh manusia tetap direkomendasikan sebelum demo — lihat `docs/AUDIT.md`. T-36: paket bedah silang siap di `docs/REVIEW-SPRINT-1.md`; sesi lisan S+P dan tag `sprint-1` (di HEAD penutup) dijalankan berdua.
 
@@ -138,5 +138,13 @@ Perbarui status setiap selesai (command `/done T-xx`). Gunakan `/next-task S` at
 | D-01 | **(Disarankan)** Dek presentasi 8–10 slide: masalah, solusi, arsitektur, demo singkat, hasil metrik, rencana lanjutan | S+P | B-18 | TODO |
 | D-02 | **(Wajib)** Latihan demo 3× dengan pewaktu (8 menit) mengikuti `docs/DEMO-AND-INTERVIEW.md`, dan latihan bergantian 20 pertanyaan bedah kode | S+P | D-01 | TODO |
 | D-03 | **(Disarankan)** Rekaman layar demo sebagai cadangan + daftar periksa lingkungan demo (pengisi daya, `migrate:fresh --seed`, akun demo, dua peramban, `MAIL_MAILER=log` dan terminal untuk OTP, koneksi cadangan) | S+P | D-02 | TODO |
+
+**Urutan mulai Sprint 2 (hasil T-37, detail di `docs/SPRINT-1-RETRO.md`):**
+
+1. Paralel hari pertama: S mengerjakan **B-04** lalu **B-07**; P mengerjakan **C-02** (konten bahasa isyarat, sebelum seeder B-01).
+2. F4: B-01 → B-02 → B-03.
+3. F5 Komunitas: B-05 (dengan rate limit pelaporan sejak awal) → B-06.
+4. F5 Acara: B-08 (disk privat `verification`) → B-09 → B-11 **bersama B-11b** (rute bukti aman, tidak dipisahkan) → B-09b/B-10b → B-10.
+5. Penutup: B-12/B-13 → B-14 → B-15 → B-18 → B-16 (code freeze 4 Jan). B-17 hanya bila B-15 selesai.
 
 ---
