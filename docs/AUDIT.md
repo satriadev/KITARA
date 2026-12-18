@@ -1,7 +1,8 @@
-# Laporan Audit Sprint 1 — Aksesibilitas, Responsif, Performa
+# Laporan Audit Sprint 1 — Aksesibilitas, Responsif, Performa, Keamanan
 
 Tanggal: 18 Desember 2026. Lingkup: T-31 (audit aksesibilitas F6-A4), T-31b (uji
-responsif), T-32b (audit performa). Bukti screenshot ada di `docs/audit/screenshots/`.
+responsif), T-32b (audit performa), T-33b (audit keamanan). Bukti screenshot ada di
+`docs/audit/screenshots/`.
 
 ## Metode
 
@@ -108,3 +109,19 @@ kemudian navigasi, panel aksesibilitas, dan konten utama.
 direkomendasikan sebelum demo (mis. membaca urutan heading dan pengumuman galat
 OTP). Butir ini belum dijalankan dengan pembaca layar fisik di lingkungan audit ini;
 yang terverifikasi adalah struktur dan jalur keyboard yang menjadi prasyaratnya.
+
+## Keamanan (T-33b)
+
+| Periksa | Hasil |
+|---|---|
+| `$fillable` eksplisit semua model | Lolos — 8 model memiliki `$fillable` eksplisit; dijaga tes refleksi `SecurityAuditTest` agar model baru tidak lupa |
+| Unggahan berkas | Belum ada fitur unggah pada sprint ini (F1–F3); tidak ada `UploadedFile`/input file di `app/` dan view. Bukti acara (F5) wajib memakai disk privat `verification` saat dikerjakan |
+| Rate limiting | Login: 5 percobaan/menit per email+IP (`LoginRequest`). Registrasi: `throttle:10,1`. Verifikasi OTP: `throttle:10,1` ditambah batas 5 percobaan per kode di `OtpService`. Kirim ulang OTP: `throttle:5,1` ditambah cooldown 60 detik di service. Pelaporan (F5) belum ada |
+| Kata sandi & OTP | Kata sandi di-hash Laravel (`hashed` cast); OTP disimpan sebagai `code_hash`, berlaku 5 menit, maks. 5 percobaan |
+| Registrasi admin | Peran `admin` dikeluarkan dari pilihan publik dan ditolak service (`RegistrationService`) |
+| Data pribadi di log | Tidak ada pemanggilan `Log::` di `app/`; email/telepon/jenis disabilitas tidak ditulis ke log |
+| Rahasia di repo | Hanya `.env.example` yang terlacak git; tanpa `APP_KEY`/kredensial nyata. Kata sandi `password` hanya untuk akun demo/factory |
+| Produksi | Panduan production: `APP_DEBUG=false`, `php artisan optimize`, `MAIL_MAILER` nyata; lihat README |
+
+Perbaikan pada audit ini: menambah throttle rute untuk registrasi, verifikasi OTP,
+dan kirim ulang OTP (sebelumnya hanya login yang dibatasi), disertai tes regresi.

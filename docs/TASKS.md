@@ -95,7 +95,7 @@ Perbarui status setiap selesai (command `/done T-xx`). Gunakan `/next-task S` at
 |---|---|---|---|---|
 | T-landing | Landing page utama (hero, tiga CTA peran, statistik cepat) | S | - | DONE |
 | T-31c | **(Disarankan)** Uji manual pembaca layar (NVDA atau VoiceOver) pada login, formulir lowongan, daftar lowongan, dan panel aksesibilitas; catat dan perbaiki temuan | P | T-31 | DONE* |
-| T-33b | **(Wajib)** Audit keamanan: `$fillable`/guarded pada semua model, validasi unggahan (mime, ukuran), rate limit (login, OTP, kirim ulang, lapor), `APP_DEBUG=false` pada panduan produksi, tanpa data pribadi di log, tanpa rahasia di repo | S | T-32 | TODO |
+| T-33b | **(Wajib)** Audit keamanan: `$fillable`/guarded pada semua model, validasi unggahan (mime, ukuran), rate limit (login, OTP, kirim ulang, lapor), `APP_DEBUG=false` pada panduan produksi, tanpa data pribadi di log, tanpa rahasia di repo | S | T-32 | DONE |
 | T-34 | Penyapuan refaktor: jalankan `/review` per domain, perbaiki temuan, ukur metrik (JSCPD, PHPMD) | S+P | T-32 | TODO |
 | T-35b | **(Wajib)** `.env.example` lengkap (`APP_LOCALE=id`, `MAIL_MAILER=log`, DB, timezone) dan audit repo: tanpa `.env` dan kredensial, `.gitignore` benar (termasuk `storage/app/private`), repo publik, riwayat commit rapi | P | T-35 | TODO |
 | T-35 | README final: versi PHP 8.3/8.5, Node.js, MySQL, langkah instalasi, akun demo, perintah `php artisan optimize`, arsitektur singkat, cara tes | P | T-33 | TODO |
