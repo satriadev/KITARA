@@ -125,3 +125,23 @@ yang terverifikasi adalah struktur dan jalur keyboard yang menjadi prasyaratnya.
 
 Perbaikan pada audit ini: menambah throttle rute untuk registrasi, verifikasi OTP,
 dan kirim ulang OTP (sebelumnya hanya login yang dibatasi), disertai tes regresi.
+
+## Refaktor (T-34)
+
+Penyapuan per domain dijalankan dengan metrik proyek (`composer check`):
+
+| Alat | Hasil |
+|---|---|
+| PHPMD (`phpmd app text phpmd.xml`) | Bersih — tidak ada pelanggaran (kompleksitas, panjang method, kode tak terpakai) |
+| Larastan level 6 | Bersih dalam `composer check` |
+| JSCPD | Duplikasi 4,14% baris (269/6.494), 32 clone — di bawah ambang 5% |
+| Pest | 179 tes lolos (895 assertion) |
+| Blade terpanjang | `jobs/show.blade.php` 103 baris — di bawah batas 150 |
+| Sisa penanda | Tidak ada `TODO`/`FIXME`, `console.*`, atau kode terkomentar di `app/`, `resources/`, `routes/` |
+
+Clone terbesar adalah pola struktural FormRequest (`authorize` + `rules` + `messages`)
+dan deklarasi relasi model antar-berkas lama; keduanya adalah pola yang memang
+disengaja per domain. Membuat kelas dasar hanya untuk menekan angka duplikasi
+dipertimbangkan dan ditolak: abstraksi tersebut tidak mengurangi tanggung jawab
+dan justru menyembunyikan aturan validasi per domain. Modul `speech` yang sebelumnya
+belum terpasang kini terpakai di T-29/T-30, sehingga tidak ada kode mati di Alpine.
