@@ -59,4 +59,4 @@ const speech = {
     },
 };
 
-Alpine.data('speech', () => speech);
+Alpine.data('speech', () => ({ ...speech }));

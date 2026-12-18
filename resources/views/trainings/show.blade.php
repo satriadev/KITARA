@@ -41,6 +41,7 @@
                                     </x-ui.button>
                                 </form>
                             @endif
+                            <x-a11y.speak-button target="step-body-{{ $loop->iteration }}" />
                         </div>
                     </x-ui.card>
                 </li>

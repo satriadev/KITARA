@@ -140,3 +140,25 @@ it('shows the interview answer practice only on the answer building module', fun
         ->assertOk()
         ->assertDontSee('Latihan menyusun jawaban wawancara');
 });
+
+it('offers a read-aloud button on training steps and the job description', function () {
+    $applicant = User::factory()->applicant()->create();
+    $training = Training::factory()->create();
+
+    $this->actingAs($applicant)
+        ->get(route('trainings.show', $training))
+        ->assertOk()
+        ->assertSee('Bacakan')
+        ->assertSee('data-speak-target="step-body-1"', false)
+        ->assertSee('data-speak-target="step-body-2"', false);
+
+    $employer = User::factory()->employer()->create();
+    $job = Job::factory()->approved()->create(['employer_id' => $employer->id]);
+
+    $this->actingAs($applicant)
+        ->get(route('jobs.show', $job))
+        ->assertOk()
+        ->assertSee('Bacakan')
+        ->assertSee('data-speak-target="job-description"', false)
+        ->assertSee('id="job-description"', false);
+});

@@ -17,8 +17,11 @@
         </p>
 
         <section aria-labelledby="description-heading">
-            <h2 id="description-heading" class="font-bold text-ink">Deskripsi</h2>
-            <p class="mt-2 text-ink">{{ $scoredJob->job->description }}</p>
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <h2 id="description-heading" class="font-bold text-ink">Deskripsi</h2>
+                <x-a11y.speak-button target="job-description" />
+            </div>
+            <p id="job-description" class="mt-2 text-ink">{{ $scoredJob->job->description }}</p>
         </section>
 
         <div class="grid gap-4 sm:grid-cols-2">
