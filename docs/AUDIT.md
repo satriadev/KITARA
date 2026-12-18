@@ -145,3 +145,14 @@ disengaja per domain. Membuat kelas dasar hanya untuk menekan angka duplikasi
 dipertimbangkan dan ditolak: abstraksi tersebut tidak mengurangi tanggung jawab
 dan justru menyembunyikan aturan validasi per domain. Modul `speech` yang sebelumnya
 belum terpasang kini terpakai di T-29/T-30, sehingga tidak ada kode mati di Alpine.
+
+## Audit repo (T-35b)
+
+| Periksa | Hasil |
+|---|---|
+| `.env` terlacak git | Tidak — `git ls-files` hanya memuat `.env.example` |
+| `storage/app/private` | Terabaikan git (`storage/app/private/.gitignore` berisi `*`); diverifikasi dengan `git check-ignore` |
+| Rahasia di berkas terlacak | Tidak ditemukan pola `APP_KEY=base64`/kunci AWS pada berkas terlacak; `.env.example` kosong untuk semua rahasia |
+| Repo publik | `satriadev/KITARA` terverifikasi publik via GitHub API (tanpa login) |
+| `.env.example` | Lengkap: `APP_LOCALE=id`, `MAIL_MAILER=log`, DB (`kitara`), catatan timezone `config/app.php`, dan pengingat `APP_DEBUG=false` untuk produksi |
+| Riwayat commit | Pesan kecil berformat `feat(T-xx): ...` di branch `feat/T-28-to-T-37-closeout`, tidak di-push dari lingkungan audit |
