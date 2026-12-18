@@ -2,20 +2,31 @@
 
 KITARA adalah platform kerja inklusif untuk penyandang disabilitas fisik, tunarungu, dan tunawicara. Aplikasi ini
 membantu pelamar menemukan pekerjaan berdasarkan keahlian, menyarankan pelatihan untuk menutup kesenjangan keahlian,
-serta menyediakan komunitas dan acara inklusif yang dimoderasi.
+serta (pada pengembangan berikutnya) menyediakan komunitas dan acara inklusif yang dimoderasi.
+
+Sprint 1 mencakup F1 (akun + OTP), F2 (lowongan dan lamaran), F3 (pelatihan dan analisis kesenjangan keahlian),
+F6 (aksesibilitas), dan F7 (kerangka admin). F4 (bahasa isyarat) dan F5 (komunitas dan acara) direncanakan
+setelah sprint ini — lihat `docs/TASKS.md` bagian backlog.
 
 Dokumen rujukan:
 
 - [Arsitektur](docs/ARCHITECTURE.md)
 - [PRD](docs/PRD.md)
 - [Daftar tugas](docs/TASKS.md)
+- [Laporan audit](docs/AUDIT.md)
 - [Panduan demo dan wawancara](docs/DEMO-AND-INTERVIEW.md)
 
-## Stack
+## Persyaratan
 
-- PHP 8.3+ (Laravel 13), MySQL (tes memakai SQLite in-memory)
-- Blade + Blade Components, Alpine.js 3, Tailwind CSS 4, Vite 8
-- Pest 4, Larastan level 6, PHPMD, Pint, ESLint, Prettier, JSCPD
+| Kebutuhan | Versi |
+|---|---|
+| PHP | 8.3 atau 8.5 (`composer.json` meminta `^8.3`; CI menguji keduanya) |
+| Composer | 2.x |
+| Node.js + npm | Node 22+ (CI memakai Node 24) |
+| MySQL | 9.7 untuk pengembangan (tes memakai SQLite in-memory) |
+| Ekstensi PHP | mbstring, intl, bcmath, pdo_mysql, pdo_sqlite |
+
+Kode ditulis agar tetap kompatibel dengan PHP 8.3: fitur PHP 8.4+ tidak dipakai.
 
 ## Instalasi
 
@@ -23,28 +34,24 @@ Dokumen rujukan:
 composer install
 cp .env.example .env
 php artisan key:generate
+```
+
+Sesuaikan kredensial MySQL pada `.env` (`DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD`),
+buat database kosongnya, lalu:
+
+```bash
 php artisan migrate --seed
 npm install
 npm run build
+php artisan serve
 ```
 
-Sesuaikan kredensial MySQL pada `.env` sebelum menjalankan migrasi.
-
-## Perintah
-
-```bash
-php artisan serve        # jalankan server lokal
-composer check           # lint, analyse, mess, guard, test, dup
-composer fix             # format PHP dengan Pint
-php artisan test         # tes Pest
-npm run lint             # ESLint
-npm run build            # build aset Vite
-php artisan migrate:fresh --seed
-```
+Buka `http://localhost:8000`. Dengan `MAIL_MAILER=log`, kode OTP untuk registrasi
+baru tertulis di `storage/logs/laravel.log`.
 
 ## Akun demo
 
-Semua akun memakai kata sandi `password`.
+Semua akun memakai kata sandi `password` dan sudah terverifikasi OTP.
 
 | Email | Peran |
 |---|---|
@@ -54,8 +61,62 @@ Semua akun memakai kata sandi `password`.
 | `applicant.physical@kitara.test` | applicant (physical) |
 | `volunteer@kitara.test` | general |
 
+## Perintah
+
+```bash
+php artisan serve        # jalankan server lokal
+composer check           # gerbang mutu: Pint, Larastan, PHPMD, guard, Pest, JSCPD
+composer fix             # format PHP dengan Pint
+php artisan test         # tes Pest (SQLite in-memory)
+npm run lint             # ESLint
+npm run build            # build aset Vite
+php artisan migrate:fresh --seed
+```
+
+## Produksi
+
+```bash
+APP_DEBUG=false          # di .env produksi
+php artisan optimize     # cache konfigurasi, rute, dan event
+```
+
+Jangan pernah membagikan `.env` atau `APP_KEY`. Hanya `.env.example` yang terdaftar di git.
+
+## Arsitektur singkat
+
+Alur permintaan satu arah:
+
+```
+routes/{domain}.php → middleware (auth, otp.verified, role)
+→ FormRequest → Controller (tipis) → Service → Model → Blade Components
+```
+
+- `app/Services/{Domain}/` — logika bisnis; tidak bergantung pada request/session.
+  Contoh: `MatchingService` (murni, tanpa DB), `JobRecommendationService`,
+  `TrainingService`, `TrainingSuggestionService`, `ApplicationService`.
+- `app/Http/Requests/{Domain}/` — semua validasi; pesan galat berbahasa Indonesia.
+- `app/Enums/` — enum string-backed; `app/Data/` — DTO `readonly`.
+- `routes/web.php` hanya memuat `require` ke rute per domain (auth, profile, jobs, training, admin).
+- Blade tanpa `@php`/query; perilaku UI memakai `Alpine.data()` di `resources/js/alpine/`.
+
+Batas mutu ditegakkan alat: method ≤ 25 baris, kompleksitas siklomatik ≤ 10,
+nesting ≤ 3, Larastan level 6 tanpa baseline, duplikasi JSCPD < 5%, dan tes arsitektur
+(`tests/Unit/ArchTest.php`) untuk aturan lapisan.
+
+## Aksesibilitas
+
+- Panel aksesibilitas di setiap halaman: ukuran teks 3 tingkat dan kontras tinggi
+  (tersimpan di `localStorage`).
+- Tombol **Bacakan** (TTS `id-ID`) pada deskripsi lowongan dan langkah pelatihan,
+  dengan pesan cadangan bila peramban tidak mendukung.
+- Skip-link, landmark semantik, satu `h1` per halaman, label pada semua bidang,
+  fokus terlihat, target sentuh minimum 44 px, dan mode kontras tinggi.
+- Detail dan angka audit: [docs/AUDIT.md](docs/AUDIT.md).
+
 ## Hook pre-commit
 
 ```bash
 git config core.hooksPath .githooks
 ```
+
+Hook menjalankan `composer check`, `npm run lint`, dan `npm run build` sebelum commit.
