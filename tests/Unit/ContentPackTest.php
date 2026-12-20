@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 /*
  * Integritas paket konten C-02/C-03 (database/seeders/data/*.php).
- * Tes ini hanya memvalidasi struktur data; seeder sungguhannya
- * menunggu B-01 (materi) dan B-04/B-07 (komunitas & acara).
+ * Tes ini hanya memvalidasi struktur data; seeder materi dikerjakan
+ * pada B-01, seeder komunitas & acara menunggu B-04/B-07.
  */
 
 function signLessons(): array

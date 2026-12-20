@@ -78,4 +78,12 @@ class User extends Authenticatable
     {
         return $this->hasMany(TrainingProgress::class);
     }
+
+    /**
+     * @return HasMany<QuizAttempt, $this>
+     */
+    public function quizAttempts(): HasMany
+    {
+        return $this->hasMany(QuizAttempt::class);
+    }
 }
