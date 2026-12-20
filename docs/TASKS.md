@@ -104,22 +104,24 @@ Perbarui status setiap selesai (command `/done T-xx`). Gunakan `/next-task S` at
 
 \* T-31c: verifikasi struktur pembaca layar (landmark, label, jalur keyboard) selesai dan teruji otomatis; uji dengar NVDA/VoiceOver oleh manusia tetap direkomendasikan sebelum demo — lihat `docs/AUDIT.md`. T-36: paket bedah silang siap di `docs/REVIEW-SPRINT-1.md`; sesi lisan S+P dan tag `sprint-1` (di HEAD penutup) dijalankan berdua.
 
+\* C-02/C-03: konten selesai sebagai berkas data (`database/seeders/data/sign_lessons.php`, `community_demo.php`) + pratinjau di `docs/content/`, divalidasi `tests/Unit/ContentPackTest.php`. `video_url` sengaja `null` dan materi berstatus draf (belum ditinjau penutur Tuli); fakta kuota UU 8/2016 Pasal 53 sudah dicek. Seeder sungguhan menunggu B-01/B-04/B-07 — lihat checklist di `docs/content/README.md`.
+
 ---
 
 ## Backlog pasca-sprint (12 Des – 1 Jan): F4 dan F5
 
 | ID | Tugas | Pemilik | Bergantung | Status |
 |---|---|---|---|---|
-| B-01 | Migrasi + model + seeder: sign_lessons, quiz_questions, quiz_attempts | S | T-05, C-02 | TODO |
-| C-02 | **(Wajib untuk F4)** Konten bahasa isyarat: ≥ 6 materi (level 1–3), sumber video yang boleh disematkan (mis. `youtube-nocookie.com` atau tautan resmi), transkrip teks wajib, 3–5 soal kuis + penjelasan per materi. Kerjakan sebelum seeder B-01 | P | - | TODO |
-| B-02 | `QuizService` + tes; rute/controller bahasa isyarat | S | B-01 | TODO |
-| B-03 | View materi (video + transkrip) dan kuis (`Alpine.data('quiz')`), riwayat percobaan | P | B-02 | TODO |
-| B-04 | Migrasi + model: posts, comments, content_reports | S | T-05 | TODO |
-| B-05 | `PostService`, `ReportService` + tes; Komunitas controller | S | B-04 | TODO |
+| B-01 | Migrasi + model + seeder: sign_lessons, quiz_questions, quiz_attempts | S | T-05, C-02 | DONE |
+| C-02 | **(Wajib untuk F4)** Konten bahasa isyarat: ≥ 6 materi (level 1–3), sumber video yang boleh disematkan (mis. `youtube-nocookie.com` atau tautan resmi), transkrip teks wajib, 3–5 soal kuis + penjelasan per materi. Kerjakan sebelum seeder B-01 | P | - | DONE* |
+| B-02 | `QuizService` + tes; rute/controller bahasa isyarat | S | B-01 | DONE |
+| B-03 | View materi (video + transkrip) dan kuis (`Alpine.data('quiz')`), riwayat percobaan | P | B-02 | DONE |
+| B-04 | Migrasi + model: posts, comments, content_reports | S | T-05 | DONE |
+| B-05 | `PostService`, `ReportService` + tes; Komunitas controller | S | B-04 | DONE |
 | B-06 | View Komunitas: feed, komentar, lapor konten | P | B-05 | TODO |
 | B-07 | Migrasi + model: events, event_participants, event_reviews | S | T-05 | TODO |
 | B-08 | `EvidenceStorageService` (disk privat `verification`, hapus saat keputusan final) + tes | S | B-07 | TODO |
-| C-03 | **(Disarankan)** Data demo Komunitas dan acara: 5 postingan, 3 acara (`pending`, `approved`, `revision_requested`), 2 laporan konten, 1 acara dengan peserta | S | B-04, B-07 | TODO |
+| C-03 | **(Disarankan)** Data demo Komunitas dan acara: 5 postingan, 3 acara (`pending`, `approved`, `revision_requested`), 2 laporan konten, 1 acara dengan peserta | S | B-04, B-07 | DONE* |
 | B-09 | `EventService`, `StoreEventRequest`, `EventPolicy`, controller acara + tes | S | B-07, B-08 | TODO |
 | B-09b | **(Wajib)** Penyelenggara dapat mengedit dan mengirim ulang acara setelah `revision_requested` (status kembali `pending`, catatan Admin terlihat) + halaman "Acara saya" (F5-A3) | S | B-09, B-11 | TODO |
 | B-10 | Form dan halaman acara: daftar, detail, tombol WhatsApp (`wa.me`), peringatan dana, daftar peserta | P | B-09 | TODO |
