@@ -1,0 +1,84 @@
+<?php
+
+declare(strict_types=1);
+
+/*
+ * Integritas paket konten C-02/C-03 (database/seeders/data/*.php).
+ * Tes ini hanya memvalidasi struktur data; seeder materi dikerjakan
+ * pada B-01, seeder komunitas & acara menunggu B-04/B-07.
+ */
+
+function signLessons(): array
+{
+    return require __DIR__.'/../../database/seeders/data/sign_lessons.php';
+}
+
+function communityDemo(): array
+{
+    return require __DIR__.'/../../database/seeders/data/community_demo.php';
+}
+
+it('has seven sign lessons across levels 1 to 3 with transcripts', function () {
+    $lessons = signLessons();
+
+    expect(array_column($lessons, 'level'))->toBe([1, 1, 1, 2, 2, 3, 3]);
+
+    foreach ($lessons as $lesson) {
+        expect($lesson['title'])->not->toBeEmpty()
+            ->and($lesson['description'])->not->toBeEmpty()
+            ->and($lesson['transcript'])->not->toBeEmpty()
+            ->and($lesson)->toHaveKey('video_url');
+    }
+});
+
+it('has thirty-one valid quiz questions with balanced answers', function () {
+    $distribution = [0, 0, 0, 0];
+    $total = 0;
+
+    foreach (signLessons() as $lesson) {
+        foreach ($lesson['questions'] as $question) {
+            $total++;
+            $distribution[$question['correct_index']]++;
+            expect($question['options'])->toHaveCount(4)
+                ->and(array_unique($question['options']))->toHaveCount(4)
+                ->and($question['correct_index'])->toBeIn([0, 1, 2, 3])
+                ->and($question['explanation'])->not->toBeEmpty();
+        }
+    }
+
+    expect($total)->toBe(31)
+        ->and($distribution)->toBe([9, 8, 7, 7]);
+});
+
+it('has community demo posts, events, and reports pointing at real targets', function () {
+    $demo = communityDemo();
+    $comments = 0;
+
+    foreach ($demo['posts'] as $post) {
+        $comments += count($post['comments']);
+    }
+
+    expect($demo['extra_users'])->toHaveCount(2)
+        ->and($demo['posts'])->toHaveCount(6)
+        ->and($comments)->toBe(7)
+        ->and(array_column($demo['events'], 'status'))
+        ->toBe(['approved', 'pending', 'revision_requested'])
+        ->and($demo['events'][0]['participants'])->toHaveCount(3)
+        ->and($demo['reports'])->toHaveCount(2);
+});
+
+it('keeps demo event contacts fictional and report targets valid', function () {
+    $demo = communityDemo();
+
+    foreach ($demo['events'] as $event) {
+        expect($event['whatsapp_number'])->toMatch('/^62812\d{8}$/')
+            ->and($event['evidence_type'])->toBe('social_link')
+            ->and($event['evidence_url'])->toStartWith('https://example.org/');
+    }
+
+    foreach ($demo['reports'] as $report) {
+        expect($report['status'])->toBe('open')
+            ->and($report['target']['post_index'])
+            ->toBeLessThan(count($demo['posts']));
+    }
+});

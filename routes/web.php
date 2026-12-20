@@ -15,6 +15,8 @@ require __DIR__.'/profile.php';
 require __DIR__.'/admin.php';
 require __DIR__.'/jobs.php';
 require __DIR__.'/training.php';
+require __DIR__.'/learning.php';
+require __DIR__.'/community.php';
 
 if (app()->isLocal()) {
     Route::get('/styleguide', function () {
