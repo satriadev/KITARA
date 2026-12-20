@@ -43,6 +43,13 @@
             class="inline-flex min-h-11 items-center rounded-lg px-3 font-bold text-ink hover:bg-brand-soft {{ request()->routeIs('trainings.*') ? 'bg-brand-soft text-brand' : '' }}"
         >Pelatihan</a>
     @endif
+    @if (in_array(auth()->user()?->role->value, ['applicant', 'general'], true))
+        <a
+            href="{{ route('sign-lessons.index') }}"
+            @if (request()->routeIs('sign-lessons.*')) aria-current="page" @endif
+            class="inline-flex min-h-11 items-center rounded-lg px-3 font-bold text-ink hover:bg-brand-soft {{ request()->routeIs('sign-lessons.*') ? 'bg-brand-soft text-brand' : '' }}"
+        >Bahasa Isyarat</a>
+    @endif
     @if (auth()->user()?->role->value === 'employer')
         <a
             href="{{ route('employer.jobs.index') }}"
