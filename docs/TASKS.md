@@ -116,8 +116,8 @@ Perbarui status setiap selesai (command `/done T-xx`). Gunakan `/next-task S` at
 | C-02 | **(Wajib untuk F4)** Konten bahasa isyarat: ≥ 6 materi (level 1–3), sumber video yang boleh disematkan (mis. `youtube-nocookie.com` atau tautan resmi), transkrip teks wajib, 3–5 soal kuis + penjelasan per materi. Kerjakan sebelum seeder B-01 | P | - | DONE* |
 | B-02 | `QuizService` + tes; rute/controller bahasa isyarat | S | B-01 | DONE |
 | B-03 | View materi (video + transkrip) dan kuis (`Alpine.data('quiz')`), riwayat percobaan | P | B-02 | DONE |
-| B-04 | Migrasi + model: posts, comments, content_reports | S | T-05 | TODO |
-| B-05 | `PostService`, `ReportService` + tes; Komunitas controller | S | B-04 | TODO |
+| B-04 | Migrasi + model: posts, comments, content_reports | S | T-05 | DONE |
+| B-05 | `PostService`, `ReportService` + tes; Komunitas controller | S | B-04 | DONE |
 | B-06 | View Komunitas: feed, komentar, lapor konten | P | B-05 | TODO |
 | B-07 | Migrasi + model: events, event_participants, event_reviews | S | T-05 | TODO |
 | B-08 | `EvidenceStorageService` (disk privat `verification`, hapus saat keputusan final) + tes | S | B-07 | TODO |
