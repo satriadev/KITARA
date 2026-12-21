@@ -6,6 +6,8 @@ use App\Http\Controllers\Community\CommunityController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware(['auth', 'otp.verified'])->group(function (): void {
+    Route::get('/community', [CommunityController::class, 'index'])
+        ->name('community.index');
     Route::post('/community/posts', [CommunityController::class, 'storePost'])
         ->name('community.posts.store');
     Route::delete('/community/posts/{post}', [CommunityController::class, 'destroyPost'])
