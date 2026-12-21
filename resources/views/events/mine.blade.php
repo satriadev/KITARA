@@ -27,14 +27,20 @@
                     </x-ui.badge>
                 </div>
 
-                @if ($event->status->value === 'revision_requested' && $event->reviews->first()?->note)
-                    <div class="mt-4 space-y-3">
+                @if (in_array($event->status->value, ['revision_requested', 'rejected'], true) && $event->reviews->first()?->note)
+                    <div class="mt-4">
                         <x-ui.alert variant="warning" title="Catatan Admin">
                             {{ $event->reviews->first()->note }}
                         </x-ui.alert>
-                        <x-ui.button :href="route('events.edit', $event)" variant="secondary">Ubah dan Kirim Ulang</x-ui.button>
                     </div>
                 @endif
+
+                <div class="mt-4 flex flex-wrap gap-3">
+                    <x-ui.button :href="route('events.show', $event)" variant="secondary">Lihat Detail</x-ui.button>
+                    @if ($event->status->value === 'revision_requested')
+                        <x-ui.button :href="route('events.edit', $event)" variant="primary">Ubah dan Kirim Ulang</x-ui.button>
+                    @endif
+                </div>
             </x-ui.card>
         @empty
             <x-ui.empty-state title="Belum ada acara">

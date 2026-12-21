@@ -16,10 +16,12 @@ Route::middleware(['auth', 'otp.verified', 'role:general'])
         Route::put('/{event}', [EventController::class, 'update'])->name('update');
     });
 
-Route::middleware(['auth', 'otp.verified', 'role:applicant,general,employer'])
+Route::middleware(['auth', 'otp.verified', 'role:applicant,general,employer,admin'])
     ->prefix('events')
     ->name('events.')
     ->group(function (): void {
+        Route::get('/', [EventController::class, 'index'])->name('index');
+        Route::get('/{event}', [EventController::class, 'show'])->name('show');
         Route::post('/{event}/join', [EventController::class, 'join'])->name('join');
         Route::post('/{event}/leave', [EventController::class, 'leave'])->name('leave');
     });

@@ -25,6 +25,23 @@ class EventController extends Controller
             ->with('events', $events->forOrganizer($user));
     }
 
+    public function index(EventService $events): View
+    {
+        return view('events.index')
+            ->with('events', $events->publiclyListed());
+    }
+
+    public function show(Request $request, EventService $events, Event $event): View
+    {
+        $user = $request->user();
+        abort_if($user === null, 401);
+        abort_unless($user->can('view', $event), 403);
+
+        return view('events.show')
+            ->with($events->detailFor($user, $event))
+            ->with('whatsappUrl', $events->whatsappUrl($event));
+    }
+
     public function create(EventService $events): View
     {
         return $this->formView(null, $events);

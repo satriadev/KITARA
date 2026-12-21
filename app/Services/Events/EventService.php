@@ -13,6 +13,7 @@ use App\Models\User;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Collection;
 use InvalidArgumentException;
 
 class EventService
@@ -71,6 +72,61 @@ class EventService
             ->withCount('participants')
             ->latest()
             ->paginate(10);
+    }
+
+    /**
+     * Approved events for the public listing, soonest first.
+     *
+     * @return LengthAwarePaginator<int, Event>
+     */
+    public function publiclyListed(): LengthAwarePaginator
+    {
+        return Event::query()
+            ->where('status', EventStatus::Approved->value)
+            ->withCount('participants')
+            ->orderBy('starts_at')
+            ->paginate(12);
+    }
+
+    /**
+     * Data for the event detail page. The participant list is only
+     * loaded for the organizer, matching EventPolicy::viewParticipants.
+     *
+     * @return array{event: Event, participants: Collection<int, User>, joined: bool, canJoin: bool, isOrganizer: bool}
+     */
+    public function detailFor(User $viewer, Event $event): array
+    {
+        $isOrganizer = $viewer->can('viewParticipants', $event);
+        $event->loadCount('participants');
+
+        return [
+            'event' => $event,
+            'participants' => $isOrganizer ? $event->participants()->get() : new Collection,
+            'joined' => $event->participants()->whereKey($viewer->id)->exists(),
+            'canJoin' => $viewer->can('join', $event),
+            'isOrganizer' => $isOrganizer,
+        ];
+    }
+
+    /**
+     * WhatsApp contact link for an approved event, or null when the
+     * organizer did not consent to showing the number.
+     */
+    public function whatsappUrl(Event $event): ?string
+    {
+        if (! $event->contact_consent || $event->status !== EventStatus::Approved) {
+            return null;
+        }
+
+        $number = preg_replace('/\D+/', '', $event->whatsapp_number) ?? '';
+
+        if ($number === '') {
+            return null;
+        }
+
+        $message = 'Halo, saya tertarik dengan acara '.$event->title.' di KITARA.';
+
+        return 'https://wa.me/'.$number.'?text='.urlencode($message);
     }
 
     /**
