@@ -118,14 +118,14 @@ Perbarui status setiap selesai (command `/done T-xx`). Gunakan `/next-task S` at
 | B-03 | View materi (video + transkrip) dan kuis (`Alpine.data('quiz')`), riwayat percobaan | P | B-02 | DONE |
 | B-04 | Migrasi + model: posts, comments, content_reports | S | T-05 | DONE |
 | B-05 | `PostService`, `ReportService` + tes; Komunitas controller | S | B-04 | DONE |
-| B-06 | View Komunitas: feed, komentar, lapor konten | P | B-05 | TODO |
-| B-07 | Migrasi + model: events, event_participants, event_reviews | S | T-05 | TODO |
-| B-08 | `EvidenceStorageService` (disk privat `verification`, hapus saat keputusan final) + tes | S | B-07 | TODO |
+| B-06 | View Komunitas: feed, komentar, lapor konten | P | B-05 | DONE |
+| B-07 | Migrasi + model: events, event_participants, event_reviews | S | T-05 | DONE |
+| B-08 | `EvidenceStorageService` (disk privat `verification`, hapus saat keputusan final) + tes | S | B-07 | DONE |
 | C-03 | **(Disarankan)** Data demo Komunitas dan acara: 5 postingan, 3 acara (`pending`, `approved`, `revision_requested`), 2 laporan konten, 1 acara dengan peserta | S | B-04, B-07 | DONE* |
-| B-09 | `EventService`, `StoreEventRequest`, `EventPolicy`, controller acara + tes | S | B-07, B-08 | TODO |
-| B-09b | **(Wajib)** Penyelenggara dapat mengedit dan mengirim ulang acara setelah `revision_requested` (status kembali `pending`, catatan Admin terlihat) + halaman "Acara saya" (F5-A3) | S | B-09, B-11 | TODO |
-| B-10 | Form dan halaman acara: daftar, detail, tombol WhatsApp (`wa.me`), peringatan dana, daftar peserta | P | B-09 | TODO |
-| B-10b | **(Wajib)** View "Acara saya" dan formulir revisi | P | B-09b | TODO |
+| B-09 | `EventService`, `StoreEventRequest`, `EventPolicy`, controller acara + tes | S | B-07, B-08 | DONE |
+| B-09b | **(Wajib)** Penyelenggara dapat mengedit dan mengirim ulang acara setelah `revision_requested` (status kembali `pending`, catatan Admin terlihat) + halaman "Acara saya" (F5-A3) | S | B-09, B-11 | DONE |
+| B-10 | Form dan halaman acara: daftar, detail, tombol WhatsApp (`wa.me`), peringatan dana, daftar peserta | P | B-09 | DONE |
+| B-10b | **(Wajib)** View "Acara saya" dan formulir revisi | P | B-09b | DONE |
 | B-11 | `EventModerationService` + antrean acara Admin (setujui/revisi/tolak, catatan) | S | B-09, T-16 | TODO |
 | B-11b | **(Wajib)** Rute aman bagi Admin untuk melihat bukti pendukung: dialirkan dari disk privat lewat Policy, tanpa URL publik; tes bahwa non-admin ditolak (F7-A3) | S | B-08, B-11 | TODO |
 | B-12 | Antrean laporan konten Admin (F7-A4) | S | B-05, B-11 | TODO |
