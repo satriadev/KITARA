@@ -162,6 +162,88 @@ it('forbids joining a pending event or ones own event', function () {
         ->assertForbidden();
 });
 
+it('shows the admin note and lets the organizer resubmit a revised event', function () {
+    Storage::fake('verification');
+    $admin = User::factory()->admin()->create();
+    $organizer = User::factory()->general()->create();
+    $event = Event::factory()->create([
+        'organizer_id' => $organizer->id,
+        'status' => EventStatus::RevisionRequested,
+        'evidence_type' => 'social_link',
+    ]);
+    $event->reviews()->create([
+        'admin_id' => $admin->id,
+        'decision' => 'revision_requested',
+        'note' => 'Perbaiki deskripsi dan jam mulai.',
+    ]);
+
+    $this->actingAs($organizer)
+        ->get(route('events.mine'))
+        ->assertOk()
+        ->assertSee('Perbaiki deskripsi dan jam mulai.');
+
+    $this->actingAs($organizer)
+        ->get(route('events.edit', $event))
+        ->assertOk()
+        ->assertSee('Perbaiki deskripsi dan jam mulai.');
+
+    $this->actingAs($organizer)
+        ->put(route('events.update', $event), eventPayload([
+            'title' => 'Pelatihan Bahasa Isyarat Dasar',
+            'evidence_type' => 'social_link',
+            'evidence_url' => 'https://example.com/komunitas',
+            'evidence_file' => null,
+        ]))
+        ->assertRedirect(route('events.mine'))
+        ->assertSessionHas('success', 'Perubahan acara berhasil dikirim ulang dan menunggu moderasi.');
+
+    expect($event->refresh()->status)->toBe(EventStatus::Pending)
+        ->and($event->title)->toBe('Pelatihan Bahasa Isyarat Dasar');
+});
+
+it('forbids editing events that are not pending revision or not ones own', function () {
+    Storage::fake('verification');
+    $organizer = User::factory()->general()->create();
+    $pending = Event::factory()->create(['organizer_id' => $organizer->id]);
+
+    $this->actingAs($organizer)
+        ->get(route('events.edit', $pending))
+        ->assertForbidden();
+
+    $this->actingAs($organizer)
+        ->put(route('events.update', $pending), eventPayload())
+        ->assertForbidden();
+
+    $other = User::factory()->general()->create();
+    $revision = Event::factory()->create([
+        'organizer_id' => $other->id,
+        'status' => EventStatus::RevisionRequested,
+    ]);
+
+    $this->actingAs($organizer)
+        ->get(route('events.edit', $revision))
+        ->assertForbidden();
+});
+
+it('requires evidence when a resubmitted event never had a file', function () {
+    Storage::fake('verification');
+    $organizer = User::factory()->general()->create();
+    $event = Event::factory()->create([
+        'organizer_id' => $organizer->id,
+        'status' => EventStatus::RevisionRequested,
+        'evidence_path' => null,
+    ]);
+
+    $this->actingAs($organizer)
+        ->from(route('events.edit', $event))
+        ->put(route('events.update', $event), eventPayload([
+            'evidence_type' => 'identity_card',
+            'evidence_file' => null,
+        ]))
+        ->assertRedirect(route('events.edit', $event))
+        ->assertSessionHasErrors('evidence_file');
+});
+
 it('redirects guests away from creating events', function () {
     $this->post(route('events.store'), eventPayload())
         ->assertRedirect(route('login'));

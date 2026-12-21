@@ -7,6 +7,7 @@ namespace App\Http\Controllers\Events;
 use App\Data\Events\EventData;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Events\StoreEventRequest;
+use App\Http\Requests\Events\UpdateEventRequest;
 use App\Models\Event;
 use App\Services\Events\EventService;
 use Illuminate\Http\RedirectResponse;
@@ -39,6 +40,25 @@ class EventController extends Controller
 
         return redirect()->route('events.mine')
             ->with('success', 'Acara berhasil dibuat dan menunggu moderasi.');
+    }
+
+    public function edit(Request $request, EventService $events, Event $event): View
+    {
+        abort_unless($request->user()?->can('update', $event) === true, 403);
+
+        return $this->formView($event, $events);
+    }
+
+    public function update(UpdateEventRequest $request, EventService $events, Event $event): RedirectResponse
+    {
+        $events->update(
+            $event,
+            EventData::fromValidated($request->validated()),
+            $request->file('evidence_file'),
+        );
+
+        return redirect()->route('events.mine')
+            ->with('success', 'Perubahan acara berhasil dikirim ulang dan menunggu moderasi.');
     }
 
     public function join(Request $request, EventService $events, Event $event): RedirectResponse

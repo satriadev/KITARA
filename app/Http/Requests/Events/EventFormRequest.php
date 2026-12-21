@@ -6,6 +6,7 @@ namespace App\Http\Requests\Events;
 
 use App\Enums\EventNeedType;
 use App\Enums\EvidenceType;
+use App\Models\Event;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Validator;
@@ -112,9 +113,22 @@ abstract class EventFormRequest extends FormRequest
             return;
         }
 
-        if ($this->evidenceFileRequired() && ! $this->hasFile('evidence_file')) {
+        if (! $this->hasFile('evidence_file') && $this->evidenceFileMissing()) {
             $validator->errors()->add('evidence_file', 'Bukti pendukung wajib diunggah.');
         }
+    }
+
+    private function evidenceFileMissing(): bool
+    {
+        if ($this->evidenceFileRequired()) {
+            return true;
+        }
+
+        // Editing keeps the previously uploaded evidence, unless the
+        // event never had a file (e.g. it used a social link before).
+        $event = $this->route('event');
+
+        return $event instanceof Event && blank($event->evidence_path);
     }
 
     private function requireEvidenceUrl(Validator $validator): void

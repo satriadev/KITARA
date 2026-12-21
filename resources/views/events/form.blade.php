@@ -20,6 +20,12 @@
 
                 <x-form.errors />
 
+                @if ($event?->status->value === 'revision_requested' && $latestReviewNote)
+                    <x-ui.alert variant="warning" title="Catatan Admin">
+                        {{ $latestReviewNote }}
+                    </x-ui.alert>
+                @endif
+
                 <x-form.field name="title" label="Judul acara (wajib)">
                     <x-ui.input name="title" type="text" :value="$event?->title" required />
                 </x-form.field>

@@ -11,6 +11,7 @@ use App\Enums\EvidenceType;
 use App\Models\Event;
 use App\Models\User;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Http\UploadedFile;
 use InvalidArgumentException;
 
@@ -28,6 +29,23 @@ class EventService
             'evidence_path' => $this->storedEvidencePath($data, $evidenceFile),
             'status' => EventStatus::Pending,
         ]);
+    }
+
+    public function update(Event $event, EventData $data, ?UploadedFile $evidenceFile = null): Event
+    {
+        if ($event->status !== EventStatus::RevisionRequested) {
+            throw new InvalidArgumentException('Hanya acara yang diminta direvisi yang dapat dikirim ulang.');
+        }
+
+        // Resubmitting sends the event back to moderation (status
+        // pending) so the public listing only shows reviewed changes.
+        $event->fill([
+            ...$this->attributes($data),
+            'evidence_path' => $this->updatedEvidencePath($event, $data, $evidenceFile),
+            'status' => EventStatus::Pending,
+        ])->save();
+
+        return $event;
     }
 
     public function join(User $user, Event $event): void
@@ -49,6 +67,7 @@ class EventService
     {
         return Event::query()
             ->where('organizer_id', $organizer->id)
+            ->with(['reviews' => fn (HasMany $query): HasMany => $query->latest()->take(1)])
             ->withCount('participants')
             ->latest()
             ->paginate(10);
@@ -61,7 +80,8 @@ class EventService
      * @return array{
      *     evidenceTypeOptions: array<string, string>,
      *     needTypeOptions: array<string, string>,
-     *     selectedNeedTypes: list<string>
+     *     selectedNeedTypes: list<string>,
+     *     latestReviewNote: string|null
      * }
      */
     public function formOptions(?Event $event = null): array
@@ -70,6 +90,7 @@ class EventService
             'evidenceTypeOptions' => EvidenceType::options(),
             'needTypeOptions' => EventNeedType::options(),
             'selectedNeedTypes' => $event?->needs['types'] ?? [],
+            'latestReviewNote' => $event?->reviews()->latest()->first()?->note,
         ];
     }
 
@@ -98,6 +119,21 @@ class EventService
                 ? $data->evidence->url
                 : null,
         ];
+    }
+
+    private function updatedEvidencePath(Event $event, EventData $data, ?UploadedFile $evidenceFile): ?string
+    {
+        if ($evidenceFile !== null) {
+            return $this->evidence->replace($event, $evidenceFile);
+        }
+
+        if ($data->evidence->type === EvidenceType::SocialLink) {
+            $this->evidence->deletePath($event->evidence_path);
+
+            return null;
+        }
+
+        return $event->evidence_path;
     }
 
     private function storedEvidencePath(EventData $data, ?UploadedFile $evidenceFile): ?string

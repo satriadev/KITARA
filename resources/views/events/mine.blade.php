@@ -26,6 +26,15 @@
                         {{ $event->status->label() }}
                     </x-ui.badge>
                 </div>
+
+                @if ($event->status->value === 'revision_requested' && $event->reviews->first()?->note)
+                    <div class="mt-4 space-y-3">
+                        <x-ui.alert variant="warning" title="Catatan Admin">
+                            {{ $event->reviews->first()->note }}
+                        </x-ui.alert>
+                        <x-ui.button :href="route('events.edit', $event)" variant="secondary">Ubah dan Kirim Ulang</x-ui.button>
+                    </div>
+                @endif
             </x-ui.card>
         @empty
             <x-ui.empty-state title="Belum ada acara">

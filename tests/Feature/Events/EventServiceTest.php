@@ -96,6 +96,56 @@ it('registers a participant only once and can release the seat', function () {
     expect($event->participants()->count())->toBe(0);
 });
 
+it('resubmits a revision-requested event back to pending with new data', function () {
+    $event = Event::factory()->create(['status' => EventStatus::RevisionRequested]);
+
+    $updated = app(EventService::class)->update($event, sampleEventData());
+
+    expect($updated->status)->toBe(EventStatus::Pending)
+        ->and($updated->title)->toBe('Pelatihan Bahasa Isyarat');
+});
+
+it('rejects resubmitting an event that was not requested for revision', function () {
+    $event = Event::factory()->approved()->create();
+
+    app(EventService::class)->update($event, sampleEventData());
+})->throws(InvalidArgumentException::class, 'Hanya acara yang diminta direvisi yang dapat dikirim ulang.');
+
+it('replaces the evidence file and deletes the previous one on resubmit', function () {
+    Storage::fake('verification');
+    $oldPath = UploadedFile::fake()->create('lama.pdf', 200, 'application/pdf')->store('', 'verification');
+    $event = Event::factory()->create([
+        'status' => EventStatus::RevisionRequested,
+        'evidence_type' => EvidenceType::IdentityCard,
+        'evidence_path' => $oldPath,
+        'evidence_url' => null,
+    ]);
+    $newFile = UploadedFile::fake()->create('baru.pdf', 200, 'application/pdf');
+
+    $updated = app(EventService::class)->update($event, sampleEventData(EvidenceType::IdentityCard), $newFile);
+
+    expect($updated->evidence_path)->not->toBe($oldPath);
+    Storage::disk('verification')->assertMissing($oldPath);
+    Storage::disk('verification')->assertExists($updated->evidence_path);
+});
+
+it('deletes the evidence file when resubmitting with a social link instead', function () {
+    Storage::fake('verification');
+    $oldPath = UploadedFile::fake()->create('lama.pdf', 200, 'application/pdf')->store('', 'verification');
+    $event = Event::factory()->create([
+        'status' => EventStatus::RevisionRequested,
+        'evidence_type' => EvidenceType::IdentityCard,
+        'evidence_path' => $oldPath,
+        'evidence_url' => null,
+    ]);
+
+    $updated = app(EventService::class)->update($event, sampleEventData());
+
+    expect($updated->evidence_path)->toBeNull()
+        ->and($updated->evidence_url)->toBe('https://example.com/komunitas');
+    Storage::disk('verification')->assertMissing($oldPath);
+});
+
 it('lists only the organizer own events', function () {
     $organizer = User::factory()->general()->create();
     Event::factory()->count(2)->create(['organizer_id' => $organizer->id]);

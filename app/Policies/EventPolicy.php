@@ -23,6 +23,12 @@ class EventPolicy
         return $user->role === Role::General;
     }
 
+    public function update(User $user, Event $event): bool
+    {
+        return $event->organizer_id === $user->id
+            && $event->status === EventStatus::RevisionRequested;
+    }
+
     public function join(User $user, Event $event): bool
     {
         return $event->status === EventStatus::Approved

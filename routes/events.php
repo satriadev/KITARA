@@ -12,6 +12,8 @@ Route::middleware(['auth', 'otp.verified', 'role:general'])
         Route::get('/mine', [EventController::class, 'mine'])->name('mine');
         Route::get('/create', [EventController::class, 'create'])->name('create');
         Route::post('/', [EventController::class, 'store'])->name('store');
+        Route::get('/{event}/edit', [EventController::class, 'edit'])->name('edit');
+        Route::put('/{event}', [EventController::class, 'update'])->name('update');
     });
 
 Route::middleware(['auth', 'otp.verified', 'role:applicant,general,employer'])

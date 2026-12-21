@@ -22,6 +22,21 @@ final class EvidenceStorageService
         return $path;
     }
 
+    public function replace(Event $event, UploadedFile $file): string
+    {
+        $path = $this->store($file);
+        $this->deletePath($event->evidence_path);
+
+        return $path;
+    }
+
+    public function deletePath(?string $path): void
+    {
+        if (is_string($path) && $path !== '') {
+            Storage::disk('verification')->delete($path);
+        }
+    }
+
     public function delete(Event $event): void
     {
         if (! $this->isFinalDecision($event->status)) {
@@ -31,7 +46,7 @@ final class EvidenceStorageService
         $path = $event->evidence_path;
 
         if (is_string($path) && $path !== '') {
-            Storage::disk('verification')->delete($path);
+            $this->deletePath($path);
             $event->update(['evidence_path' => null]);
         }
     }
