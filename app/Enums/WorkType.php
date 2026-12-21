@@ -4,8 +4,11 @@ declare(strict_types=1);
 
 namespace App\Enums;
 
+use App\Support\Enums\HasOptions;
+
 enum WorkType: string
 {
+    use HasOptions;
     case Onsite = 'onsite';
     case Remote = 'remote';
     case Hybrid = 'hybrid';
@@ -17,19 +20,5 @@ enum WorkType: string
             self::Remote => 'Jarak jauh (remote)',
             self::Hybrid => 'Hybrid',
         };
-    }
-
-    /**
-     * @return array<string, string>
-     */
-    public static function options(): array
-    {
-        $options = [];
-
-        foreach (self::cases() as $type) {
-            $options[$type->value] = $type->label();
-        }
-
-        return $options;
     }
 }

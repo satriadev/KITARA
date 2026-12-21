@@ -26,6 +26,18 @@
     >Daftar</a>
 @endguest
 @auth
+    <a
+        href="{{ route('community.index') }}"
+        @if (request()->routeIs('community.*')) aria-current="page" @endif
+        class="inline-flex min-h-11 items-center rounded-lg px-3 font-bold text-ink hover:bg-brand-soft {{ request()->routeIs('community.*') ? 'bg-brand-soft text-brand' : '' }}"
+    >Komunitas</a>
+    @if (in_array(auth()->user()?->role->value, ['applicant', 'general', 'employer', 'admin'], true))
+        <a
+            href="{{ route('events.index') }}"
+            @if (request()->routeIs('events.*')) aria-current="page" @endif
+            class="inline-flex min-h-11 items-center rounded-lg px-3 font-bold text-ink hover:bg-brand-soft {{ request()->routeIs('events.*') ? 'bg-brand-soft text-brand' : '' }}"
+        >Acara</a>
+    @endif
     @if (auth()->user()?->role->value === 'applicant')
         <a
             href="{{ route('jobs.index') }}"

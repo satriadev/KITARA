@@ -104,4 +104,12 @@ class User extends Authenticatable
     {
         return $this->hasMany(ContentReport::class, 'reporter_id');
     }
+
+    /**
+     * @return HasMany<Event, $this>
+     */
+    public function organizedEvents(): HasMany
+    {
+        return $this->hasMany(Event::class, 'organizer_id');
+    }
 }
