@@ -1,0 +1,71 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Http\Controllers\Events;
+
+use App\Data\Events\EventData;
+use App\Http\Controllers\Controller;
+use App\Http\Requests\Events\StoreEventRequest;
+use App\Models\Event;
+use App\Services\Events\EventService;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\View\View;
+
+class EventController extends Controller
+{
+    public function mine(Request $request, EventService $events): View
+    {
+        $user = $request->user();
+        abort_if($user === null, 401);
+
+        return view('events.mine')
+            ->with('events', $events->forOrganizer($user));
+    }
+
+    public function create(EventService $events): View
+    {
+        return $this->formView(null, $events);
+    }
+
+    public function store(StoreEventRequest $request, EventService $events): RedirectResponse
+    {
+        $events->create(
+            $request->user(),
+            EventData::fromValidated($request->validated()),
+            $request->file('evidence_file'),
+        );
+
+        return redirect()->route('events.mine')
+            ->with('success', 'Acara berhasil dibuat dan menunggu moderasi.');
+    }
+
+    public function join(Request $request, EventService $events, Event $event): RedirectResponse
+    {
+        $user = $request->user();
+        abort_if($user === null, 401);
+        abort_unless($user->can('join', $event), 403);
+
+        $events->join($user, $event);
+
+        return redirect()->back()->with('success', 'Anda kini terdaftar sebagai peserta acara.');
+    }
+
+    public function leave(Request $request, EventService $events, Event $event): RedirectResponse
+    {
+        $user = $request->user();
+        abort_if($user === null, 401);
+
+        $events->leave($user, $event);
+
+        return redirect()->back()->with('success', 'Pendaftaran acara dibatalkan.');
+    }
+
+    private function formView(?Event $event, EventService $events): View
+    {
+        return view('events.form')
+            ->with('event', $event)
+            ->with($events->formOptions($event));
+    }
+}

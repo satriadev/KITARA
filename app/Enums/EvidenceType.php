@@ -4,8 +4,11 @@ declare(strict_types=1);
 
 namespace App\Enums;
 
+use App\Support\Enums\HasOptions;
+
 enum EvidenceType: string
 {
+    use HasOptions;
     case IdentityCard = 'identity_card';
     case IntroductionLetter = 'introduction_letter';
     case SocialLink = 'social_link';
