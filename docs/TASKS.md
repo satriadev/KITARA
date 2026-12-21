@@ -120,7 +120,7 @@ Perbarui status setiap selesai (command `/done T-xx`). Gunakan `/next-task S` at
 | B-05 | `PostService`, `ReportService` + tes; Komunitas controller | S | B-04 | DONE |
 | B-06 | View Komunitas: feed, komentar, lapor konten | P | B-05 | DONE |
 | B-07 | Migrasi + model: events, event_participants, event_reviews | S | T-05 | DONE |
-| B-08 | `EvidenceStorageService` (disk privat `verification`, hapus saat keputusan final) + tes | S | B-07 | TODO |
+| B-08 | `EvidenceStorageService` (disk privat `verification`, hapus saat keputusan final) + tes | S | B-07 | DONE |
 | C-03 | **(Disarankan)** Data demo Komunitas dan acara: 5 postingan, 3 acara (`pending`, `approved`, `revision_requested`), 2 laporan konten, 1 acara dengan peserta | S | B-04, B-07 | DONE* |
 | B-09 | `EventService`, `StoreEventRequest`, `EventPolicy`, controller acara + tes | S | B-07, B-08 | TODO |
 | B-09b | **(Wajib)** Penyelenggara dapat mengedit dan mengirim ulang acara setelah `revision_requested` (status kembali `pending`, catatan Admin terlihat) + halaman "Acara saya" (F5-A3) | S | B-09, B-11 | TODO |
