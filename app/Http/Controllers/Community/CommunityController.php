@@ -14,9 +14,15 @@ use App\Services\Community\PostService;
 use App\Services\Community\ReportService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\View\View;
 
 class CommunityController extends Controller
 {
+    public function index(PostService $posts): View
+    {
+        return view('community.index', ['posts' => $posts->feed()]);
+    }
+
     public function storePost(StorePostRequest $request, PostService $posts): RedirectResponse
     {
         $user = $request->user();

@@ -118,7 +118,7 @@ Perbarui status setiap selesai (command `/done T-xx`). Gunakan `/next-task S` at
 | B-03 | View materi (video + transkrip) dan kuis (`Alpine.data('quiz')`), riwayat percobaan | P | B-02 | DONE |
 | B-04 | Migrasi + model: posts, comments, content_reports | S | T-05 | DONE |
 | B-05 | `PostService`, `ReportService` + tes; Komunitas controller | S | B-04 | DONE |
-| B-06 | View Komunitas: feed, komentar, lapor konten | P | B-05 | TODO |
+| B-06 | View Komunitas: feed, komentar, lapor konten | P | B-05 | DONE |
 | B-07 | Migrasi + model: events, event_participants, event_reviews | S | T-05 | TODO |
 | B-08 | `EvidenceStorageService` (disk privat `verification`, hapus saat keputusan final) + tes | S | B-07 | TODO |
 | C-03 | **(Disarankan)** Data demo Komunitas dan acara: 5 postingan, 3 acara (`pending`, `approved`, `revision_requested`), 2 laporan konten, 1 acara dengan peserta | S | B-04, B-07 | DONE* |
