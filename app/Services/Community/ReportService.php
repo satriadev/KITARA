@@ -32,8 +32,8 @@ class ReportService
 
     /**
      * Record an admin decision on an open report (F7-A4). Removing the
-     * reported content itself stays with the admin queue (B-12), which
-     * deletes it through PostService when the action is "actioned".
+     * reported content itself is the admin queue's job: when the action
+     * is "actioned", ReportModerationService deletes it on top of this.
      */
     public function resolve(ContentReport $report, User $admin, ReportAction $action): ContentReport
     {
