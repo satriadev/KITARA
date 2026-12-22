@@ -22,7 +22,7 @@ it('seeds skills, accommodations, demo accounts, and sample jobs', function () {
         ->and(QuizQuestion::query()->count())->toBe(31)
         ->and(Skill::query()->count())->toBe(30)
         ->and(Accommodation::query()->count())->toBe(8)
-        ->and(User::query()->count())->toBe(5)
+        ->and(User::query()->count())->toBe(7)
         ->and(Job::query()->count())->toBe(5)
         ->and(Job::query()->where('status', JobStatus::Approved)->count())->toBe(4)
         ->and(Job::query()->where('status', JobStatus::Pending)->count())->toBe(1);
@@ -53,6 +53,6 @@ it('can run the seeders more than once without duplicating data', function () {
         ->and(SignLesson::query()->count())->toBe(7)
         ->and(QuizQuestion::query()->count())->toBe(31)
         ->and(Accommodation::query()->count())->toBe(8)
-        ->and(User::query()->count())->toBe(5)
+        ->and(User::query()->count())->toBe(7)
         ->and(Job::query()->count())->toBe(5);
 });

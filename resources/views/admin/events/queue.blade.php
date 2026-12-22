@@ -49,27 +49,31 @@
 
                 <x-slot:footer>
                     <div class="grid gap-4 md:grid-cols-3">
-                        <form method="post" action="{{ route('admin.events.approve', $event) }}" class="space-y-2">
-                            @csrf
-                            <x-form.field name="note" id="approve-note-{{ $event->id }}" label="Catatan persetujuan (opsional)">
-                                <textarea id="approve-note-{{ $event->id }}" name="note" maxlength="1000" class="min-h-24 w-full rounded border border-line px-3 py-2"></textarea>
-                            </x-form.field>
-                            <x-ui.button type="submit">Setujui</x-ui.button>
-                        </form>
-                        <form method="post" action="{{ route('admin.events.revision', $event) }}" class="space-y-2">
-                            @csrf
-                            <x-form.field name="note" id="revision-note-{{ $event->id }}" label="Catatan revisi (wajib)">
-                                <textarea id="revision-note-{{ $event->id }}" name="note" maxlength="1000" required class="min-h-24 w-full rounded border border-line px-3 py-2"></textarea>
-                            </x-form.field>
-                            <x-ui.button type="submit" variant="secondary">Minta revisi</x-ui.button>
-                        </form>
-                        <form method="post" action="{{ route('admin.events.reject', $event) }}" class="space-y-2">
-                            @csrf
-                            <x-form.field name="note" id="reject-note-{{ $event->id }}" label="Alasan penolakan (wajib)">
-                                <textarea id="reject-note-{{ $event->id }}" name="note" maxlength="1000" required class="min-h-24 w-full rounded border border-line px-3 py-2"></textarea>
-                            </x-form.field>
-                            <x-ui.button type="submit" variant="danger">Tolak</x-ui.button>
-                        </form>
+                        <x-admin.note-form
+                            :action="route('admin.events.approve', $event)"
+                            :field-id="'approve-note-'.$event->id"
+                            label="Catatan persetujuan (opsional)"
+                            button="Setujui"
+                            :button-label="'Setujui acara: '.$event->title"
+                        />
+                        <x-admin.note-form
+                            :action="route('admin.events.revision', $event)"
+                            :field-id="'revision-note-'.$event->id"
+                            label="Catatan revisi (wajib)"
+                            button="Minta revisi"
+                            :button-label="'Minta revisi acara: '.$event->title"
+                            variant="secondary"
+                            required
+                        />
+                        <x-admin.note-form
+                            :action="route('admin.events.reject', $event)"
+                            :field-id="'reject-note-'.$event->id"
+                            label="Alasan penolakan (wajib)"
+                            button="Tolak"
+                            :button-label="'Tolak acara: '.$event->title"
+                            variant="danger"
+                            required
+                        />
                     </div>
                 </x-slot:footer>
             </x-ui.card>

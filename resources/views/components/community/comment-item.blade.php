@@ -16,13 +16,19 @@
             <form method="post" action="{{ route('community.comments.destroy', $comment) }}">
                 @csrf
                 @method('delete')
-                <x-ui.button type="submit" variant="danger" size="md">Hapus komentar</x-ui.button>
+                <x-ui.button
+                    type="submit"
+                    variant="danger"
+                    size="md"
+                    :aria-label="'Hapus komentar oleh '.$comment->user->name"
+                >Hapus komentar</x-ui.button>
             </form>
         @endcan
 
         <x-community.report-button
             :id="'comment-'.$comment->id"
             :action="route('community.comments.reports.store', $comment)"
+            :trigger-label="'Laporkan komentar oleh '.$comment->user->name"
         />
     </div>
 </li>
