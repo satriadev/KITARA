@@ -112,7 +112,7 @@ return [
             'location' => 'Aula Komunitas Merdeka, Jl. Contoh No. 12',
             'is_online' => false,
             'needs' => [
-                'types' => ['volunteer', 'goods', 'funds'],
+                'types' => ['volunteer', 'goods', 'fund'],
                 'notes' => 'Dibutuhkan 4 relawan pendamping, 1 proyektor, dan bantuan konsumsi untuk sekitar 40 peserta.',
             ],
             'fund_plan' => 'Estimasi anggaran Rp1.250.000: konsumsi 40 peserta Rp600.000, cetak modul dan alat tulis Rp350.000, honor pengajar Rp300.000. Sisa dana (jika ada) dikembalikan ke kas komunitas dan dilaporkan di grup acara.',
@@ -167,7 +167,7 @@ return [
             'location' => 'Sekretariat komunitas, Jl. Contoh No. 5',
             'is_online' => false,
             'needs' => [
-                'types' => ['funds', 'goods'],
+                'types' => ['fund', 'goods'],
                 'notes' => 'Mengumpulkan donasi dana dan barang untuk 5 penerima manfaat.',
             ],
             'fund_plan' => 'Dana akan dipakai untuk membeli alat bantu.',

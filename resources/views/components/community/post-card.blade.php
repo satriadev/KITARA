@@ -20,13 +20,18 @@
                     <form method="post" action="{{ route('community.posts.destroy', $post) }}">
                         @csrf
                         @method('delete')
-                        <x-ui.button type="submit" variant="danger">Hapus postingan</x-ui.button>
+                        <x-ui.button
+                            type="submit"
+                            variant="danger"
+                            :aria-label="'Hapus postingan oleh '.$post->user->name"
+                        >Hapus postingan</x-ui.button>
                     </form>
                 @endcan
 
                 <x-community.report-button
                     :id="'post-'.$post->id"
                     :action="route('community.posts.reports.store', $post)"
+                    :trigger-label="'Laporkan postingan oleh '.$post->user->name"
                 />
             </div>
         </header>

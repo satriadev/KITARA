@@ -5,8 +5,10 @@ declare(strict_types=1);
 /*
  * Integritas paket konten C-02/C-03 (database/seeders/data/*.php).
  * Tes ini hanya memvalidasi struktur data; seeder materi dikerjakan
- * pada B-01, seeder komunitas & acara menunggu B-04/B-07.
+ * pada B-01 dan seeder komunitas & acara pada B-15.
  */
+
+use App\Enums\EventNeedType;
 
 function signLessons(): array
 {
@@ -73,7 +75,8 @@ it('keeps demo event contacts fictional and report targets valid', function () {
     foreach ($demo['events'] as $event) {
         expect($event['whatsapp_number'])->toMatch('/^62812\d{8}$/')
             ->and($event['evidence_type'])->toBe('social_link')
-            ->and($event['evidence_url'])->toStartWith('https://example.org/');
+            ->and($event['evidence_url'])->toStartWith('https://example.org/')
+            ->and($event['needs']['types'])->each->toBeIn(array_column(EventNeedType::cases(), 'value'));
     }
 
     foreach ($demo['reports'] as $report) {
