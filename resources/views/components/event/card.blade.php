@@ -9,24 +9,17 @@
         <span class="text-sm font-bold text-ink-muted">{{ $event->participants_count }} peserta</span>
     </div>
 
-    <p class="mt-1 text-sm text-ink-muted">
-        {{ $event->starts_at->translatedFormat('d M Y, H:i') }} &middot;
-        {{ $event->is_online ? 'Daring' : $event->location }} &middot; {{ $event->city }}
-    </p>
+    <x-event.meta-line :event="$event" />
 
     <p class="mt-2 text-ink">{{ $event->organizer_name }}</p>
 
-    <ul class="mt-3 flex flex-wrap gap-1" aria-label="Kebutuhan acara">
-        @foreach ($event->needs['types'] as $needType)
-            <li>
-                <x-ui.badge variant="accent">
-                    {{ \App\Enums\EventNeedType::from($needType)->label() }}
-                </x-ui.badge>
-            </li>
-        @endforeach
-    </ul>
+    <x-event.need-badges :event="$event" />
 
     <p class="mt-3">
-        <x-ui.button :href="route('events.show', $event)" variant="secondary">Lihat Detail</x-ui.button>
+        <x-ui.button
+            :href="route('events.show', $event)"
+            :aria-label="'Lihat detail acara: '.$event->title"
+            variant="secondary"
+        >Lihat Detail</x-ui.button>
     </p>
 </article>
