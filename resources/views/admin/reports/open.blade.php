@@ -32,11 +32,19 @@
                     <div class="flex flex-wrap gap-3">
                         <form method="post" action="{{ route('admin.reports.uphold', $report) }}">
                             @csrf
-                            <x-ui.button type="submit" variant="danger">Tindak lanjuti (hapus konten)</x-ui.button>
+                            <x-ui.button
+                                type="submit"
+                                variant="danger"
+                                :aria-label="'Tindak lanjuti laporan konten: '.$report->reportedContentSummary()"
+                            >Tindak lanjuti (hapus konten)</x-ui.button>
                         </form>
                         <form method="post" action="{{ route('admin.reports.dismiss', $report) }}">
                             @csrf
-                            <x-ui.button type="submit" variant="secondary">Abaikan laporan</x-ui.button>
+                            <x-ui.button
+                                type="submit"
+                                variant="secondary"
+                                :aria-label="'Abaikan laporan konten: '.$report->reportedContentSummary()"
+                            >Abaikan laporan</x-ui.button>
                         </form>
                     </div>
                 </x-slot:footer>

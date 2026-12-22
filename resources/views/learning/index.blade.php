@@ -24,6 +24,7 @@
                             <p class="text-ink-muted">{{ $lesson->description }}</p>
                             <x-ui.button
                                 :href="route('sign-lessons.show', $lesson)"
+                                :aria-label="'Buka materi: '.$lesson->title"
                                 variant="secondary"
                                 class="w-full"
                             >Buka materi</x-ui.button>

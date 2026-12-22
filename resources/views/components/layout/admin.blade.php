@@ -12,7 +12,10 @@
                 <a href="{{ route('admin.dashboard') }}" class="flex min-h-11 items-center rounded-lg">
                     <x-brand.logo variant="right" alt="KITARA" class="h-10 w-auto" />
                 </a>
-                <p class="font-bold text-brand">Panel Admin</p>
+                <div class="flex items-center gap-2">
+                    <p class="font-bold text-brand">Panel Admin</p>
+                    <x-a11y.panel />
+                </div>
             </div>
         </header>
 

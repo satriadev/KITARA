@@ -156,3 +156,83 @@ belum terpasang kini terpakai di T-29/T-30, sehingga tidak ada kode mati di Alpi
 | Repo publik | `satriadev/KITARA` terverifikasi publik via GitHub API (tanpa login) |
 | `.env.example` | Lengkap: `APP_LOCALE=id`, `MAIL_MAILER=log`, DB (`kitara`), catatan timezone `config/app.php`, dan pengingat `APP_DEBUG=false` untuk produksi |
 | Riwayat commit | Pesan kecil berformat `feat(T-xx): ...` di branch `feat/T-28-to-T-37-closeout`, tidak di-push dari lingkungan audit |
+
+## Audit lanjutan F4/F5 dan penyapuan refaktor kedua (B-15)
+
+Tanggal: 23 Desember 2026. Lingkup: halaman bahasa isyarat (F4), Komunitas dan
+Acara (F5), antrean Admin F7-A3/F7-A4, seeder demo, dan metrik duplikasi.
+
+### Metode
+
+1. **Audit struktural** — empat tes baru di `tests/Feature/AccessibilityAuditTest.php`
+   memeriksa daftar dan detail materi, Komunitas, daftar dan detail acara, serta
+   antrean acara dan laporan Admin: tepat satu `<h1>`, `lang="id"`, skip-link,
+   label terhubung pada posting/komentar/laporan/catatan moderasi, `fieldset`/
+   `legend` kuis, pesan "Video belum tersedia" saat `video_url` kosong, dan
+   panel aksesibilitas di layout Admin.
+2. **Screenshot 360 px** — Chromium headless dengan basis data demo hasil
+   `migrate:fresh --seed`: `bahasa-isyarat-360.png`, `detail-materi-360.png`,
+   `komunitas-360.png`, `acara-360.png`, `detail-acara-360.png` di
+   `docs/audit/screenshots/`. Lebar konten terukur sama dengan lebar layar
+   (360 px) pada kelima halaman; tidak ada luapan horizontal.
+3. **Seeder** — `php artisan migrate:fresh --seed` pada SQLite menghasilkan
+   6 postingan, 7 komentar, 2 laporan terbuka, 3 acara (disetujui, menunggu,
+   revisi), 3 peserta, dan 1 percobaan kuis demo.
+
+### Temuan dan perbaikan
+
+1. **Label generik berulang membingungkan pembaca layar.** Tautan "Buka materi",
+   "Lihat Detail", serta tombol "Hapus postingan", "Hapus komentar", dan
+   "Laporkan" muncul berkali-kali tanpa konteks. Kini masing-masing membawa
+   `aria-label` spesifik, misalnya "Buka materi: Salam Sehari-hari" dan
+   "Laporkan postingan oleh <nama>". Hal yang sama berlaku untuk tombol
+   Setujui/Tolak/Minta revisi di antrean Admin dan Tindak lanjuti/Abaikan di
+   antrean laporan.
+2. **Tautan tab baru tidak diumumkan.** Tombol WhatsApp penyelenggara membuka
+   tab baru (`target="_blank"`); kini ada teks tersembunyi "(membuka tab baru)".
+3. **Panel aksesibilitas tidak ada di layout Admin.** `x-layout.admin` kini
+   memasang `x-a11y.panel` seperti halaman pengguna.
+4. **Catatan moderasi memakai `textarea` mentah tidak konsisten.** Antrean acara
+   memakai textarea polos sedangkan antrean lowongan memakai input teks.
+   Keduanya diganti satu komponen `x-admin.note-form` berbasis `x-ui.textarea`
+   (dengan penghitung karakter dan `aria-describedby`), satu bentuk untuk
+   semua aksi moderasi.
+5. **Nilai kebutuhan acara demo tidak cocok dengan enum (500).** Berkas data
+   C-03 memakai `funds`, padahal `EventNeedType` bernilai `fund`; halaman daftar
+   dan detail acara hasil seeding gagal tampil. Diperbaiki di data demo,
+   dijaga tes `ContentPackTest` (nilai kebutuhan harus anggota enum) dan
+   `CommunityDemoSeederTest` (halaman acara hasil seed harus 200).
+
+**Catatan kejujuran:** skor Lighthouse F4/F5 tidak diukur ulang pada audit ini
+(alat tersebut tidak terpasang di lingkungan kerja); yang terverifikasi adalah
+struktur, label, jalur keyboard melalui elemen HTML asli, dan tampilan 360 px.
+Uji dengar NVDA/VoiceOver oleh manusia tetap direkomendasikan sebelum demo,
+seperti catatan T-31c.
+
+### Seeder demo (B-15)
+
+`CommunityDemoSeeder` kini mengonsumsi `database/seeders/data/community_demo.php`
+yang ditulis pada C-03: dua akun tambahan (`volunteer2@kitara.test`,
+`spam.demo@kitara.test`), 6 postingan beserta komentar, 3 acara beserta ulasan
+Admin dan peserta, 2 laporan terbuka, ditambah satu percobaan kuis untuk akun
+`applicant.deaf@kitara.test` (skor total−1) agar riwayat percobaan terisi pada
+demo. Seeder bersifat idempoten (`updateOrCreate` pada kunci alami); jumlah
+akun demo menjadi 7 dan tes `DatabaseSeederTest` diperbarui mengikuti hal itu.
+
+### Refaktor kedua (metrik)
+
+| Alat | Sebelum B-15 | Sesudah B-15 |
+|---|---|---|
+| JSCPD | 5,14% baris duplikat (507/9.860), 62 clone — **gagal** ambang 5% | 4,79% (475/9.919), 58 clone — lolos |
+| PHPMD | Bersih | Bersih |
+| Larastan level 6 | Bersih | Bersih |
+| Pest | 294 tes | 302 tes (1.782 assertion) |
+| Blade terpanjang | `events/form.blade.php` 121 baris | Tetap 121 baris — di bawah batas 150 |
+
+Komponen baru yang menghilangkan duplikasi nyata: `x-event.meta-line`
+(baris tanggal/lokasi/kota pada kartu, "Acara saya", dan detail acara),
+`x-event.need-badges` (daftar kebutuhan pada kartu dan detail), dan
+`x-admin.note-form` (formulir catatan pada antrean lowongan dan acara).
+Clone sisanya adalah pola struktural FormRequest dan deklarasi relasi model
+per domain, sama seperti keputusan T-34: abstraksi tambahan hanya untuk
+menekan angka tidak dibuat.

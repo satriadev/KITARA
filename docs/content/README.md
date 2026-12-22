@@ -116,10 +116,10 @@ Saran struktur seeder (agar PHPMD tidak mengeluh): satu kelas `CommunityDemoSeed
 
 ## Checklist sebelum menutup C-02 dan C-03
 
-- [ ] Kedua berkas data dimuat tanpa galat lewat `php artisan migrate:fresh --seed` — menunggu seeder B-01 (materi) serta B-04/B-07 (komunitas & acara); struktur datanya sudah divalidasi `tests/Unit/ContentPackTest.php`
+- [x] Kedua berkas data dimuat tanpa galat lewat `php artisan migrate:fresh --seed` — seeder materi pada B-01 dan seeder komunitas & acara (`CommunityDemoSeeder`) pada B-15; struktur datanya divalidasi `tests/Unit/ContentPackTest.php`
 - [ ] Setiap materi tampil dengan transkrip dan kuis; tanpa video tidak ada tampilan yang rusak — menunggu tampilan B-03
 - [ ] Posisi jawaban benar sesuai (`correct_index`) saat kuis dinilai — rentang dan sebaran jawaban (9/8/7/7) sudah divalidasi tes unit; penilaian saat kuis menunggu B-02
 - [x] Video sengaja dibiarkan tanpa video (`video_url` tetap `null`) sampai ada video penutur Tuli yang berizin disematkan
 - [x] Isi materi dicatat sebagai draf: belum ditinjau penutur Tuli
 - [x] Fakta UU 8/2016 pada materi 7 sudah dicek: Pasal 53 ayat (1) mewajibkan pemerintah/pemda/BUMN/BUMD mempekerjakan paling sedikit 2 persen penyandang disabilitas, dan ayat (2) mewajibkan perusahaan swasta paling sedikit 1 persen (diperiksa 20 Des 2026)
-- [ ] Skenario demo acara 0, 1, 2 dan antrean laporan dapat dijalankan — menunggu B-04/B-07 dan seeder-nya
+- [x] Skenario demo acara 0, 1, 2 dan antrean laporan dapat dijalankan — seeder B-15 (`CommunityDemoSeeder`), terverifikasi `tests/Feature/CommunityDemoSeederTest.php`
