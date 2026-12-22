@@ -5,6 +5,7 @@ declare(strict_types=1);
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\EventModerationController;
 use App\Http\Controllers\Admin\JobModerationController;
+use App\Http\Controllers\Admin\ReportModerationController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware(['auth', 'otp.verified', 'role:admin'])
@@ -20,4 +21,7 @@ Route::middleware(['auth', 'otp.verified', 'role:admin'])
         Route::post('/events/{event}/revision', [EventModerationController::class, 'revision'])->name('events.revision');
         Route::post('/events/{event}/reject', [EventModerationController::class, 'reject'])->name('events.reject');
         Route::get('/events/{event}/evidence', [EventModerationController::class, 'evidence'])->name('events.evidence');
+        Route::get('/reports/open', [ReportModerationController::class, 'queue'])->name('reports.open');
+        Route::post('/reports/{report}/uphold', [ReportModerationController::class, 'uphold'])->name('reports.uphold');
+        Route::post('/reports/{report}/dismiss', [ReportModerationController::class, 'dismiss'])->name('reports.dismiss');
     });

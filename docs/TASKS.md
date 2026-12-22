@@ -128,7 +128,7 @@ Perbarui status setiap selesai (command `/done T-xx`). Gunakan `/next-task S` at
 | B-10b | **(Wajib)** View "Acara saya" dan formulir revisi | P | B-09b | DONE |
 | B-11 | `EventModerationService` + antrean acara Admin (setujui/revisi/tolak, catatan) | S | B-09, T-16 | DONE |
 | B-11b | **(Wajib)** Rute aman bagi Admin untuk melihat bukti pendukung: dialirkan dari disk privat lewat Policy, tanpa URL publik; tes bahwa non-admin ditolak (F7-A3) | S | B-08, B-11 | DONE |
-| B-12 | Antrean laporan konten Admin (F7-A4) | S | B-05, B-11 | TODO |
+| B-12 | Antrean laporan konten Admin (F7-A4) | S | B-05, B-11 | DONE |
 | B-13 | View antrean acara dan laporan di Admin | P | B-11, B-12 | TODO |
 | B-14 | Keamanan dan privasi: rate limit pelaporan/OTP, persetujuan nomor, tidak ada data pribadi di log, hak hapus akun | S | B-11 | TODO |
 | B-15 | Audit aksesibilitas F4/F5, perbarui seeder demo, penyapuan refaktor kedua | S+P | B-13 | TODO |
