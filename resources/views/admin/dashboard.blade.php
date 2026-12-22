@@ -7,13 +7,15 @@
                 <p class="text-sm font-bold text-ink-muted">Lowongan menunggu moderasi</p>
                 <p class="mt-1 text-3xl font-bold text-ink">{{ $summary->pendingJobs }}</p>
             </x-ui.card>
-            <x-ui.card>
+            <x-ui.card as="a" :href="route('admin.events.pending')">
                 <p class="text-sm font-bold text-ink-muted">Acara menunggu moderasi</p>
                 <p class="mt-1 text-3xl font-bold text-ink">{{ $summary->pendingEvents }}</p>
+                <p class="mt-2 font-bold text-brand">Buka antrean acara</p>
             </x-ui.card>
-            <x-ui.card>
+            <x-ui.card as="a" :href="route('admin.reports.open')">
                 <p class="text-sm font-bold text-ink-muted">Laporan terbuka</p>
                 <p class="mt-1 text-3xl font-bold text-ink">{{ $summary->openReports }}</p>
+                <p class="mt-2 font-bold text-brand">Buka antrean laporan</p>
             </x-ui.card>
         </div>
 
