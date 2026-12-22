@@ -45,4 +45,10 @@ class EventPolicy
         return $user->role === Role::Admin
             && $event->status === EventStatus::Pending;
     }
+
+    public function viewEvidence(User $user, Event $event): bool
+    {
+        return $user->role === Role::Admin
+            && $event->evidence_path !== null;
+    }
 }
