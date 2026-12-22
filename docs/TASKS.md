@@ -104,7 +104,7 @@ Perbarui status setiap selesai (command `/done T-xx`). Gunakan `/next-task S` at
 
 \* T-31c: verifikasi struktur pembaca layar (landmark, label, jalur keyboard) selesai dan teruji otomatis; uji dengar NVDA/VoiceOver oleh manusia tetap direkomendasikan sebelum demo — lihat `docs/AUDIT.md`. T-36: paket bedah silang siap di `docs/REVIEW-SPRINT-1.md`; sesi lisan S+P dan tag `sprint-1` (di HEAD penutup) dijalankan berdua.
 
-\* C-02/C-03: konten selesai sebagai berkas data (`database/seeders/data/sign_lessons.php`, `community_demo.php`) + pratinjau di `docs/content/`, divalidasi `tests/Unit/ContentPackTest.php`. `video_url` sengaja `null` dan materi berstatus draf (belum ditinjau penutur Tuli); fakta kuota UU 8/2016 Pasal 53 sudah dicek. Seeder sungguhan menunggu B-01/B-04/B-07 — lihat checklist di `docs/content/README.md`.
+\* C-02/C-03: konten selesai sebagai berkas data (`database/seeders/data/sign_lessons.php`, `community_demo.php`) + pratinjau di `docs/content/`, divalidasi `tests/Unit/ContentPackTest.php`. `video_url` sengaja `null` dan materi berstatus draf (belum ditinjau penutur Tuli); fakta kuota UU 8/2016 Pasal 53 sudah dicek. Seeder materi dikerjakan pada B-01 dan seeder komunitas & acara pada B-15 — lihat checklist di `docs/content/README.md`.
 
 ---
 
@@ -129,9 +129,9 @@ Perbarui status setiap selesai (command `/done T-xx`). Gunakan `/next-task S` at
 | B-11 | `EventModerationService` + antrean acara Admin (setujui/revisi/tolak, catatan) | S | B-09, T-16 | DONE |
 | B-11b | **(Wajib)** Rute aman bagi Admin untuk melihat bukti pendukung: dialirkan dari disk privat lewat Policy, tanpa URL publik; tes bahwa non-admin ditolak (F7-A3) | S | B-08, B-11 | DONE |
 | B-12 | Antrean laporan konten Admin (F7-A4) | S | B-05, B-11 | DONE |
-| B-13 | View antrean acara dan laporan di Admin | P | B-11, B-12 | TODO |
-| B-14 | Keamanan dan privasi: rate limit pelaporan/OTP, persetujuan nomor, tidak ada data pribadi di log, hak hapus akun | S | B-11 | TODO |
-| B-15 | Audit aksesibilitas F4/F5, perbarui seeder demo, penyapuan refaktor kedua | S+P | B-13 | TODO |
+| B-13 | View antrean acara dan laporan di Admin | P | B-11, B-12 | DONE |
+| B-14 | Keamanan dan privasi: rate limit pelaporan/OTP, persetujuan nomor, tidak ada data pribadi di log, hak hapus akun | S | B-11 | DONE |
+| B-15 | Audit aksesibilitas F4/F5, perbarui seeder demo, penyapuan refaktor kedua | S+P | B-13 | DONE |
 | B-16 | Pemantapan akhir: `composer check`, CI hijau di 8.3 dan 8.5, README, **code freeze 4 Jan 23:59** | S+P | B-15 | TODO |
 | B-17 | **(Opsional)** Penutupan acara otomatis: command terjadwal (`routes/console.php`) menandai `finished` setelah waktu lewat; tes | S | B-07 | TODO |
 | B-18 | **(Disarankan)** Rekap metrik akhir di README: JSCPD %, PHPMD, level Larastan, Lighthouse (a11y, performa), jumlah tes | S+P | B-15 | TODO |
