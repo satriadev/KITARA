@@ -1,10 +1,11 @@
 @props([
     'id',
     'action',
+    'triggerLabel',
 ])
 <x-ui.modal :id="'report-'.$id" title="Laporkan konten">
     <x-slot:trigger>
-        <x-ui.button type="button" variant="ghost">Laporkan</x-ui.button>
+        <x-ui.button type="button" variant="ghost" :aria-label="$triggerLabel">Laporkan</x-ui.button>
     </x-slot:trigger>
 
     <form method="post" action="{{ $action }}" class="space-y-4">

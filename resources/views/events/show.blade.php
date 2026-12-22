@@ -7,11 +7,7 @@
             @endif
         </div>
 
-        <p class="text-ink-muted">
-            {{ $event->starts_at->translatedFormat('d M Y, H:i') }} &middot;
-            {{ $event->is_online ? 'Daring' : $event->location }} &middot; {{ $event->city }} &middot;
-            {{ $event->participants_count }} peserta
-        </p>
+        <x-event.meta-line :event="$event" class="text-ink-muted" with-participants />
 
         <section aria-labelledby="description-heading">
             <div class="flex flex-wrap items-center justify-between gap-3">
@@ -23,15 +19,7 @@
 
         <section aria-labelledby="needs-heading" class="space-y-2">
             <h2 id="needs-heading" class="font-bold text-ink">Kebutuhan Acara</h2>
-            <ul class="flex flex-wrap gap-1" aria-label="Jenis kebutuhan">
-                @foreach ($event->needs['types'] as $needType)
-                    <li>
-                        <x-ui.badge variant="accent">
-                            {{ \App\Enums\EventNeedType::from($needType)->label() }}
-                        </x-ui.badge>
-                    </li>
-                @endforeach
-            </ul>
+            <x-event.need-badges :event="$event" label="Jenis kebutuhan" class="flex flex-wrap gap-1" />
             <p class="text-ink">{{ $event->needs['notes'] }}</p>
             @if ($event->fund_plan)
                 <p class="text-ink">
@@ -52,7 +40,7 @@
                         target="_blank"
                         rel="noopener noreferrer"
                     >
-                        Hubungi Penyelenggara
+                        Hubungi Penyelenggara <span class="sr-only">(membuka tab baru)</span>
                     </x-ui.button>
                 </p>
             @endif

@@ -51,21 +51,22 @@
 
                 <x-slot:footer>
                     <div class="grid gap-4 md:grid-cols-2">
-                        <form method="post" action="{{ route('admin.jobs.approve', $job) }}" class="flex flex-wrap items-end gap-2">
-                            @csrf
-                            <x-form.field name="note" id="approve-note-{{ $job->id }}" label="Catatan persetujuan (opsional)">
-                                <x-ui.input name="note" id="approve-note-{{ $job->id }}" type="text" />
-                            </x-form.field>
-                            <x-ui.button type="submit" variant="primary">Setujui</x-ui.button>
-                        </form>
-
-                        <form method="post" action="{{ route('admin.jobs.reject', $job) }}" class="flex flex-wrap items-end gap-2">
-                            @csrf
-                            <x-form.field name="note" id="reject-note-{{ $job->id }}" label="Alasan penolakan (wajib)">
-                                <x-ui.input name="note" id="reject-note-{{ $job->id }}" type="text" required />
-                            </x-form.field>
-                            <x-ui.button type="submit" variant="danger">Tolak</x-ui.button>
-                        </form>
+                        <x-admin.note-form
+                            :action="route('admin.jobs.approve', $job)"
+                            :field-id="'approve-note-'.$job->id"
+                            label="Catatan persetujuan (opsional)"
+                            button="Setujui"
+                            :button-label="'Setujui lowongan: '.$job->title"
+                        />
+                        <x-admin.note-form
+                            :action="route('admin.jobs.reject', $job)"
+                            :field-id="'reject-note-'.$job->id"
+                            label="Alasan penolakan (wajib)"
+                            button="Tolak"
+                            :button-label="'Tolak lowongan: '.$job->title"
+                            variant="danger"
+                            required
+                        />
                     </div>
                 </x-slot:footer>
             </x-ui.card>

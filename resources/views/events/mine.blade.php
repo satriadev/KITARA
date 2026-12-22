@@ -14,11 +14,7 @@
                 <div class="flex flex-wrap items-start justify-between gap-3">
                     <div>
                         <h2 class="text-lg font-bold text-ink">{{ $event->title }}</h2>
-                        <p class="mt-1 text-sm text-ink-muted">
-                            {{ $event->starts_at->translatedFormat('d M Y, H:i') }} &middot;
-                            {{ $event->is_online ? 'Daring' : $event->location }} &middot;
-                            {{ $event->city }} &middot; {{ $event->participants_count }} peserta
-                        </p>
+                        <x-event.meta-line :event="$event" with-participants />
                     </div>
                     <x-ui.badge
                         :variant="match ($event->status->value) { 'approved' => 'success', 'pending' => 'warning', 'revision_requested' => 'warning', 'rejected' => 'danger', default => 'neutral' }"
@@ -36,7 +32,11 @@
                 @endif
 
                 <div class="mt-4 flex flex-wrap gap-3">
-                    <x-ui.button :href="route('events.show', $event)" variant="secondary">Lihat Detail</x-ui.button>
+                    <x-ui.button
+                        :href="route('events.show', $event)"
+                        :aria-label="'Lihat detail acara: '.$event->title"
+                        variant="secondary"
+                    >Lihat Detail</x-ui.button>
                     @if ($event->status->value === 'revision_requested')
                         <x-ui.button :href="route('events.edit', $event)" variant="primary">Ubah dan Kirim Ulang</x-ui.button>
                     @endif

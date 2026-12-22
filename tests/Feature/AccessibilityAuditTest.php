@@ -2,7 +2,13 @@
 
 declare(strict_types=1);
 
+use App\Models\Comment;
+use App\Models\ContentReport;
+use App\Models\Event;
 use App\Models\Job;
+use App\Models\Post;
+use App\Models\QuizQuestion;
+use App\Models\SignLesson;
 use App\Models\Training;
 use App\Models\User;
 use Illuminate\Testing\TestResponse;
@@ -89,6 +95,83 @@ it('exposes landmarks and labelled controls for screen readers', function () {
         ->assertSee('<label for="description"', false)
         ->assertSee('<label for="location"', false)
         ->assertSee('<label for="work_type"', false);
+});
+
+it('keeps sign lesson pages navigable with labelled quiz groups', function () {
+    $applicant = User::factory()->applicant()->create();
+    $lesson = SignLesson::factory()->create(['title' => 'Salam Sehari-hari']);
+    QuizQuestion::factory()->create([
+        'sign_lesson_id' => $lesson->id,
+        'question' => 'Apa arti salam ini?',
+        'options' => ['Halo', 'Terima kasih', 'Sampai jumpa', 'Maaf'],
+        'correct_index' => 0,
+    ]);
+
+    $this->actingAs($applicant);
+    $index = $this->get(route('sign-lessons.index'));
+    expectOneHeadingAndLandmarks($index);
+    $index->assertSee('aria-label="Buka materi: Salam Sehari-hari"', false);
+
+    $show = $this->get(route('sign-lessons.show', $lesson));
+    expectOneHeadingAndLandmarks($show);
+    $show->assertSee('<fieldset', false)
+        ->assertSee('<legend', false)
+        ->assertSee('Video belum tersedia')
+        ->assertSee('Transkrip teks');
+});
+
+it('labels community actions so repeated controls stay distinguishable', function () {
+    $applicant = User::factory()->applicant()->create();
+    $post = Post::factory()->create(['user_id' => $applicant, 'body' => 'Halo Komunitas']);
+    Comment::factory()->create(['post_id' => $post->id, 'user_id' => $applicant]);
+
+    $this->actingAs($applicant);
+    $response = $this->get(route('community.index'));
+    expectOneHeadingAndLandmarks($response);
+    $response->assertOk()
+        ->assertSee('<label for="new-post-body"', false)
+        ->assertSee('<label for="comment-body-'.$post->id.'"', false)
+        ->assertSee('<label for="reason-post-'.$post->id.'"', false)
+        ->assertSee('aria-label="Hapus postingan oleh '.$applicant->name.'"', false)
+        ->assertSee('aria-label="Laporkan postingan oleh '.$applicant->name.'"', false)
+        ->assertSee('aria-label="Laporkan komentar oleh '.$applicant->name.'"', false);
+});
+
+it('announces new-tab contact links and labels event detail links', function () {
+    $applicant = User::factory()->applicant()->create();
+    $general = User::factory()->general()->create();
+    $event = Event::factory()->approved()->create([
+        'organizer_id' => $general->id,
+        'title' => 'Kelas Isyarat Dasar',
+        'contact_consent' => true,
+    ]);
+
+    $this->actingAs($applicant);
+    $index = $this->get(route('events.index'));
+    expectOneHeadingAndLandmarks($index);
+    $index->assertSee('aria-label="Lihat detail acara: Kelas Isyarat Dasar"', false);
+
+    $this->get(route('events.show', $event))
+        ->assertOk()
+        ->assertSee('membuka tab baru');
+});
+
+it('keeps admin queues labelled and offers the accessibility panel', function () {
+    $admin = User::factory()->admin()->create();
+    $event = Event::factory()->create(['title' => 'Acara Menunggu']);
+    ContentReport::factory()->create();
+
+    $this->actingAs($admin);
+    $events = $this->get(route('admin.events.pending'));
+    expectOneHeadingAndLandmarks($events);
+    $events->assertSee('Ukuran teks')
+        ->assertSee('<label for="approve-note-'.$event->id.'"', false)
+        ->assertSee('aria-label="Setujui acara: Acara Menunggu"', false);
+
+    $reports = $this->get(route('admin.reports.open'));
+    expectOneHeadingAndLandmarks($reports);
+    $reports->assertSee('aria-label="Tindak lanjuti laporan konten:', false)
+        ->assertSee('aria-label="Abaikan laporan konten:', false);
 });
 
 it('keeps a visible focus style in the stylesheet', function () {
