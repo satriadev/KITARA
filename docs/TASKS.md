@@ -130,7 +130,7 @@ Perbarui status setiap selesai (command `/done T-xx`). Gunakan `/next-task S` at
 | B-11b | **(Wajib)** Rute aman bagi Admin untuk melihat bukti pendukung: dialirkan dari disk privat lewat Policy, tanpa URL publik; tes bahwa non-admin ditolak (F7-A3) | S | B-08, B-11 | DONE |
 | B-12 | Antrean laporan konten Admin (F7-A4) | S | B-05, B-11 | DONE |
 | B-13 | View antrean acara dan laporan di Admin | P | B-11, B-12 | DONE |
-| B-14 | Keamanan dan privasi: rate limit pelaporan/OTP, persetujuan nomor, tidak ada data pribadi di log, hak hapus akun | S | B-11 | TODO |
+| B-14 | Keamanan dan privasi: rate limit pelaporan/OTP, persetujuan nomor, tidak ada data pribadi di log, hak hapus akun | S | B-11 | DONE |
 | B-15 | Audit aksesibilitas F4/F5, perbarui seeder demo, penyapuan refaktor kedua | S+P | B-13 | TODO |
 | B-16 | Pemantapan akhir: `composer check`, CI hijau di 8.3 dan 8.5, README, **code freeze 4 Jan 23:59** | S+P | B-15 | TODO |
 | B-17 | **(Opsional)** Penutupan acara otomatis: command terjadwal (`routes/console.php`) menandai `finished` setelah waktu lewat; tes | S | B-07 | TODO |
