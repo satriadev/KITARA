@@ -66,6 +66,7 @@ tests/{Unit,Feature}
 | `Learning\QuizService` | `submit(User, SignLesson, array $answers): QuizAttempt` |
 | `Community\PostService` | `create/delete post, comment` |
 | `Community\ReportService` | `report(User, Model, string): ContentReport`, `resolve(ContentReport, User, ReportAction)` |
+| `Community\ReportModerationService` | `openReports(?string): LengthAwarePaginator`, `uphold(ContentReport, User): void` (hapus konten / turunkan acara), `dismiss(ContentReport, User): void` |
 | `Events\EventService` | `create(User, EventData): Event`, `join/leave(User, Event)` |
 | `Events\EventModerationService` | `decide(Event, User, EventDecision, ?string)` |
 | `Events\EvidenceStorageService` | `store(UploadedFile): string`, `delete(Event)`, disk privat `verification` |
