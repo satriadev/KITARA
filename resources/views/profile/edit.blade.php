@@ -50,5 +50,37 @@
                 <x-ui.button type="submit" variant="primary">Simpan Perubahan</x-ui.button>
             </form>
         </x-ui.card>
+
+        <x-ui.card class="mt-6">
+            <x-slot:header>
+                <h2 class="text-xl font-bold text-ink">Hapus Akun</h2>
+                <p class="mt-1 text-sm text-ink-muted">
+                    Tindakan ini menghapus profil, lamaran, postingan, dan data terkait secara permanen.
+                </p>
+            </x-slot:header>
+
+            <form method="post" action="{{ route('profile.destroy') }}" class="space-y-5">
+                @csrf
+                @method('delete')
+
+                <x-form.field name="password" label="Kata sandi (wajib)">
+                    <x-ui.input name="password" type="password" autocomplete="current-password" required />
+                </x-form.field>
+
+                <label for="account-delete-confirmation" class="flex min-h-11 cursor-pointer items-start gap-2 text-ink">
+                    <input
+                        id="account-delete-confirmation"
+                        name="confirmation"
+                        type="checkbox"
+                        value="1"
+                        class="mt-1 size-5 shrink-0 accent-brand"
+                        required
+                    />
+                    <span>Saya memahami bahwa penghapusan akun tidak dapat dibatalkan.</span>
+                </label>
+
+                <x-ui.button type="submit" variant="danger">Hapus Akun Saya</x-ui.button>
+            </form>
+        </x-ui.card>
     </section>
 </x-layout.app>

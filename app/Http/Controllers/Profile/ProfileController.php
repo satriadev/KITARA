@@ -7,11 +7,14 @@ namespace App\Http\Controllers\Profile;
 use App\Data\Profile\ProfileData;
 use App\Enums\Role;
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Profile\DeleteAccountRequest;
 use App\Http\Requests\Profile\UpdateProfileRequest;
+use App\Services\Profile\AccountDeletionService;
 use App\Services\Profile\ProfileService;
 use App\Services\Profile\SkillChecklistService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\View\View;
 
 class ProfileController extends Controller
@@ -54,6 +57,21 @@ class ProfileController extends Controller
 
         return redirect()->route('profile.edit')
             ->with('success', 'Profil berhasil diperbarui.');
+    }
+
+    public function destroy(
+        DeleteAccountRequest $request,
+        AccountDeletionService $accounts,
+    ): RedirectResponse {
+        $user = $request->user();
+        abort_if($user === null, 401);
+
+        $accounts->delete($user);
+        Auth::guard('web')->logout();
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+
+        return redirect('/')->with('status', 'Akun Anda berhasil dihapus.');
     }
 
     /**
