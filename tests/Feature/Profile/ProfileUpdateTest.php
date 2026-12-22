@@ -3,10 +3,12 @@
 declare(strict_types=1);
 
 use App\Enums\Role;
+use App\Models\Event;
 use App\Models\Skill;
 use App\Models\User;
 use App\Services\Profile\SkillChecklistService;
 use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Support\Facades\Storage;
 
 function profilePayload(array $overrides = []): array
 {
@@ -130,6 +132,53 @@ it('shows an empty state when no skills are available yet', function () {
         ->get(route('profile.edit'))
         ->assertOk()
         ->assertSee('Belum ada keahlian tersedia');
+});
+
+it('requires a correct password and confirmation to delete an account', function () {
+    $user = User::factory()->create();
+
+    $this->actingAs($user)
+        ->delete(route('profile.destroy'), [
+            'password' => 'kata-sandi-salah',
+            'confirmation' => '1',
+        ])
+        ->assertSessionHasErrors('password');
+
+    expect(User::query()->whereKey($user->id)->exists())->toBeTrue();
+
+    $this->actingAs($user)
+        ->delete(route('profile.destroy'), [
+            'password' => 'password',
+        ])
+        ->assertSessionHasErrors('confirmation');
+
+    expect(User::query()->whereKey($user->id)->exists())->toBeTrue();
+});
+
+it('deletes the account and its private event evidence', function () {
+    Storage::fake('verification');
+    Storage::disk('verification')->put('bukti-privat.pdf', 'konten');
+
+    $organizer = User::factory()->general()->create();
+    $event = Event::factory()->create([
+        'organizer_id' => $organizer->id,
+        'evidence_type' => 'identity_card',
+        'evidence_path' => 'bukti-privat.pdf',
+    ]);
+
+    $this->actingAs($organizer)
+        ->delete(route('profile.destroy'), [
+            'password' => 'password',
+            'confirmation' => '1',
+        ])
+        ->assertRedirect('/')
+        ->assertSessionHasNoErrors()
+        ->assertSessionHas('status', 'Akun Anda berhasil dihapus.');
+
+    $this->assertGuest();
+    expect(User::query()->whereKey($organizer->id)->exists())->toBeFalse()
+        ->and(Event::query()->whereKey($event->id)->exists())->toBeFalse();
+    Storage::disk('verification')->assertMissing('bukti-privat.pdf');
 });
 
 it('redirects guests to the login page', function () {
