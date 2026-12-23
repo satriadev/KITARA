@@ -132,8 +132,8 @@ Perbarui status setiap selesai (command `/done T-xx`). Gunakan `/next-task S` at
 | B-13 | View antrean acara dan laporan di Admin | P | B-11, B-12 | DONE |
 | B-14 | Keamanan dan privasi: rate limit pelaporan/OTP, persetujuan nomor, tidak ada data pribadi di log, hak hapus akun | S | B-11 | DONE |
 | B-15 | Audit aksesibilitas F4/F5, perbarui seeder demo, penyapuan refaktor kedua | S+P | B-13 | DONE |
-| B-16 | Pemantapan akhir: `composer check`, CI hijau di 8.3 dan 8.5, README, **code freeze 4 Jan 23:59** | S+P | B-15 | TODO |
-| B-17 | **(Opsional)** Penutupan acara otomatis: command terjadwal (`routes/console.php`) menandai `finished` setelah waktu lewat; tes | S | B-07 | TODO |
+| B-16 | Pemantapan akhir: `composer check`, CI hijau di 8.3 dan 8.5, README, **code freeze 4 Jan 23:59** | S+P | B-15 | DONE |
+| B-17 | **(Opsional)** Penutupan acara otomatis: command terjadwal (`routes/console.php`) menandai `finished` setelah waktu lewat; tes | S | B-07 | DONE |
 | B-18 | **(Disarankan)** Rekap metrik akhir di README: JSCPD %, PHPMD, level Larastan, Lighthouse (a11y, performa), jumlah tes | S+P | B-15 | TODO |
 | S-01 | **(Wajib)** Kumpulkan tautan repositori GitHub publik lewat formulir panitia sebelum **4 Jan 2027** (konfirmasi jam batas ke narahubung). Pastikan CI hijau di PHP 8.3 dan 8.5, README lengkap, dan repo terbuka (uji dari jendela samaran) | S+P | B-16 | TODO |
 | F-01 | **(Wajib)** Setelah rapor audit (5–6 Jan): triase temuan per kategori, refaktor **tanpa fitur baru** (code freeze), commit kecil, `composer check` tetap hijau; catat argumen refaktor untuk juri | S+P | S-01 | TODO |
