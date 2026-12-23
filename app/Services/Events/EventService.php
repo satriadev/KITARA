@@ -59,6 +59,14 @@ class EventService
         $event->participants()->detach($user->id);
     }
 
+    public function closePastApproved(): int
+    {
+        return Event::query()
+            ->where('status', EventStatus::Approved->value)
+            ->where('starts_at', '<=', now())
+            ->update(['status' => EventStatus::Finished->value]);
+    }
+
     /**
      * The organizer's own events, newest first.
      *
