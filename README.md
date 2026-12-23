@@ -2,11 +2,11 @@
 
 KITARA adalah platform kerja inklusif untuk penyandang disabilitas fisik, tunarungu, dan tunawicara. Aplikasi ini
 membantu pelamar menemukan pekerjaan berdasarkan keahlian, menyarankan pelatihan untuk menutup kesenjangan keahlian,
-serta (pada pengembangan berikutnya) menyediakan komunitas dan acara inklusif yang dimoderasi.
+serta menyediakan pembelajaran bahasa isyarat, komunitas, dan acara inklusif yang dimoderasi.
 
-Sprint 1 mencakup F1 (akun + OTP), F2 (lowongan dan lamaran), F3 (pelatihan dan analisis kesenjangan keahlian),
-F6 (aksesibilitas), dan F7 (kerangka admin). F4 (bahasa isyarat) dan F5 (komunitas dan acara) direncanakan
-setelah sprint ini — lihat `docs/TASKS.md` bagian backlog.
+Fitur mencakup F1 (akun + OTP), F2 (lowongan dan lamaran), F3 (pelatihan dan analisis kesenjangan keahlian),
+F4 (bahasa isyarat), F5 (komunitas dan acara), F6 (aksesibilitas), dan F7 (moderasi serta dashboard admin).
+Rencana dan status backlog tersedia di `docs/TASKS.md`.
 
 Dokumen rujukan:
 
@@ -112,6 +112,20 @@ nesting ≤ 3, Larastan level 6 tanpa baseline, duplikasi JSCPD < 5%, dan tes ar
 - Skip-link, landmark semantik, satu `h1` per halaman, label pada semua bidang,
   fokus terlihat, target sentuh minimum 44 px, dan mode kontras tinggi.
 - Detail dan angka audit: [docs/AUDIT.md](docs/AUDIT.md).
+
+## Status mutu akhir
+
+| Alat | Hasil |
+|---|---|
+| Pest | 302 tes, 1.782 assertion |
+| Larastan | Level 6 tanpa baseline |
+| PHPMD | Bersih |
+| JSCPD | 4,79% duplikasi baris, di bawah ambang 5% |
+| ESLint | Bersih |
+| Vite | Build produksi berhasil |
+
+CI menjalankan gerbang `composer check`, ESLint, dan build Vite pada matriks PHP 8.3 dan 8.5.
+Bukti audit aksesibilitas dan performa tersedia di [docs/AUDIT.md](docs/AUDIT.md).
 
 ## Hook pre-commit
 
