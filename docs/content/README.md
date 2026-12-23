@@ -7,6 +7,7 @@ Berisi data siap pakai untuk seeder. Data dipisah dari logika (berkas `return [.
 | `database/seeders/data/sign_lessons.php` | **C-02**: 7 materi bahasa isyarat (level 1: 3, level 2: 2, level 3: 2), transkrip, dan 31 soal kuis |
 | `database/seeders/data/community_demo.php` | **C-03**: 2 akun tambahan, 6 postingan (5 wajar + 1 spam contoh), 7 komentar, 3 acara, 3 pendaftaran peserta, 2 laporan konten |
 | `docs/content/sign-lessons-preview.md` | Pratinjau materi dan kuis untuk dibaca dan ditinjau manusia |
+| `docs/content/media-visuals-plan.md` | Rencana media: kriteria verifikasi video (Bagian A, belum ada yang lolos), spesifikasi visual isyarat (Bagian B), dan spesifikasi visual pelatihan (Bagian C). Visual situasi 1.a, 6.a, 7.a sudah dibuat di `public/images/sign-lessons/` dan terpasang pada materi 1, 6, 7; spesifikasi bentuk tangan menunggu guru Tuli |
 | `docs/content/community-demo-preview.md` | Pratinjau data demo Komunitas dan acara |
 
 Kedua berkas PHP sudah divalidasi sintaksnya dengan parser PHP dan memuat `declare(strict_types=1)` sesuai aturan Pint.
