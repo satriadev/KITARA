@@ -55,7 +55,7 @@
                                     <label class="flex min-h-11 items-center gap-3 rounded-lg px-3 hover:bg-brand-soft">
                                         <input
                                             type="radio"
-                                            name="answers[]"
+                                            name="answers[{{ $loop->parent->index }}]"
                                             value="{{ $optionIndex }}"
                                             class="size-5"
                                             @change="select({{ $loop->parent->index }}, {{ $optionIndex }})"
