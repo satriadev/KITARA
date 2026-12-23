@@ -68,3 +68,21 @@ it('does not show another users attempt history', function () {
         ->assertOk()
         ->assertDontSee('1 dari 4');
 });
+
+it('uses a separate radio group for every quiz question', function () {
+    $applicant = User::factory()->applicant()->create();
+    $lesson = SignLesson::factory()->create(['title' => 'Kuis Terpisah']);
+
+    QuizQuestion::factory()->count(2)->create([
+        'sign_lesson_id' => $lesson->id,
+        'options' => ['Pertama', 'Kedua', 'Ketiga', 'Keempat'],
+        'correct_index' => 0,
+    ]);
+
+    $this->actingAs($applicant)
+        ->get(route('sign-lessons.show', $lesson))
+        ->assertOk()
+        ->assertSee('name="answers[0]"', false)
+        ->assertSee('name="answers[1]"', false)
+        ->assertDontSee('name="answers[]"', false);
+});
