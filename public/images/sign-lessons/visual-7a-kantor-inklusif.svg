@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 440" role="img" aria-labelledby="t d" font-family="system-ui, sans-serif">
+  <title id="t">Ruang kerja yang ramah Tuli</title>
+  <desc id="d">Denah kantor dengan meja rapat melingkar, alarm berlampu, papan informasi, teks di layar, dan meja karyawan Tuli yang menghadap pintu.</desc>
+  <rect width="800" height="440" fill="#FFFFFF"/>
+  <rect x="24" y="24" width="752" height="392" rx="16" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="3"/>
+  <!-- Round meeting table with chairs -->
+  <circle cx="300" cy="210" r="86" fill="#0F766E"/>
+  <text x="300" y="202" text-anchor="middle" font-size="19" font-weight="700" fill="#FFFFFF">Meja rapat</text>
+  <text x="300" y="226" text-anchor="middle" font-size="19" font-weight="700" fill="#FFFFFF">melingkar</text>
+  <circle cx="300" cy="100" r="20" fill="#334155"/><circle cx="300" cy="320" r="20" fill="#334155"/>
+  <circle cx="190" cy="210" r="20" fill="#334155"/><circle cx="410" cy="210" r="20" fill="#334155"/>
+  <text x="300" y="72" text-anchor="middle" font-size="17" fill="#334155">Kursi melingkar: semua saling terlihat</text>
+  <!-- Information board (top right) -->
+  <rect x="520" y="60" width="200" height="76" rx="8" fill="#FFFFFF" stroke="#334155" stroke-width="4"/>
+  <text x="620" y="104" text-anchor="middle" font-size="18" font-weight="700" fill="#1E293B">Papan informasi</text>
+  <!-- Screen with text -->
+  <rect x="520" y="160" width="200" height="92" rx="8" fill="#1E293B"/>
+  <text x="620" y="200" text-anchor="middle" font-size="18" font-weight="700" fill="#FFFFFF">Teks di layar</text>
+  <rect x="544" y="216" width="152" height="10" fill="#94A3B8"/>
+  <rect x="544" y="232" width="120" height="10" fill="#94A3B8"/>
+  <!-- Light alarm -->
+  <circle cx="556" cy="316" r="26" fill="#F59E0B" stroke="#B45309" stroke-width="4"/>
+  <text x="556" y="322" text-anchor="middle" font-size="15" font-weight="700" fill="#451A03">!</text>
+  <text x="556" y="372" text-anchor="middle" font-size="18" font-weight="700" fill="#92400E">Alarm lampu</text>
+  <!-- Deaf employee desk facing door -->
+  <rect x="630" y="286" width="110" height="60" rx="8" fill="#0284C7"/>
+  <text x="685" y="322" text-anchor="middle" font-size="15" font-weight="700" fill="#FFFFFF">Karyawan Tuli</text>
+  <rect x="742" y="300" width="14" height="76" fill="#FBBF24" stroke="#B45309" stroke-width="2"/>
+  <text x="685" y="272" text-anchor="middle" font-size="17" fill="#075985">Menghadap pintu</text>
+</svg>

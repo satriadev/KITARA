@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 440" role="img" aria-labelledby="t d" font-family="system-ui, sans-serif">
+  <title id="t">Perbandingan SIBI dan BISINDO</title>
+  <desc id="d">Dua kolom perbandingan. SIBI adalah sistem isyarat yang dipakai resmi di SLB, sedangkan BISINDO adalah bahasa isyarat yang tumbuh alami di komunitas Tuli.</desc>
+  <rect width="800" height="440" fill="#FFFFFF"/>
+  <rect x="24" y="24" width="364" height="392" rx="16" fill="#EEF2F7"/>
+  <rect x="412" y="24" width="364" height="392" rx="16" fill="#E6F3EF"/>
+  <line x1="400" y1="24" x2="400" y2="416" stroke="#94A3B8" stroke-width="3"/>
+  <!-- Left: book and classroom board (SIBI) -->
+  <rect x="86" y="120" width="240" height="150" rx="10" fill="#334155"/>
+  <rect x="102" y="138" width="208" height="84" fill="#F8FAFC"/>
+  <text x="206" y="168" text-anchor="middle" font-size="26" font-weight="700" fill="#334155">A B C</text>
+  <text x="206" y="200" text-anchor="middle" font-size="16" fill="#475569">kelas di SLB</text>
+  <path d="M140 270 L206 246 L272 270 L272 312 L140 312 Z" fill="#F59E0B"/>
+  <path d="M206 246 L206 312" stroke="#B45309" stroke-width="4"/>
+  <text x="206" y="76" text-anchor="middle" font-size="34" font-weight="700" fill="#1E293B">SIBI</text>
+  <text x="206" y="352" text-anchor="middle" font-size="19" fill="#334155">Sistem isyarat untuk</text>
+  <text x="206" y="378" text-anchor="middle" font-size="19" fill="#334155">pengajaran resmi di SLB</text>
+  <!-- Right: two people chatting (BISINDO) -->
+  <circle cx="520" cy="168" r="34" fill="#0F766E"/>
+  <circle cx="668" cy="168" r="34" fill="#0F766E"/>
+  <path d="M480 270 a40 40 0 0 1 80 0 Z" fill="#0F766E"/>
+  <path d="M628 270 a40 40 0 0 1 80 0 Z" fill="#0F766E"/>
+  <rect x="552" y="92" width="92" height="44" rx="22" fill="#FFFFFF" stroke="#0F766E" stroke-width="3"/>
+  <circle cx="580" cy="114" r="5" fill="#0F766E"/><circle cx="598" cy="114" r="5" fill="#0F766E"/><circle cx="616" cy="114" r="5" fill="#0F766E"/>
+  <text x="594" y="76" text-anchor="middle" font-size="34" font-weight="700" fill="#134E4A">BISINDO</text>
+  <text x="594" y="352" text-anchor="middle" font-size="19" fill="#134E4A">Bahasa isyarat yang tumbuh</text>
+  <text x="594" y="378" text-anchor="middle" font-size="19" fill="#134E4A">alami di komunitas Tuli</text>
+</svg>
