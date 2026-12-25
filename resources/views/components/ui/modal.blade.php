@@ -13,7 +13,7 @@
         x-ref="dialog"
         aria-labelledby="{{ $id }}-title"
         @click.self="close($refs.dialog)"
-        {{ $attributes->merge(['class' => 'w-full max-w-lg rounded-lg border border-line bg-surface p-0 text-ink shadow-lg backdrop:bg-black/60']) }}
+        {{ $attributes->merge(['class' => 'm-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-lg overflow-y-auto rounded-lg border border-line bg-surface p-0 text-ink shadow-lg backdrop:bg-black/60']) }}
     >
         <div class="flex items-start justify-between gap-4 p-6 pb-0">
             <h2 id="{{ $id }}-title" class="text-xl font-bold">{{ $title }}</h2>
