@@ -1,6 +1,7 @@
 @props([
     'title' => null,
     'description' => null,
+    'fluid' => false,
 ])
 <!DOCTYPE html>
 <html lang="id" data-text-size="md" data-contrast="normal">
@@ -19,16 +20,20 @@
                 </nav>
 
                 <div class="flex shrink-0 items-center gap-2">
+                    @if (auth()->user()?->role->value === 'general')
+                        <x-layout.account-menu class="hidden md:block" />
+                    @endif
+
                     <x-a11y.panel />
 
                     @guest
                         <a
-                            href="{{ route('register') }}"
-                            @if (request()->routeIs('register')) aria-current="page" @endif
+                            href="{{ route('login') }}"
+                            @if (request()->routeIs('login')) aria-current="page" @endif
                             class="hidden min-h-11 items-center gap-2 rounded-lg bg-brand px-3 font-bold text-on-brand hover:bg-brand-hover md:inline-flex"
                         >
-                            <x-heroicon-o-user-plus class="size-5 shrink-0" aria-hidden="true" />
-                            Daftar
+                            <x-heroicon-o-arrow-right-on-rectangle class="size-5 shrink-0" aria-hidden="true" />
+                            Masuk
                         </a>
                     @endguest
 
@@ -59,7 +64,7 @@
 
         <x-layout.flash-messages />
 
-        <main id="main-content" tabindex="-1" class="mx-auto w-full max-w-6xl flex-1 px-4 py-8">
+        <main id="main-content" tabindex="-1" class="{{ $fluid ? 'w-full flex-1' : 'mx-auto w-full max-w-6xl flex-1 px-4 py-8' }}">
             {{ $slot }}
         </main>
 

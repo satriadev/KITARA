@@ -8,15 +8,36 @@
     'required' => false,
 ])
 @aware(['hintId' => null, 'errorId' => null, 'error' => null])
-<input
-    id="{{ $id ?? $name }}"
-    name="{{ $name }}"
-    type="{{ $type }}"
-    value="{{ $type === 'password' ? '' : old($name, $value ?? '') }}"
-    @if ($autocomplete) autocomplete="{{ $autocomplete }}" @endif
-    @if ($placeholder) placeholder="{{ $placeholder }}" @endif
-    @if ($required) required @endif
-    @if ($hintId || $error) aria-describedby="{{ collect([$hintId, $error ? $errorId : null])->filter()->implode(' ') }}" @endif
-    @if ($error) aria-invalid="true" @endif
-    {{ $attributes->merge(['class' => 'block min-h-11 w-full rounded-lg border border-line-strong bg-surface px-3 py-2 text-ink placeholder:text-ink-muted disabled:bg-surface-sunken']) }}
-/>
+<div class="relative" @if ($type === 'password') x-data="passwordToggle" @endif>
+    <input
+        id="{{ $id ?? $name }}"
+        name="{{ $name }}"
+        @if ($type === 'password')
+            :type="show ? 'text' : 'password'"
+        @else
+            type="{{ $type }}"
+        @endif
+        value="{{ $type === 'password' ? '' : old($name, $value ?? '') }}"
+        @if ($autocomplete) autocomplete="{{ $autocomplete }}" @endif
+        @if ($placeholder) placeholder="{{ $placeholder }}" @endif
+        @if ($required) required @endif
+        @if ($hintId || $error) aria-describedby="{{ collect([$hintId, $error ? $errorId : null])->filter()->implode(' ') }}" @endif
+        @if ($error) aria-invalid="true" @endif
+        {{ $attributes->merge(['class' => 'block min-h-11 w-full rounded-lg border border-line-strong bg-surface px-3 py-2 text-ink placeholder:text-ink-muted disabled:bg-surface-sunken '.($type === 'password' ? 'pr-11' : '')]) }}
+    />
+
+    @if ($type === 'password')
+        <button
+            type="button"
+            @click="toggle()"
+            :aria-pressed="show.toString()"
+            :aria-label="show ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi'"
+            aria-label="Tampilkan kata sandi"
+            aria-controls="{{ $id ?? $name }}"
+            class="absolute inset-y-0 right-0 inline-flex min-w-11 items-center justify-center rounded-r-lg text-ink-muted hover:bg-brand-soft hover:text-ink"
+        >
+            <x-heroicon-o-eye x-show="!show" class="size-5" aria-hidden="true" />
+            <x-heroicon-o-eye-slash x-show="show" x-cloak class="size-5" aria-hidden="true" />
+        </button>
+    @endif
+</div>
