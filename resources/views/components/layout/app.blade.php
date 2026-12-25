@@ -20,7 +20,7 @@
                 </nav>
 
                 <div class="flex shrink-0 items-center gap-2">
-                    @if (auth()->user()?->role->value === 'general')
+                    @if (in_array(auth()->user()?->role->value, ['general', 'employer', 'admin'], true))
                         <x-layout.account-menu class="hidden md:block" />
                     @endif
 
