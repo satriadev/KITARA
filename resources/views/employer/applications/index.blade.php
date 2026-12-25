@@ -15,6 +15,34 @@
                     <x-job.match-badge :percentage="$scoredApplication->match->percentage" />
                 </div>
 
+                <dl class="mt-3 grid gap-1 text-sm sm:grid-cols-2">
+                    <div class="flex flex-wrap gap-x-2">
+                        <dt class="font-bold text-ink">Email:</dt>
+                        <dd class="break-all text-ink">
+                            <a href="mailto:{{ $scoredApplication->application->user->email }}" class="text-brand underline hover:text-brand-hover">
+                                {{ $scoredApplication->application->user->email }}
+                            </a>
+                        </dd>
+                    </div>
+                    <div class="flex flex-wrap gap-x-2">
+                        <dt class="font-bold text-ink">No. telepon:</dt>
+                        <dd class="text-ink">{{ $scoredApplication->application->user->phone ?: 'Belum diisi' }}</dd>
+                    </div>
+                </dl>
+
+                <div class="mt-3">
+                    <p class="text-sm font-bold text-ink">Keahlian</p>
+                    @if ($scoredApplication->application->user->skills->isNotEmpty())
+                        <ul class="mt-1 flex flex-wrap gap-1" aria-label="Keahlian pelamar">
+                            @foreach ($scoredApplication->application->user->skills as $skill)
+                                <li><x-ui.badge variant="neutral">{{ $skill->name }}</x-ui.badge></li>
+                            @endforeach
+                        </ul>
+                    @else
+                        <p class="mt-1 text-sm text-ink-muted">Belum mengisi keahlian.</p>
+                    @endif
+                </div>
+
                 @if ($scoredApplication->application->message)
                     <p class="mt-3 text-ink">Pesan: {{ $scoredApplication->application->message }}</p>
                 @endif
@@ -34,7 +62,7 @@
                             required
                         />
                     </x-form.field>
-                    <x-ui.button type="submit" variant="secondary">Simpan Status</x-ui.button>
+                    <x-ui.button type="submit" variant="primary">Simpan Status</x-ui.button>
                 </form>
             </x-ui.card>
         @empty
