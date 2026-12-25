@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 440" role="img" aria-labelledby="t d" font-family="system-ui, sans-serif">
+  <title id="t">Posisi duduk dengan JBI</title>
+  <desc id="d">Denah rapat dilihat dari atas. JBI duduk di samping pembicara dan menghadap karyawan Tuli, sehingga keduanya terlihat sekaligus, dan tidak membelakangi jendela.</desc>
+  <rect width="800" height="440" fill="#FFFFFF"/>
+  <rect x="24" y="24" width="752" height="392" rx="16" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="3"/>
+  <!-- Window on right wall -->
+  <rect x="688" y="120" width="54" height="200" fill="#BAE6FD" stroke="#0284C7" stroke-width="3"/>
+  <text x="715" y="90" text-anchor="middle" font-size="20" font-weight="700" fill="#0369A1">Jendela</text>
+  <!-- Meeting table -->
+  <rect x="190" y="160" width="400" height="130" rx="64" fill="#0F766E"/>
+  <text x="390" y="232" text-anchor="middle" font-size="22" font-weight="700" fill="#FFFFFF">Meja rapat</text>
+  <!-- Speaker seat (top left) -->
+  <circle cx="280" cy="118" r="34" fill="#334155"/>
+  <text x="280" y="124" text-anchor="middle" font-size="20" font-weight="700" fill="#FFFFFF">P</text>
+  <text x="280" y="76" text-anchor="middle" font-size="20" font-weight="700" fill="#1E293B">Pembicara</text>
+  <!-- Interpreter seat (top right, beside speaker, facing down to deaf employee) -->
+  <circle cx="470" cy="118" r="34" fill="#F59E0B"/>
+  <text x="470" y="124" text-anchor="middle" font-size="20" font-weight="700" fill="#451A03">JBI</text>
+  <text x="470" y="76" text-anchor="middle" font-size="20" font-weight="700" fill="#92400E">Juru Bahasa Isyarat</text>
+  <!-- Deaf employee seat (bottom) -->
+  <circle cx="390" cy="340" r="34" fill="#0284C7"/>
+  <text x="390" y="346" text-anchor="middle" font-size="20" font-weight="700" fill="#FFFFFF">KT</text>
+  <text x="390" y="402" text-anchor="middle" font-size="20" font-weight="700" fill="#075985">Karyawan Tuli</text>
+  <!-- Sight lines -->
+  <line x1="390" y1="306" x2="470" y2="152" stroke="#B45309" stroke-width="4" stroke-dasharray="10 8"/>
+  <line x1="405" y1="306" x2="292" y2="152" stroke="#334155" stroke-width="4" stroke-dasharray="10 8"/>
+  <text x="150" y="232" font-size="18" fill="#475569">Garis pandang</text>
+  <text x="150" y="256" font-size="18" fill="#475569">karyawan Tuli</text>
+</svg>

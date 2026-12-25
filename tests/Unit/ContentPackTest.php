@@ -29,7 +29,24 @@ it('has seven sign lessons across levels 1 to 3 with transcripts', function () {
         expect($lesson['title'])->not->toBeEmpty()
             ->and($lesson['description'])->not->toBeEmpty()
             ->and($lesson['transcript'])->not->toBeEmpty()
-            ->and($lesson)->toHaveKey('video_url');
+            ->and($lesson)->toHaveKey('video_url')
+            ->and($lesson)->toHaveKey('image_path')
+            ->and($lesson)->toHaveKey('image_alt');
+    }
+});
+
+it('has situation visuals for lessons 1, 6, and 7 with existing files and alt text', function () {
+    $lessons = signLessons();
+
+    foreach ([0, 5, 6] as $index) {
+        expect($lessons[$index]['image_path'])->not->toBeEmpty()
+            ->and($lessons[$index]['image_alt'])->not->toBeEmpty()
+            ->and(file_exists(__DIR__.'/../../public/'.$lessons[$index]['image_path']))->toBeTrue();
+    }
+
+    foreach ([1, 2, 3, 4] as $index) {
+        expect($lessons[$index]['image_path'])->toBeNull()
+            ->and($lessons[$index]['image_alt'])->toBeNull();
     }
 });
 

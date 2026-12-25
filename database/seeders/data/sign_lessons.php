@@ -14,12 +14,14 @@ return [
         'level' => 1,
         'description' => 'Kenali dua sistem isyarat di Indonesia, siapa penggunanya, dan mengapa bahasa isyarat adalah bahasa yang utuh.',
         'video_url' => null,
+        'image_path' => 'images/sign-lessons/visual-1a-sibi-bisindo.svg',
+        'image_alt' => 'Dua kolom perbandingan. SIBI adalah sistem isyarat yang dipakai resmi di SLB, sedangkan BISINDO adalah bahasa isyarat yang tumbuh alami di komunitas Tuli.',
         'transcript' => <<<'TXT'
             Bahasa isyarat bukan sekadar gerakan tangan pengganti kata. Ia adalah bahasa visual yang utuh dengan tata bahasanya sendiri, dan setiap negara memiliki bahasa isyaratnya sendiri.
 
             Di Indonesia dikenal dua sistem. BISINDO (Bahasa Isyarat Indonesia) tumbuh secara alami di antara komunitas Tuli dan dipakai dalam percakapan sehari-hari. BISINDO berpola visual dan mengikuti makna serta konteks, bukan urutan kata bahasa Indonesia lisan. Di beberapa daerah terdapat variasi isyarat, mirip dialek pada bahasa lisan.
 
-            SIBI (Sistem Isyarat Bahasa Indonesia) disusun oleh pemerintah untuk menerjemahkan tata bahasa Indonesia ke dalam isyarat, termasuk awalan dan akhiran, dan dipakai dalam pengajaran di Sekolah Luar Biasa (SLB). Abjad SIBI diisyaratkan dengan satu tangan, sedangkan abjad BISINDO dengan dua tangan.
+            SIBI (Sistem Isyarat Bahasa Indonesia) disusun oleh pemerintah untuk menerjemahkan tata bahasa Indonesia ke dalam isyarat, termasuk awalan dan akhiran, dan dipakai dalam pengajaran di Sekolah Luar Biasa (SLB). Abjad SIBI umumnya diisyaratkan dengan satu tangan. Abjad BISINDO banyak memakai dua tangan, meskipun tidak semua hurufnya dua tangan, dan bentuknya dapat bervariasi antardaerah.
 
             Selain gerakan tangan, ekspresi wajah dan bahasa tubuh adalah bagian dari pesan. Materi di KITARA berfokus pada BISINDO karena itulah bahasa sehari-hari komunitas Tuli. Untuk belajar langsung, ikuti kelas yang dikelola komunitas Tuli, misalnya Pusbisindo (Pusat Bahasa Isyarat Indonesia) yang berada di bawah naungan Gerkatin (Gerakan untuk Kesejahteraan Tunarungu Indonesia).
             TXT,
@@ -86,6 +88,8 @@ return [
         'level' => 1,
         'description' => 'Cara menarik perhatian, mengatur posisi dan cahaya, memilih istilah yang tepat, dan tetap sabar saat komunikasi tersendat.',
         'video_url' => null,
+        'image_path' => null,
+        'image_alt' => null,
         'transcript' => <<<'TXT'
             Tuli (dengan huruf T kapital) menunjuk pada identitas budaya komunitas yang berkomunikasi dengan bahasa isyarat. Istilah resmi yang lazim dipakai adalah tunarungu. Hindari istilah "tuli-bisu": banyak orang Tuli bisa bersuara tetapi memilih berisyarat, sehingga istilah itu dianggap tidak tepat dan merendahkan.
 
@@ -149,6 +153,8 @@ return [
         'level' => 1,
         'description' => 'Pahami fungsi abjad jari, perbedaannya pada SIBI dan BISINDO, serta cara mengeja nama dengan jelas.',
         'video_url' => null,
+        'image_path' => null,
+        'image_alt' => null,
         'transcript' => <<<'TXT'
             Abjad jari dipakai untuk mengeja kata yang belum punya isyarat sendiri, terutama nama orang, nama tempat, dan istilah baru. Ia pelengkap kosakata isyarat, bukan pengganti seluruh bahasa isyarat.
 
@@ -216,6 +222,8 @@ return [
         'level' => 2,
         'description' => 'Kerangka percakapan perkenalan, peran ekspresi wajah dalam kalimat tanya, dan sikap saat belum paham isyarat lawan bicara.',
         'video_url' => null,
+        'image_path' => null,
+        'image_alt' => null,
         'transcript' => <<<'TXT'
             Ungkapan dasar yang perlu dikuasai lebih dulu: halo, selamat pagi/siang/malam, apa kabar, terima kasih, maaf, tolong, ya, tidak, dan sampai jumpa. Pelajari bentuk isyaratnya dari pengajar atau video yang dibuat penutur Tuli.
 
@@ -284,6 +292,8 @@ return [
         'level' => 2,
         'description' => 'Kosakata kerja, akomodasi saat wawancara, dan cara menyampaikan instruksi yang inklusif.',
         'video_url' => null,
+        'image_path' => null,
+        'image_alt' => null,
         'transcript' => <<<'TXT'
             Kosakata kerja yang berguna: lamaran, wawancara, jadwal, tugas, rapat, atasan, rekan kerja, gaji, libur, dan izin. Pelajari isyaratnya dari penutur Tuli, dan eja istilah khusus perusahaan dengan abjad jari.
 
@@ -348,6 +358,8 @@ return [
         'level' => 3,
         'description' => 'Peran JBI, cara berbicara saat ada JBI, dan praktik rapat yang membuat penerjemahan berjalan baik.',
         'video_url' => null,
+        'image_path' => 'images/sign-lessons/visual-6a-posisi-jbi.svg',
+        'image_alt' => 'Denah rapat dilihat dari atas. JBI duduk di samping pembicara dan menghadap karyawan Tuli, sehingga keduanya terlihat sekaligus, dan tidak membelakangi jendela.',
         'transcript' => <<<'TXT'
             Juru bahasa isyarat (JBI) menerjemahkan dua arah antara bahasa isyarat dan bahasa lisan. JBI bersikap netral, tidak memberi pendapat atas nama siapa pun, dan menjaga kerahasiaan isi percakapan.
 
@@ -425,6 +437,8 @@ return [
         'level' => 3,
         'description' => 'Dasar hukum, praktik keselamatan, rapat daring, penilaian kinerja yang adil, dan langkah awal tim yang ramah isyarat.',
         'video_url' => null,
+        'image_path' => 'images/sign-lessons/visual-7a-kantor-inklusif.svg',
+        'image_alt' => 'Denah kantor dengan meja rapat melingkar, alarm berlampu, papan informasi, teks di layar, dan meja karyawan Tuli yang menghadap pintu.',
         'transcript' => <<<'TXT'
             Dasar hukum. UU Nomor 8 Tahun 2016 tentang Penyandang Disabilitas mewajibkan pemerintah, pemerintah daerah, BUMN, dan BUMD mempekerjakan paling sedikit 2 persen penyandang disabilitas, dan perusahaan swasta paling sedikit 1 persen dari jumlah pegawai.
 

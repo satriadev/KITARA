@@ -13,7 +13,7 @@ Bahasa isyarat bukan sekadar gerakan tangan pengganti kata. Ia adalah bahasa vis
 
 Di Indonesia dikenal dua sistem. BISINDO (Bahasa Isyarat Indonesia) tumbuh secara alami di antara komunitas Tuli dan dipakai dalam percakapan sehari-hari. BISINDO berpola visual dan mengikuti makna serta konteks, bukan urutan kata bahasa Indonesia lisan. Di beberapa daerah terdapat variasi isyarat, mirip dialek pada bahasa lisan.
 
-SIBI (Sistem Isyarat Bahasa Indonesia) disusun oleh pemerintah untuk menerjemahkan tata bahasa Indonesia ke dalam isyarat, termasuk awalan dan akhiran, dan dipakai dalam pengajaran di Sekolah Luar Biasa (SLB). Abjad SIBI diisyaratkan dengan satu tangan, sedangkan abjad BISINDO dengan dua tangan.
+SIBI (Sistem Isyarat Bahasa Indonesia) disusun oleh pemerintah untuk menerjemahkan tata bahasa Indonesia ke dalam isyarat, termasuk awalan dan akhiran, dan dipakai dalam pengajaran di Sekolah Luar Biasa (SLB). Abjad SIBI umumnya diisyaratkan dengan satu tangan. Abjad BISINDO banyak memakai dua tangan, meskipun tidak semua hurufnya dua tangan, dan bentuknya dapat bervariasi antardaerah.
 
 Selain gerakan tangan, ekspresi wajah dan bahasa tubuh adalah bagian dari pesan. Materi di KITARA berfokus pada BISINDO karena itulah bahasa sehari-hari komunitas Tuli. Untuk belajar langsung, ikuti kelas yang dikelola komunitas Tuli, misalnya Pusbisindo (Pusat Bahasa Isyarat Indonesia) yang berada di bawah naungan Gerkatin (Gerakan untuk Kesejahteraan Tunarungu Indonesia).
 

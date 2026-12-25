@@ -17,7 +17,7 @@ use Illuminate\Support\Facades\Hash;
 it('seeds skills, accommodations, demo accounts, and sample jobs', function () {
     $this->seed();
 
-    expect(Training::query()->count())->toBe(8)
+    expect(Training::query()->count())->toBe(16)
         ->and(SignLesson::query()->count())->toBe(7)
         ->and(QuizQuestion::query()->count())->toBe(31)
         ->and(Skill::query()->count())->toBe(30)
@@ -49,7 +49,7 @@ it('can run the seeders more than once without duplicating data', function () {
     $this->seed();
 
     expect(Skill::query()->count())->toBe(30)
-        ->and(Training::query()->count())->toBe(8)
+        ->and(Training::query()->count())->toBe(16)
         ->and(SignLesson::query()->count())->toBe(7)
         ->and(QuizQuestion::query()->count())->toBe(31)
         ->and(Accommodation::query()->count())->toBe(8)
