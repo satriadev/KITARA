@@ -117,15 +117,23 @@ it('submits and finds an application over HTTP', function () {
 
 it('orders applicants by match percentage and allows the owner employer to update status', function () {
     $employer = User::factory()->employer()->create();
-    $excel = Skill::factory()->create();
-    $writing = Skill::factory()->create();
+    $excel = Skill::factory()->create(['name' => 'Microsoft Excel']);
+    $writing = Skill::factory()->create(['name' => 'Komunikasi Tulis']);
     $job = Job::factory()->approved()->create(['employer_id' => $employer->id]);
     $job->skills()->attach($excel, ['type' => SkillType::Required->value]);
     $job->skills()->attach($writing, ['type' => SkillType::Optional->value]);
 
-    $highApplicant = User::factory()->applicant()->create(['name' => 'Pelamar Tinggi']);
+    $highApplicant = User::factory()->applicant()->create([
+        'name' => 'Pelamar Tinggi',
+        'email' => 'pelamar-tinggi@contoh.id',
+        'phone' => '081234567890',
+    ]);
     $highApplicant->skills()->attach([$excel->id, $writing->id]);
-    $lowApplicant = User::factory()->applicant()->create(['name' => 'Pelamar Rendah']);
+    $lowApplicant = User::factory()->applicant()->create([
+        'name' => 'Pelamar Rendah',
+        'email' => 'pelamar-rendah@contoh.id',
+        'phone' => '089876543210',
+    ]);
 
     $high = Application::factory()->create(['job_id' => $job->id, 'user_id' => $highApplicant->id]);
     $low = Application::factory()->create(['job_id' => $job->id, 'user_id' => $lowApplicant->id]);
@@ -141,7 +149,13 @@ it('orders applicants by match percentage and allows the owner employer to updat
         ->get(route('employer.jobs.applications', $job))
         ->assertOk()
         ->assertSee('Pelamar Tinggi')
-        ->assertSee('Pelamar Rendah');
+        ->assertSee('Pelamar Rendah')
+        ->assertSee('pelamar-tinggi@contoh.id')
+        ->assertSee('081234567890')
+        ->assertSee('pelamar-rendah@contoh.id')
+        ->assertSee('089876543210')
+        ->assertSee('Komunikasi Tulis')
+        ->assertSee('Belum mengisi keahlian.');
 
     $this->actingAs($employer)
         ->put(route('employer.jobs.applications.status', $high), [

@@ -30,6 +30,16 @@ it('renders a primary button and a link button', function () {
         ->toContain('Lowongan');
 });
 
+it('renders a danger ghost button with red text and white text on red hover', function () {
+    $danger = Blade::render('<x-ui.button variant="danger-ghost">Tutup Lowongan</x-ui.button>');
+
+    expect($danger)
+        ->toContain('<button')
+        ->toContain('text-danger')
+        ->toContain('hover:bg-danger')
+        ->toContain('hover:text-white');
+});
+
 it('renders disabled states without a navigable link', function () {
     $button = Blade::render('<x-ui.button disabled>Simpan</x-ui.button>');
     $link = Blade::render('<x-ui.button href="/lowongan" disabled>Lowongan</x-ui.button>');
@@ -83,6 +93,8 @@ it('renders modal dialog and speak button hooks', function () {
 
     expect($modal)
         ->toContain('<dialog')
+        ->toContain('m-auto')
+        ->toContain('max-h-[calc(100dvh-2rem)]')
         ->toContain('aria-labelledby="demo-title"')
         ->and($speak)
         ->toContain('data-speak-text="Halo dunia"')
@@ -288,6 +300,95 @@ it('renders the general navbar with four primary links and an account settings d
         ->toContain('Keluar')
         ->not->toContain('Styleguide')
         ->and(strpos($accountMenu, 'Profil'))->toBeLessThan(strpos($accountMenu, 'Keluar'));
+});
+
+it('renders the employer navbar with profile and logout in the account settings dropdown', function () {
+    $this->withoutVite();
+
+    $this->actingAs(User::factory()->employer()->create());
+    $html = Blade::render('<x-layout.app title="Beranda"><h1>Halo</h1></x-layout.app>');
+
+    $mainNav = substr($html, (int) strpos($html, '<nav aria-label="Utama"'));
+    $mainNav = substr($mainNav, 0, (int) strpos($mainNav, '</nav>'));
+
+    expect($mainNav)
+        ->toContain('>Beranda<')
+        ->toContain('>Komunitas<')
+        ->toContain('>Acara<')
+        ->toContain('Lowongan Saya')
+        ->not->toContain('Profil')
+        ->not->toContain('Keluar');
+
+    $accountMenu = substr($html, (int) strpos($html, 'id="account-menu"'));
+    $accountMenu = substr($accountMenu, 0, (int) strpos($accountMenu, '</nav>'));
+
+    expect($html)
+        ->toContain('aria-label="Menu pengaturan akun"')
+        ->toContain('aria-controls="account-menu"')
+        ->and($accountMenu)
+        ->toContain('Profil')
+        ->toContain('Keluar')
+        ->not->toContain('Styleguide')
+        ->and(strpos($accountMenu, 'Profil'))->toBeLessThan(strpos($accountMenu, 'Keluar'));
+
+    $mobile = Blade::render('<x-layout.nav-links :mobile="true" />');
+    expect($mobile)
+        ->toContain('Lowongan Saya')
+        ->toContain('Profil')
+        ->toContain('Keluar');
+});
+
+it('renders the admin navbar with panel admin link and profile and logout in the settings dropdown', function () {
+    $this->withoutVite();
+
+    $this->actingAs(User::factory()->admin()->create());
+    $html = Blade::render('<x-layout.app title="Beranda"><h1>Halo</h1></x-layout.app>');
+
+    $mainNav = substr($html, (int) strpos($html, '<nav aria-label="Utama"'));
+    $mainNav = substr($mainNav, 0, (int) strpos($mainNav, '</nav>'));
+
+    expect($mainNav)
+        ->toContain('>Panel Admin<')
+        ->not->toContain('>Admin<')
+        ->not->toContain('Profil')
+        ->not->toContain('Keluar')
+        ->not->toContain('Lowongan Saya');
+
+    $accountMenu = substr($html, (int) strpos($html, 'id="account-menu"'));
+    $accountMenu = substr($accountMenu, 0, (int) strpos($accountMenu, '</nav>'));
+
+    expect($html)
+        ->toContain('aria-label="Menu pengaturan akun"')
+        ->toContain('aria-controls="account-menu"')
+        ->and($accountMenu)
+        ->toContain('Profil')
+        ->toContain('Keluar')
+        ->not->toContain('Styleguide')
+        ->and(strpos($accountMenu, 'Profil'))->toBeLessThan(strpos($accountMenu, 'Keluar'));
+
+    $mobile = Blade::render('<x-layout.nav-links :mobile="true" />');
+    expect($mobile)
+        ->toContain('Panel Admin')
+        ->toContain('Profil')
+        ->toContain('Keluar');
+});
+
+it('styles nav links with an orange underline when active and a blue underline on hover', function () {
+    $active = Blade::render('<x-layout.nav-link href="/contoh" :active="true">Contoh</x-layout.nav-link>');
+    $inactive = Blade::render('<x-layout.nav-link href="/lain">Lain</x-layout.nav-link>');
+
+    expect($active)
+        ->toContain('aria-current="page"')
+        ->toContain('text-brand')
+        ->toContain('underline')
+        ->toContain('decoration-orange-500')
+        ->toContain('hover:decoration-brand')
+        ->and($inactive)
+        ->not->toContain('aria-current="page"')
+        ->not->toContain('decoration-orange-500')
+        ->toContain('hover:underline')
+        ->toContain('hover:decoration-brand')
+        ->toContain('hover:decoration-2');
 });
 
 it('renders the guest navbar like the applicant navbar with a login button by accessibility', function () {

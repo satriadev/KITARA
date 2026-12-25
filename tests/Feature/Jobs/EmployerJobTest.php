@@ -127,6 +127,10 @@ it('lets an employer create a job over HTTP and lists only own jobs', function (
         ->get(route('employer.jobs.index'))
         ->assertOk()
         ->assertSee('Staf Administrasi')
+        ->assertSee('Lihat Pelamar')
+        ->assertSee('Tutup Lowongan')
+        ->assertSee('text-danger hover:bg-danger hover:text-white', false)
+        ->assertSee(route('employer.jobs.applications', $job), false)
         ->assertDontSee('Lowongan Milik Lain');
 });
 

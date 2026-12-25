@@ -11,12 +11,13 @@ readonly class JobFilter
 {
     /**
      * @param  list<int>  $accommodationIds
+     * @param  list<int>  $skillIds
      */
     public function __construct(
         public ?string $keyword,
         public ?WorkType $workType,
         public array $accommodationIds,
-        public int $page,
+        public array $skillIds = [],
         public MatchScope $matchScope = MatchScope::Matched,
     ) {}
 }

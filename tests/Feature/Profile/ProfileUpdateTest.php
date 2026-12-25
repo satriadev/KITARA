@@ -110,6 +110,39 @@ it('shows grouped skills with the current selection checked on the edit page', f
         ->assertSee('checked', false);
 });
 
+it('lays out the applicant profile in two columns with identity on the left and skills on the right', function () {
+    $applicant = User::factory()->applicant()->create();
+    Skill::factory()->create(['name' => 'Mengetik Cepat']);
+
+    $this->actingAs($applicant)
+        ->get(route('profile.edit'))
+        ->assertOk()
+        ->assertViewHas('isApplicant', true)
+        ->assertSee('Identitas dan Kontak')
+        ->assertSee('Checklist keahlian')
+        ->assertSee('lg:grid-cols-2', false)
+        ->assertSee('lg:border-l', false)
+        ->assertSee('max-w-5xl', false)
+        ->assertSee('<div class="bg-surface py-8">', false)
+        ->assertSee('max-h-[24rem]', false)
+        ->assertSee('overflow-y-auto', false)
+        ->assertSee('sm:grid-cols-2', false)
+        ->assertSee('<details', false);
+});
+
+it('keeps the profile as a single column for non-applicants without a checklist', function () {
+    $general = User::factory()->general()->create();
+
+    $this->actingAs($general)
+        ->get(route('profile.edit'))
+        ->assertOk()
+        ->assertViewHas('isApplicant', false)
+        ->assertSee('Identitas dan Kontak')
+        ->assertDontSee('Checklist keahlian')
+        ->assertDontSee('lg:grid-cols-2', false)
+        ->assertDontSee('max-w-5xl', false);
+});
+
 it('prefills name, phone, and bio from the current user on the edit page', function () {
     $applicant = User::factory()->applicant()->create([
         'name' => 'Rina Kartika',

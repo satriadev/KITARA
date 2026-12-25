@@ -1,12 +1,13 @@
 @props([
     'name',
+    'id' => null,
     'options',
     'placeholder' => null,
     'selected' => null,
 ])
 @aware(['hintId' => null, 'errorId' => null, 'error' => null])
 <select
-    id="{{ $name }}"
+    id="{{ $id ?? $name }}"
     name="{{ $name }}"
     @if ($hintId || $error) aria-describedby="{{ collect([$hintId, $error ? $errorId : null])->filter()->implode(' ') }}" @endif
     @if ($error) aria-invalid="true" @endif

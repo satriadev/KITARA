@@ -59,7 +59,7 @@ it('orders approved jobs by match percentage descending', function () {
 
     $result = app(JobRecommendationService::class)->forApplicant(
         $applicant,
-        new JobFilter(null, null, [], 1, MatchScope::All),
+        new JobFilter(null, null, [], [], MatchScope::All),
     );
 
     $orderedIds = scoredJobIds($result);
@@ -85,7 +85,7 @@ it('hides zero percent matches when only matched jobs are requested', function (
 
     $result = app(JobRecommendationService::class)->forApplicant(
         $applicant,
-        new JobFilter(null, null, [], 1, MatchScope::Matched),
+        new JobFilter(null, null, [], [], MatchScope::Matched),
     );
 
     expect(scoredJobIds($result))->toBe([$matching->id]);
@@ -123,10 +123,49 @@ it('filters by keyword, work type, accommodations, and excludes expired jobs', f
 
     $result = app(JobRecommendationService::class)->forApplicant(
         $applicant,
-        new JobFilter('administrasi', WorkType::Remote, [$wheelchair->id, $remoteSupport->id], 1, MatchScope::All),
+        new JobFilter('administrasi', WorkType::Remote, [$wheelchair->id, $remoteSupport->id], [], MatchScope::All),
     );
 
     expect(scoredJobIds($result))->toBe([$match->id]);
+});
+
+it('searches jobs by title, location, and work type and filters by skill', function () {
+    $employer = User::factory()->employer()->create();
+    $applicant = User::factory()->applicant()->create();
+    $excel = Skill::factory()->create(['name' => 'Microsoft Excel']);
+    $canva = Skill::factory()->create(['name' => 'Canva']);
+
+    $byLocation = approvedJobWithSkills($employer, [], [], [
+        'title' => 'Staf Gudang',
+        'location' => 'Bandung',
+        'work_type' => WorkType::Onsite->value,
+    ]);
+    $byWorkType = approvedJobWithSkills($employer, [], [], [
+        'title' => 'Customer Service',
+        'location' => 'Surabaya',
+        'work_type' => WorkType::Remote->value,
+    ]);
+    $bySkill = approvedJobWithSkills($employer, [$excel], [], [
+        'title' => 'Admin Keuangan',
+        'location' => 'Jakarta',
+        'work_type' => WorkType::Hybrid->value,
+    ]);
+    approvedJobWithSkills($employer, [$canva], [], [
+        'title' => 'Desainer Grafis',
+        'location' => 'Jakarta',
+        'work_type' => WorkType::Onsite->value,
+    ]);
+
+    $service = app(JobRecommendationService::class);
+
+    expect(scoredJobIds($service->forApplicant($applicant, new JobFilter('bandung', null, [], [], MatchScope::All))))
+        ->toBe([$byLocation->id])
+        ->and(scoredJobIds($service->forApplicant($applicant, new JobFilter('remote', null, [], [], MatchScope::All))))
+        ->toBe([$byWorkType->id])
+        ->and(scoredJobIds($service->forApplicant($applicant, new JobFilter('hybrid', null, [], [], MatchScope::All))))
+        ->toBe([$bySkill->id])
+        ->and(scoredJobIds($service->forApplicant($applicant, new JobFilter(null, null, [], [$excel->id], MatchScope::All))))
+        ->toBe([$bySkill->id]);
 });
 
 it('paginates recommendations at ten per page', function () {
@@ -139,9 +178,9 @@ it('paginates recommendations at ten per page', function () {
 
     $service = app(JobRecommendationService::class);
 
-    expect($service->forApplicant($applicant, new JobFilter(null, null, [], 1))->total())->toBe(12)
-        ->and($service->forApplicant($applicant, new JobFilter(null, null, [], 1))->items())->toHaveCount(10)
-        ->and($service->forApplicant($applicant, new JobFilter(null, null, [], 2))->items())->toHaveCount(2);
+    expect($service->forApplicant($applicant, new JobFilter(null, null, []), 1)->total())->toBe(12)
+        ->and($service->forApplicant($applicant, new JobFilter(null, null, []), 1)->items())->toHaveCount(10)
+        ->and($service->forApplicant($applicant, new JobFilter(null, null, []), 2)->items())->toHaveCount(2);
 });
 
 it('does not show approved closed jobs or expired approved jobs', function () {
@@ -159,7 +198,7 @@ it('does not show approved closed jobs or expired approved jobs', function () {
 
     $result = app(JobRecommendationService::class)->forApplicant(
         $applicant,
-        new JobFilter(null, null, [], 1, MatchScope::All),
+        new JobFilter(null, null, [], [], MatchScope::All),
     );
 
     expect(scoredJobIds($result))->toBe([]);
@@ -207,10 +246,33 @@ it('shows matched, missing skills, accommodations, and filters over HTTP', funct
     $this->actingAs($applicant)
         ->get(route('jobs.index', ['q' => 'administrasi', 'work_type' => 'remote', 'accommodations' => [$wheelchair->id]]))
         ->assertOk()
+        ->assertSee('role="search"', false)
+        ->assertSee('placeholder="Cari nama lowongan, lokasi, atau tipe kerja"', false)
+        ->assertSee('aria-controls="job-filter-menu"', false)
+        ->assertSee('hidden min-w-0 space-y-4 lg:sticky lg:top-24 lg:block', false)
+        ->assertSee('lg:col-span-3', false)
+        ->assertSee('aria-label="Filter lowongan"', false)
+        ->assertSee('id="sidebar-work-type"', false)
+        ->assertSee('<label for="sidebar-work-type"', false)
+        ->assertSee('id="sidebar-only-matched"', false)
+        ->assertSee('id="menu-work-type"', false)
+        ->assertSee('name="q" value="administrasi"', false)
+        ->assertSee('Terapkan Filter')
+        ->assertSee('Reset Filter')
+        ->assertSee('max-w-[calc(100vw-3rem)]', false)
+        ->assertSee('md:left-auto md:right-0', false)
+        ->assertSee('name="skills[]"', false)
+        ->assertSee('Cari')
         ->assertSee('Staf Administrasi')
         ->assertSee('Microsoft Excel')
         ->assertSee('Canva')
         ->assertSee('Akses Kursi Roda')
+        ->assertDontSee('Desainer Tidak Cocok');
+
+    $this->actingAs($applicant)
+        ->get(route('jobs.index', ['skills' => [$excel->id], 'only_matched' => '0']))
+        ->assertOk()
+        ->assertSee('Staf Administrasi')
         ->assertDontSee('Desainer Tidak Cocok');
 
     $this->actingAs($applicant)
@@ -222,6 +284,7 @@ it('shows matched, missing skills, accommodations, and filters over HTTP', funct
     $this->actingAs($applicant)
         ->get(route('jobs.show', $matching))
         ->assertOk()
+        ->assertSee('<div class="bg-surface py-8">', false)
         ->assertSee('Keahlian yang cocok')
         ->assertSee('Masih kurang')
         ->assertSee('Akomodasi yang Disediakan');

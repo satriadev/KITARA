@@ -1,24 +1,5 @@
-<a
-    href="{{ route('admin.dashboard') }}"
-    @if (request()->routeIs('admin.dashboard')) aria-current="page" @endif
-    class="inline-flex min-h-11 items-center rounded-lg px-3 font-bold text-ink hover:bg-brand-soft {{ request()->routeIs('admin.dashboard') ? 'bg-brand-soft text-brand' : '' }}"
->Dashboard</a>
-<a
-    href="{{ route('admin.jobs.pending') }}"
-    @if (request()->routeIs('admin.jobs.*')) aria-current="page" @endif
-    class="inline-flex min-h-11 items-center rounded-lg px-3 font-bold text-ink hover:bg-brand-soft {{ request()->routeIs('admin.jobs.*') ? 'bg-brand-soft text-brand' : '' }}"
->Antrian Lowongan</a>
-<a
-    href="{{ route('admin.events.pending') }}"
-    @if (request()->routeIs('admin.events.*')) aria-current="page" @endif
-    class="inline-flex min-h-11 items-center rounded-lg px-3 font-bold text-ink hover:bg-brand-soft {{ request()->routeIs('admin.events.*') ? 'bg-brand-soft text-brand' : '' }}"
->Antrian Acara</a>
-<a
-    href="{{ route('admin.reports.open') }}"
-    @if (request()->routeIs('admin.reports.*')) aria-current="page" @endif
-    class="inline-flex min-h-11 items-center rounded-lg px-3 font-bold text-ink hover:bg-brand-soft {{ request()->routeIs('admin.reports.*') ? 'bg-brand-soft text-brand' : '' }}"
->Antrian Laporan</a>
-<a
-    href="{{ url('/') }}"
-    class="inline-flex min-h-11 items-center rounded-lg px-3 font-bold text-ink hover:bg-brand-soft"
->Kembali ke Situs</a>
+<x-layout.nav-link href="{{ route('admin.dashboard') }}" :active="request()->routeIs('admin.dashboard')">Dashboard</x-layout.nav-link>
+<x-layout.nav-link href="{{ route('admin.jobs.pending') }}" :active="request()->routeIs('admin.jobs.*')">Antrian Lowongan</x-layout.nav-link>
+<x-layout.nav-link href="{{ route('admin.events.pending') }}" :active="request()->routeIs('admin.events.*')">Antrian Acara</x-layout.nav-link>
+<x-layout.nav-link href="{{ route('admin.reports.open') }}" :active="request()->routeIs('admin.reports.*')">Antrian Laporan</x-layout.nav-link>
+<x-layout.nav-link href="{{ url('/') }}">Kembali ke Situs</x-layout.nav-link>
