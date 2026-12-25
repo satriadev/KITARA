@@ -93,6 +93,8 @@ it('renders modal dialog and speak button hooks', function () {
 
     expect($modal)
         ->toContain('<dialog')
+        ->toContain('m-auto')
+        ->toContain('max-h-[calc(100dvh-2rem)]')
         ->toContain('aria-labelledby="demo-title"')
         ->and($speak)
         ->toContain('data-speak-text="Halo dunia"')
