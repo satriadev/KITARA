@@ -134,6 +134,22 @@ class JobService
     }
 
     /**
+     * @return array<int, string>
+     */
+    public function skillOptions(): array
+    {
+        $options = [];
+
+        foreach ($this->checklist->groupedOptions() as $skills) {
+            foreach ($skills as $skillId => $name) {
+                $options[$skillId] = $name;
+            }
+        }
+
+        return $options;
+    }
+
+    /**
      * @return array<string, mixed>
      */
     private function attributes(JobData $data): array

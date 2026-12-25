@@ -92,13 +92,29 @@ it('shows participant names only to the organizer', function () {
     $this->actingAs($organizer)
         ->get(route('events.show', $event))
         ->assertOk()
+        ->assertSee('id="participants"', false)
+        ->assertSee('Daftar Peserta')
+        ->assertSee('1 peserta')
         ->assertSee('Peserta Rahasia');
 
     $this->actingAs($other)
         ->get(route('events.show', $event))
         ->assertOk()
         ->assertSee('1 peserta')
+        ->assertDontSee('id="participants"', false)
+        ->assertDontSee('Daftar Peserta')
         ->assertDontSee('Peserta Rahasia');
+});
+
+it('links to the participant list from each organizer event card', function () {
+    $organizer = User::factory()->general()->create();
+    $event = Event::factory()->approved()->create(['organizer_id' => $organizer->id]);
+
+    $this->actingAs($organizer)
+        ->get(route('events.mine'))
+        ->assertOk()
+        ->assertSee('Lihat Pendaftar')
+        ->assertSee(route('events.show', $event).'#participants', false);
 });
 
 it('shows leave action to users who already joined', function () {

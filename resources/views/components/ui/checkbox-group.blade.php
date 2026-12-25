@@ -6,6 +6,7 @@
     'hint' => null,
     'required' => false,
     'idPrefix' => null,
+    'columns' => 1,
 ])
 <fieldset
     id="{{ $idPrefix ?? $name }}"
@@ -23,7 +24,7 @@
         <p id="{{ $idPrefix ?? $name }}-hint" class="mt-1 text-sm text-ink-muted">{{ $hint }}</p>
     @endif
 
-    <div class="mt-1">
+    <div @class(['mt-1', 'grid gap-x-4 sm:grid-cols-2' => $columns === 2])>
         @foreach ($options as $optValue => $optLabel)
             <label for="{{ $idPrefix ?? $name }}-{{ $loop->index }}" class="flex min-h-11 cursor-pointer items-center gap-2 text-ink">
                 <input

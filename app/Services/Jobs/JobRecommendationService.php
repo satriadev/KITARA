@@ -29,7 +29,7 @@ class JobRecommendationService
      *
      * @return LengthAwarePaginator<int, ScoredJob>
      */
-    public function forApplicant(User $applicant, JobFilter $filter): LengthAwarePaginator
+    public function forApplicant(User $applicant, JobFilter $filter, int $page = 1): LengthAwarePaginator
     {
         $applicantSkillIds = $this->applicantSkillIds($applicant);
 
@@ -43,7 +43,7 @@ class JobRecommendationService
             ->sortByDesc(fn (ScoredJob $scored): int => $scored->match->percentage)
             ->values();
 
-        return $this->paginate($scored, $filter->page);
+        return $this->paginate($scored, $page);
     }
 
     public function scoreJob(Job $job, User $applicant): ScoredJob
