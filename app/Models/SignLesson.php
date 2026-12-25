@@ -20,6 +20,8 @@ class SignLesson extends Model
         'description',
         'video_url',
         'transcript',
+        'image_path',
+        'image_alt',
     ];
 
     /** @var array<string, string> */
