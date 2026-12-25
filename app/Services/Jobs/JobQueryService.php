@@ -6,6 +6,7 @@ namespace App\Services\Jobs;
 
 use App\Data\Jobs\JobFilter;
 use App\Enums\JobStatus;
+use App\Enums\WorkType;
 use App\Models\Job;
 use Illuminate\Database\Eloquent\Builder;
 
@@ -28,7 +29,8 @@ class JobQueryService
             ->with(['employer', 'skills', 'accommodations']);
 
         $this->applyKeyword($query, $filter->keyword);
-        $this->requireAccommodations($query, $filter->accommodationIds);
+        $this->requireAll($query, 'accommodations', 'accommodations.id', $filter->accommodationIds);
+        $this->requireAll($query, 'skills', 'skills.id', $filter->skillIds);
 
         if ($filter->workType !== null) {
             $query->where('work_type', $filter->workType->value);
@@ -48,22 +50,37 @@ class JobQueryService
             return;
         }
 
-        $query->where(function (Builder $query) use ($keyword): void {
-            $query->where('title', 'like', "%{$keyword}%")
-                ->orWhere('description', 'like', "%{$keyword}%");
+        $pattern = "%{$keyword}%";
+        $lower = mb_strtolower($keyword);
+        $workTypes = array_values(array_map(
+            static fn (WorkType $type): string => $type->value,
+            array_filter(
+                WorkType::cases(),
+                static fn (WorkType $type): bool => str_contains(mb_strtolower($type->label()), $lower)
+                    || str_contains($type->value, $lower),
+            ),
+        ));
+
+        $query->where(function (Builder $query) use ($pattern, $workTypes): void {
+            $query->where('title', 'like', $pattern)
+                ->orWhere('location', 'like', $pattern);
+
+            if ($workTypes !== []) {
+                $query->orWhereIn('work_type', $workTypes);
+            }
         });
     }
 
     /**
      * @param  Builder<Job>  $query
-     * @param  list<int>  $accommodationIds
+     * @param  list<int>  $ids
      */
-    private function requireAccommodations(Builder $query, array $accommodationIds): void
+    private function requireAll(Builder $query, string $relation, string $column, array $ids): void
     {
-        foreach ($accommodationIds as $accommodationId) {
+        foreach ($ids as $id) {
             $query->whereHas(
-                'accommodations',
-                fn ($accommodations) => $accommodations->where('accommodations.id', $accommodationId),
+                $relation,
+                fn ($related) => $related->where($column, $id),
             );
         }
     }
