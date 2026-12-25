@@ -5,6 +5,7 @@ import './alpine/charCount';
 import './alpine/dropdown';
 import './alpine/interviewPractice';
 import './alpine/modal';
+import './alpine/navDropdown';
 import './alpine/quiz';
 import './alpine/registrationForm';
 import './alpine/speech';
