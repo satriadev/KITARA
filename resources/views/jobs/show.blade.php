@@ -1,5 +1,5 @@
 <x-layout.app :title="$scoredJob->job->title" :fluid="true">
-    <div class="bg-surface-alt py-8">
+    <div class="bg-surface py-8">
         <div class="mx-auto w-full max-w-6xl space-y-6 px-4">
             <nav aria-label="Breadcrumb">
                 <a

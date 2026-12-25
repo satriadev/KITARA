@@ -1,5 +1,5 @@
 <x-layout.app title="Profil Saya" :fluid="true">
-    <div class="bg-surface-alt py-8">
+    <div class="bg-surface py-8">
         <section
             aria-labelledby="profile-heading"
             @class(['mx-auto w-full space-y-6 px-4', 'max-w-5xl' => $isApplicant, 'max-w-xl' => ! $isApplicant])

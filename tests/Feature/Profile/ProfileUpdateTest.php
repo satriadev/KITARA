@@ -123,6 +123,7 @@ it('lays out the applicant profile in two columns with identity on the left and 
         ->assertSee('lg:grid-cols-2', false)
         ->assertSee('lg:border-l', false)
         ->assertSee('max-w-5xl', false)
+        ->assertSee('<div class="bg-surface py-8">', false)
         ->assertSee('max-h-[24rem]', false)
         ->assertSee('overflow-y-auto', false)
         ->assertSee('sm:grid-cols-2', false)
