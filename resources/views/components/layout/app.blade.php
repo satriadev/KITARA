@@ -8,18 +8,33 @@
     <body {{ $attributes->merge(['class' => 'flex min-h-screen flex-col bg-surface font-sans text-ink antialiased']) }}>
         <x-a11y.skip-link />
 
-        <header x-data="dropdown" class="border-b border-line bg-surface">
+        <header x-data="dropdown" class="sticky top-0 z-40 border-b border-line bg-surface">
             <div class="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-3 px-4">
-                <a href="{{ url('/') }}" class="flex min-h-11 items-center rounded-lg">
+                <a href="{{ url('/') }}" class="flex min-h-11 shrink-0 items-center rounded-lg">
                     <x-brand.logo variant="right" alt="KITARA" class="h-10 w-auto" />
                 </a>
 
-                <nav aria-label="Utama" class="hidden items-center gap-1 md:flex">
+                <nav aria-label="Utama" class="hidden flex-1 items-center justify-center gap-1 md:flex">
                     <x-layout.nav-links />
                 </nav>
 
-                <div class="flex items-center gap-2">
+                <div class="flex shrink-0 items-center gap-2">
                     <x-a11y.panel />
+
+                    @guest
+                        <a
+                            href="{{ route('register') }}"
+                            @if (request()->routeIs('register')) aria-current="page" @endif
+                            class="hidden min-h-11 items-center gap-2 rounded-lg bg-brand px-3 font-bold text-on-brand hover:bg-brand-hover md:inline-flex"
+                        >
+                            <x-heroicon-o-user-plus class="size-5 shrink-0" aria-hidden="true" />
+                            Daftar
+                        </a>
+                    @endguest
+
+                    @if (auth()->user()?->role->value === 'applicant')
+                        <x-layout.logout-button class="hidden md:block" />
+                    @endif
 
                     <button
                         type="button"
