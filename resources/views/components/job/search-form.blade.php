@@ -32,7 +32,7 @@
                 aria-haspopup="true"
                 aria-controls="job-filter-menu"
                 :class="open ? 'border-brand bg-brand-soft text-brand' : 'border-line-strong bg-surface text-ink hover:bg-brand-soft'"
-                class="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg border px-4 font-bold"
+                class="inline-flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-lg border px-4 font-bold"
             >
                 <x-heroicon-o-funnel class="size-5" aria-hidden="true" />
                 Filter
