@@ -7,7 +7,7 @@
         class="inline-flex min-h-11 items-center gap-2 rounded-lg border border-line-strong bg-surface px-3 font-bold text-ink hover:bg-brand-soft"
     >
         <x-heroicon-o-adjustments-horizontal class="size-5" />
-        <span>Aksesibilitas</span>
+        <span class="sr-only md:not-sr-only">Aksesibilitas</span>
         <span :class="{ 'rotate-180': open }" class="inline-flex"><x-heroicon-o-chevron-down class="size-5" /></span>
     </button>
 
@@ -16,7 +16,7 @@
         x-show="open"
         x-cloak
         @keydown.escape.window="open = false"
-        class="absolute right-4 z-50 mt-2 w-80 max-w-[calc(100vw-2rem)] space-y-4 rounded-lg border border-line bg-surface p-4 shadow-lg"
+        class="fixed inset-x-4 top-16 z-50 mx-auto mt-2 max-w-80 space-y-4 rounded-lg border border-line bg-surface p-4 shadow-lg md:absolute md:inset-x-auto md:right-4 md:top-auto md:w-80"
     >
         <div>
             <p class="font-bold text-ink">Ukuran teks</p>
