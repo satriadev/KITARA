@@ -20,7 +20,7 @@
                 :aria-expanded="open.toString()"
                 aria-haspopup="true"
                 aria-controls="nav-more-menu"
-                class="inline-flex min-h-11 items-center gap-1 rounded-lg px-3 font-bold text-ink hover:bg-brand-soft {{ request()->routeIs('community.*', 'applications.*', 'sign-lessons.*', 'otp.notice', 'profile.edit', 'login', 'trainings.*') ? 'bg-brand-soft text-brand' : '' }}"
+                class="inline-flex min-h-11 items-center gap-1 rounded-lg px-3 font-bold underline-offset-4 hover:bg-brand-soft hover:underline hover:decoration-brand hover:decoration-2 {{ request()->routeIs('community.*', 'applications.*', 'sign-lessons.*', 'otp.notice', 'profile.edit', 'login', 'trainings.*') ? 'text-brand underline decoration-orange-500 decoration-2' : 'text-ink' }}"
             >
                 Lihat lebih banyak
                 <span :class="{ 'rotate-180': open }" class="inline-flex"><x-heroicon-o-chevron-down class="size-5" /></span>
@@ -65,7 +65,7 @@
         <x-layout.nav-link href="{{ route('employer.jobs.index') }}" :active="request()->routeIs('employer.jobs.*')" :icon="$mobile ? 'heroicon-o-clipboard-document-list' : null">Lowongan Saya</x-layout.nav-link>
     @endif
     @if (auth()->user()?->role->value === 'admin')
-        <x-layout.nav-link href="{{ route('admin.dashboard') }}" :active="request()->routeIs('admin.*')" :icon="$mobile ? 'heroicon-o-shield-check' : null">Admin</x-layout.nav-link>
+        <x-layout.nav-link href="{{ route('admin.dashboard') }}" :active="request()->routeIs('admin.*')" :icon="$mobile ? 'heroicon-o-shield-check' : null">Panel Admin</x-layout.nav-link>
     @endif
     @guest
         <x-layout.nav-link href="{{ route('login') }}" :active="request()->routeIs('login')" :icon="$mobile ? 'heroicon-o-arrow-right-on-rectangle' : null">Masuk</x-layout.nav-link>
@@ -74,7 +74,9 @@
         @if (auth()->user()?->email_verified_at === null)
             <x-layout.nav-link href="{{ route('otp.notice') }}" :active="request()->routeIs('otp.notice')" warning :icon="$mobile ? 'heroicon-o-key' : null">Verifikasi OTP</x-layout.nav-link>
         @endif
-        <x-layout.nav-link href="{{ route('profile.edit') }}" :active="request()->routeIs('profile.edit')" :icon="$mobile ? 'heroicon-o-user' : null">Profil</x-layout.nav-link>
-        <x-layout.logout-button :full="$mobile" />
+        @if ($mobile || ! in_array(auth()->user()?->role->value, ['employer', 'admin'], true))
+            <x-layout.nav-link href="{{ route('profile.edit') }}" :active="request()->routeIs('profile.edit')" :icon="$mobile ? 'heroicon-o-user' : null">Profil</x-layout.nav-link>
+            <x-layout.logout-button :full="$mobile" />
+        @endif
     @endauth
 @endif
