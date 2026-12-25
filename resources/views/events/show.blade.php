@@ -9,6 +9,38 @@
 
         <x-event.meta-line :event="$event" class="text-ink-muted" with-participants />
 
+        @if ($isOrganizer)
+            <section
+                id="participants"
+                aria-labelledby="participants-heading"
+                class="scroll-mt-24 space-y-3 rounded-lg border border-line bg-surface p-4 shadow-sm"
+            >
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h2 id="participants-heading" class="flex items-center gap-2 font-bold text-ink">
+                        <x-heroicon-o-users class="size-5 text-brand" aria-hidden="true" />
+                        Daftar Peserta
+                    </h2>
+                    <span class="text-sm font-bold text-ink-muted">{{ $participants->count() }} peserta</span>
+                </div>
+
+                @if ($participants->isNotEmpty())
+                    <ul class="divide-y divide-line rounded-lg border border-line">
+                        @foreach ($participants as $participant)
+                            <li class="flex items-center gap-3 px-4 py-2.5">
+                                <span
+                                    class="inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-brand text-sm font-bold text-on-brand"
+                                    aria-hidden="true"
+                                >{{ mb_strtoupper(mb_substr($participant->name, 0, 1)) }}</span>
+                                <span class="font-bold text-ink">{{ $participant->name }}</span>
+                            </li>
+                        @endforeach
+                    </ul>
+                @else
+                    <p class="text-ink-muted">Belum ada peserta yang mendaftar.</p>
+                @endif
+            </section>
+        @endif
+
         <section aria-labelledby="description-heading">
             <div class="flex flex-wrap items-center justify-between gap-3">
                 <h2 id="description-heading" class="font-bold text-ink">Deskripsi</h2>
@@ -50,19 +82,6 @@
             KITARA tidak memproses dana. Setiap kontribusi untuk acara ini diserahkan langsung
             kepada penyelenggara melalui kontak di atas, dengan kesepakatan kedua pihak.
         </x-ui.alert>
-
-        @if ($isOrganizer)
-            <section aria-labelledby="participants-heading" class="space-y-2">
-                <h2 id="participants-heading" class="font-bold text-ink">Daftar Peserta</h2>
-                <ul class="list-disc pl-5 text-ink">
-                    @forelse ($participants as $participant)
-                        <li>{{ $participant->name }}</li>
-                    @empty
-                        <li class="text-ink-muted">Belum ada peserta yang mendaftar.</li>
-                    @endforelse
-                </ul>
-            </section>
-        @endif
 
         @if ($joined)
             <form method="post" action="{{ route('events.leave', $event) }}">
