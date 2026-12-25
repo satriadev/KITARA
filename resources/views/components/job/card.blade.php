@@ -53,6 +53,6 @@
     @endif
 
     <p class="mt-3">
-        <x-ui.button :href="route('jobs.show', $scoredJob->job)" variant="secondary">Lihat Detail</x-ui.button>
+        <x-ui.button :href="route('jobs.show', $scoredJob->job)" variant="primary">Lihat Detail</x-ui.button>
     </p>
 </article>
