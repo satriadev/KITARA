@@ -1,5 +1,5 @@
 <x-layout.app title="Komunitas" :fluid="true">
-    <div class="bg-surface-alt py-6 sm:py-8">
+    <div class="bg-surface py-6 sm:py-8">
         <div class="mx-auto grid w-full max-w-6xl grid-cols-1 gap-5 px-4 sm:gap-6 lg:grid-cols-12 lg:items-start">
             <div class="hidden min-w-0 lg:sticky lg:top-24 lg:col-span-3 lg:block lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto lg:overscroll-contain lg:pr-1 lg:[scrollbar-width:thin]">
                 <x-community.sidebar-left />
