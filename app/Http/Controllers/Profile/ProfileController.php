@@ -28,6 +28,7 @@ class ProfileController extends Controller
 
         return view('profile.edit')
             ->with('user', $user)
+            ->with('isApplicant', $isApplicant)
             ->with('skillOptionGroups', $isApplicant ? $checklist->groupedOptions() : [])
             ->with('selectedSkillIds', $isApplicant ? $checklist->selectedIds($user) : []);
     }

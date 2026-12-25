@@ -23,12 +23,14 @@ class JobController extends Controller
         abort_if($user === null, 401);
 
         $filter = $this->filterFrom($request);
+        $page = (int) $request->query('page', '1');
 
         return view('jobs.index')
-            ->with('scoredJobs', $recommendations->forApplicant($user, $filter))
+            ->with('scoredJobs', $recommendations->forApplicant($user, $filter, $page))
             ->with('filter', $filter)
             ->with('hasChecklist', $user->skills()->exists())
             ->with('workTypes', WorkType::options())
+            ->with('skillOptions', $jobs->skillOptions())
             ->with('accommodationOptions', $jobs->accommodationOptions());
     }
 
@@ -57,7 +59,7 @@ class JobController extends Controller
             keyword: $this->queryString($request, 'q'),
             workType: is_string($workType) ? WorkType::tryFrom($workType) : null,
             accommodationIds: $this->queryIds($request, 'accommodations'),
-            page: (int) $request->query('page', '1'),
+            skillIds: $this->queryIds($request, 'skills'),
             matchScope: $request->query('only_matched', '1') === '1'
                 ? MatchScope::Matched
                 : MatchScope::All,
