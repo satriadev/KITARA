@@ -1,64 +1,58 @@
 <x-layout.app title="Lowongan">
     <section aria-labelledby="jobs-heading" class="space-y-6">
-        <h1 id="jobs-heading" class="text-2xl font-bold text-ink">Lowongan untuk Anda</h1>
+        <header>
+            <h1 id="jobs-heading" class="text-3xl font-bold text-ink">Lowongan untuk Anda</h1>
+            <p class="mt-2 text-ink-muted">
+                Temukan pekerjaan yang sesuai dengan keahlian dan kebutuhan akomodasi Anda.
+            </p>
+        </header>
 
-        <x-ui.card>
-            <x-form.filter-bar :action="route('jobs.index')" label="Filter lowongan">
-                <x-form.field name="q" label="Kata kunci">
-                    <x-ui.input name="q" type="search" :value="$filter->keyword" />
-                </x-form.field>
+        <div class="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
+            <x-job.filter-sidebar
+                :action="route('jobs.index')"
+                :filter="$filter"
+                :work-types="$workTypes"
+                :skill-options="$skillOptions"
+                :accommodation-options="$accommodationOptions"
+                class="lg:col-span-3"
+            />
 
-                    <x-form.field name="work_type" label="Tipe kerja">
-                    <x-ui.select
-                        name="work_type"
-                        placeholder="Semua tipe kerja"
-                        :options="$workTypes"
-                        :selected="$filter->workType?->value"
+            <div class="min-w-0 space-y-6 lg:col-span-9">
+                <x-ui.card>
+                    <x-job.search-form
+                        :action="route('jobs.index')"
+                        :filter="$filter"
+                        :work-types="$workTypes"
+                        :skill-options="$skillOptions"
+                        :accommodation-options="$accommodationOptions"
                     />
-                </x-form.field>
+                </x-ui.card>
 
-                <input type="hidden" name="only_matched" value="0">
-                <label for="only_matched" class="flex min-h-11 cursor-pointer items-center gap-2 text-ink">
-                    <input
-                        id="only_matched"
-                        type="checkbox"
-                        name="only_matched"
-                        value="1"
-                        class="size-5 shrink-0 accent-brand"
-                        @checked($filter->matchScope->value === 'matched')
-                    />
-                    <span>Hanya yang cocok</span>
-                </label>
+                <p role="status" class="rounded-lg border border-line bg-surface-alt px-4 py-3 text-sm text-ink">
+                    Menampilkan {{ $scoredJobs->firstItem() ?? 0 }}–{{ $scoredJobs->lastItem() ?? 0 }}
+                    dari {{ $scoredJobs->total() }} lowongan kerja inklusif.
+                    Rekomendasi diurutkan berdasarkan kecocokan keahlian.
+                </p>
 
-                <div class="w-full">
-                    <x-ui.checkbox-group
-                        name="accommodations"
-                        legend="Akomodasi"
-                        hint="Tampilkan lowongan yang menyediakan semua akomodasi terpilih."
-                        :options="$accommodationOptions"
-                        :selected="$filter->accommodationIds"
-                    />
-                </div>
-            </x-form.filter-bar>
-        </x-ui.card>
+                @forelse ($scoredJobs as $scoredJob)
+                    <x-job.card :scored-job="$scoredJob" />
+                @empty
+                    @if (! $hasChecklist)
+                        <x-ui.empty-state title="Checklist keahlian belum diisi">
+                            Lengkapi profil dan pilih keahlian agar lowongan dapat dihitung kecocokannya.
+                            <x-slot:action>
+                                <x-ui.button :href="route('profile.edit')" variant="primary">Lengkapi Checklist</x-ui.button>
+                            </x-slot:action>
+                        </x-ui.empty-state>
+                    @else
+                        <x-ui.empty-state title="Tidak ada lowongan yang cocok">
+                            Coba ubah kata kunci, tipe kerja, atau akomodasi pada filter.
+                        </x-ui.empty-state>
+                    @endif
+                @endforelse
 
-        @forelse ($scoredJobs as $scoredJob)
-            <x-job.card :scored-job="$scoredJob" />
-        @empty
-            @if (! $hasChecklist)
-                <x-ui.empty-state title="Checklist keahlian belum diisi">
-                    Lengkapi profil dan pilih keahlian agar lowongan dapat dihitung kecocokannya.
-                    <x-slot:action>
-                        <x-ui.button :href="route('profile.edit')" variant="primary">Lengkapi Checklist</x-ui.button>
-                    </x-slot:action>
-                </x-ui.empty-state>
-            @else
-                <x-ui.empty-state title="Tidak ada lowongan yang cocok">
-                    Coba ubah kata kunci, tipe kerja, atau akomodasi pada filter di atas.
-                </x-ui.empty-state>
-            @endif
-        @endforelse
-
-        {{ $scoredJobs->links() }}
+                {{ $scoredJobs->links() }}
+            </div>
+        </div>
     </section>
 </x-layout.app>

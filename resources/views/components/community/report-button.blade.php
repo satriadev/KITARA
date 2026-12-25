@@ -5,15 +5,19 @@
 ])
 <x-ui.modal :id="'report-'.$id" title="Laporkan konten">
     <x-slot:trigger>
-        <x-ui.button type="button" variant="ghost" :aria-label="$triggerLabel">Laporkan</x-ui.button>
+        <x-ui.button type="button" variant="ghost" :aria-label="$triggerLabel">
+            <x-heroicon-o-flag class="size-5" aria-hidden="true" />
+            Laporkan
+        </x-ui.button>
     </x-slot:trigger>
 
     <form method="post" action="{{ $action }}" class="space-y-4">
         @csrf
 
-        <p class="text-ink-muted">
-            Ceritakan alasan Anda melaporkan konten ini. Laporan hanya dilihat Admin.
-        </p>
+        <div class="flex items-start gap-2.5 rounded-lg border border-line bg-surface-alt p-3 text-sm text-ink-muted">
+            <x-heroicon-o-shield-check class="mt-0.5 size-5 shrink-0 text-brand" aria-hidden="true" />
+            <p>Ceritakan alasan Anda melaporkan konten ini. Laporan hanya dilihat Admin.</p>
+        </div>
 
         <x-form.field name="reason" :id="'reason-'.$id" label="Alasan laporan (wajib)">
             <x-ui.textarea
@@ -25,6 +29,9 @@
             />
         </x-form.field>
 
-        <x-ui.button type="submit">Kirim laporan</x-ui.button>
+        <x-ui.button type="submit" variant="primary">
+            <x-heroicon-o-paper-airplane class="size-5" aria-hidden="true" />
+            Kirim laporan
+        </x-ui.button>
     </form>
 </x-ui.modal>

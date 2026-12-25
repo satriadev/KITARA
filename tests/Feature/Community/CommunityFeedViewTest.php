@@ -27,6 +27,38 @@ it('shows the community feed with posts, comments, and forms', function () {
         ->assertSee(route('community.posts.reports.store', $post), false);
 });
 
+it('keeps the community sidebars neatly pinned and scrollable on desktop', function () {
+    $viewer = User::factory()->general()->create();
+
+    $this->actingAs($viewer)
+        ->get(route('community.index'))
+        ->assertOk()
+        ->assertSee('hidden min-w-0 lg:sticky lg:top-24 lg:col-span-3 lg:block', false)
+        ->assertSee('min-w-0 lg:sticky lg:top-24 lg:col-span-3', false)
+        ->assertSee('lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto', false)
+        ->assertSee('Navigasi dan topik komunitas')
+        ->assertSee('Panduan Komunitas Inklusif')
+        ->assertSee('<div class="bg-surface py-6 sm:py-8">', false)
+        ->assertSee('scroll-mt-24', false);
+});
+
+it('toggles a post comment panel with the comment form', function () {
+    $viewer = User::factory()->general()->create();
+    $post = Post::factory()->for($viewer)->create(['body' => 'Postingan untuk toggle komentar']);
+
+    $this->actingAs($viewer)
+        ->get(route('community.index'))
+        ->assertOk()
+        ->assertSee('x-data="postComments"', false)
+        ->assertSee('x-on:click="toggle()"', false)
+        ->assertSee('Lihat komentar (0)', false)
+        ->assertSee('Sembunyikan komentar', false)
+        ->assertSee('aria-controls="comments-panel-'.$post->id.'"', false)
+        ->assertSee('id="comments-panel-'.$post->id.'"', false)
+        ->assertSee('x-show="open"', false)
+        ->assertSee('Kirim komentar');
+});
+
 it('shows an empty state when there are no posts yet', function () {
     $viewer = User::factory()->applicant()->create();
 
