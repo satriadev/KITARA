@@ -8,7 +8,7 @@
 @if ($href && ! $disabled)
     <a
         href="{{ $href }}"
-        {{ $attributes->merge(['class' => 'inline-flex items-center justify-center gap-2 rounded-lg font-bold '.($disabled ? 'bg-neutral-200 text-neutral-700 cursor-not-allowed' : match ($variant) { 'secondary' => 'bg-surface text-brand border border-line-strong hover:bg-brand-soft', 'danger' => 'bg-danger text-white hover:bg-danger-hover', 'danger-ghost' => 'text-danger hover:bg-danger hover:text-white', 'ghost' => 'text-brand hover:bg-brand-soft', default => 'bg-brand text-on-brand hover:bg-brand-hover', }).' '.($size === 'lg' ? 'min-h-12 px-6 text-lg' : 'min-h-11 px-4')]) }}
+        {{ $attributes->merge(['class' => 'inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg font-bold '.match ($variant) { 'secondary' => 'bg-surface text-brand border border-line-strong hover:bg-brand-soft', 'danger' => 'bg-danger text-white hover:bg-danger-hover', 'danger-ghost' => 'text-danger hover:bg-danger hover:text-white', 'ghost' => 'text-brand hover:bg-brand-soft', default => 'bg-brand text-on-brand hover:bg-brand-hover', }. ' '.($size === 'lg' ? 'min-h-12 px-6 text-lg' : 'min-h-11 px-4')]) }}
     >{{ $slot }}</a>
 @elseif ($href && $disabled)
     <span
@@ -19,6 +19,6 @@
     <button
         type="{{ $type }}"
         @if ($disabled) disabled @endif
-        {{ $attributes->merge(['class' => 'inline-flex items-center justify-center gap-2 rounded-lg font-bold '.($disabled ? 'bg-neutral-200 text-neutral-700 cursor-not-allowed' : match ($variant) { 'secondary' => 'bg-surface text-brand border border-line-strong hover:bg-brand-soft', 'danger' => 'bg-danger text-white hover:bg-danger-hover', 'danger-ghost' => 'text-danger hover:bg-danger hover:text-white', 'ghost' => 'text-brand hover:bg-brand-soft', default => 'bg-brand text-on-brand hover:bg-brand-hover', }).' '.($size === 'lg' ? 'min-h-12 px-6 text-lg' : 'min-h-11 px-4')]) }}
+        {{ $attributes->merge(['class' => 'inline-flex items-center justify-center gap-2 rounded-lg font-bold '.($disabled ? 'bg-neutral-200 text-neutral-700 cursor-not-allowed' : 'cursor-pointer '.match ($variant) { 'secondary' => 'bg-surface text-brand border border-line-strong hover:bg-brand-soft', 'danger' => 'bg-danger text-white hover:bg-danger-hover', 'danger-ghost' => 'text-danger hover:bg-danger hover:text-white', 'ghost' => 'text-brand hover:bg-brand-soft', default => 'bg-brand text-on-brand hover:bg-brand-hover', }).' '.($size === 'lg' ? 'min-h-12 px-6 text-lg' : 'min-h-11 px-4')]) }}
     >{{ $slot }}</button>
 @endif
