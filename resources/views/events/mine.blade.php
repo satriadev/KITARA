@@ -37,6 +37,14 @@
                         :aria-label="'Lihat detail acara: '.$event->title"
                         variant="secondary"
                     >Lihat Detail</x-ui.button>
+                    <x-ui.button
+                        :href="route('events.show', $event).'#participants'"
+                        :aria-label="'Lihat pendaftar acara: '.$event->title"
+                        variant="secondary"
+                    >
+                        <x-heroicon-o-users class="size-5" aria-hidden="true" />
+                        Lihat Pendaftar
+                    </x-ui.button>
                     @if ($event->status->value === 'revision_requested')
                         <x-ui.button :href="route('events.edit', $event)" variant="primary">Ubah dan Kirim Ulang</x-ui.button>
                     @endif

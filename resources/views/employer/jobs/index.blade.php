@@ -28,11 +28,21 @@
                 </div>
 
                 <div class="mt-4 flex flex-wrap gap-2">
+                    <x-ui.button :href="route('employer.jobs.applications', $job)" variant="primary">
+                        <x-heroicon-o-users class="size-5" aria-hidden="true" />
+                        Lihat Pelamar
+                    </x-ui.button>
                     @if ($job->status->value !== 'closed')
-                        <x-ui.button :href="route('employer.jobs.edit', $job)" variant="secondary">Ubah</x-ui.button>
+                        <x-ui.button :href="route('employer.jobs.edit', $job)" variant="secondary">
+                            <x-heroicon-o-pencil-square class="size-5" aria-hidden="true" />
+                            Ubah
+                        </x-ui.button>
                         <form method="post" action="{{ route('employer.jobs.close', $job) }}">
                             @csrf
-                            <x-ui.button type="submit" variant="ghost">Tutup Lowongan</x-ui.button>
+                            <x-ui.button type="submit" variant="danger-ghost">
+                                <x-heroicon-o-lock-closed class="size-5" aria-hidden="true" />
+                                Tutup Lowongan
+                            </x-ui.button>
                         </form>
                     @endif
                 </div>
