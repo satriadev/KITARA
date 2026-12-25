@@ -12,6 +12,16 @@
             <p class="text-ink">{{ $lesson->description }}</p>
         </header>
 
+        @if ($lesson->image_path)
+            <figure>
+                <img
+                    src="{{ asset($lesson->image_path) }}"
+                    alt="{{ $lesson->image_alt }}"
+                    class="w-full rounded-lg border border-line"
+                >
+            </figure>
+        @endif
+
         @if ($lesson->video_url)
             <section aria-labelledby="video-heading" class="space-y-3">
                 <h2 id="video-heading" class="text-xl font-bold text-ink">Video materi</h2>
