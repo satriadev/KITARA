@@ -284,6 +284,7 @@ it('shows matched, missing skills, accommodations, and filters over HTTP', funct
     $this->actingAs($applicant)
         ->get(route('jobs.show', $matching))
         ->assertOk()
+        ->assertSee('<div class="bg-surface py-8">', false)
         ->assertSee('Keahlian yang cocok')
         ->assertSee('Masih kurang')
         ->assertSee('Akomodasi yang Disediakan');

@@ -38,6 +38,7 @@ it('keeps the community sidebars neatly pinned and scrollable on desktop', funct
         ->assertSee('lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto', false)
         ->assertSee('Navigasi dan topik komunitas')
         ->assertSee('Panduan Komunitas Inklusif')
+        ->assertSee('<div class="bg-surface py-6 sm:py-8">', false)
         ->assertSee('scroll-mt-24', false);
 });
 
