@@ -5,14 +5,17 @@ declare(strict_types=1);
 use App\Data\Jobs\JobData;
 use App\Data\Jobs\JobDetailsData;
 use App\Data\Jobs\JobTermsData;
+use App\Enums\ApplicationStatus;
 use App\Enums\JobStatus;
 use App\Enums\Role;
 use App\Enums\SkillType;
 use App\Enums\WorkType;
 use App\Models\Accommodation;
+use App\Models\Application;
 use App\Models\Job;
 use App\Models\Skill;
 use App\Models\User;
+use App\Services\Jobs\EmployerJobDashboardService;
 use App\Services\Jobs\JobService;
 
 function jobDataPayload(array $overrides = []): array
@@ -258,4 +261,121 @@ it('closes an own job over HTTP', function () {
         ->assertRedirect(route('employer.jobs.index'));
 
     expect($job->refresh()->status)->toBe(JobStatus::Closed);
+});
+
+it('summarizes job activity and filters jobs by status', function () {
+    $employer = User::factory()->employer()->create();
+    $approved = Job::factory()->approved()->create([
+        'employer_id' => $employer->id,
+        'title' => 'Staf Administrasi',
+    ]);
+    Job::factory()->create([
+        'employer_id' => $employer->id,
+        'title' => 'Operator Gudang',
+    ]);
+    $otherJob = Job::factory()->approved()->create();
+    Application::factory()->create([
+        'job_id' => $approved->id,
+        'status' => ApplicationStatus::Submitted,
+    ]);
+    Application::factory()->create([
+        'job_id' => $approved->id,
+        'status' => ApplicationStatus::Interview,
+    ]);
+    Application::factory()->create(['job_id' => $otherJob->id]);
+
+    $summary = app(EmployerJobDashboardService::class)->summaryForEmployer($employer);
+
+    expect($summary->total)->toBe(2)
+        ->and($summary->countFor(JobStatus::Approved))->toBe(1)
+        ->and($summary->countFor(JobStatus::Pending))->toBe(1)
+        ->and($summary->totalApplications())->toBe(2)
+        ->and($summary->newApplications())->toBe(1);
+
+    $this->actingAs($employer)
+        ->get(route('employer.jobs.index'))
+        ->assertOk()
+        ->assertSee('Total lowongan')
+        ->assertSee('Lamaran masuk')
+        ->assertSee('1 baru')
+        ->assertSee('Staf Administrasi')
+        ->assertSee('Operator Gudang');
+
+    $this->actingAs($employer)
+        ->get(route('employer.jobs.index', ['status' => 'pending']))
+        ->assertOk()
+        ->assertSee('Operator Gudang')
+        ->assertDontSee('Staf Administrasi')
+        ->assertSee('?status=pending', false);
+});
+
+it('shows applicant breakdown, deadline urgency, and moderator notes on job cards', function () {
+    $employer = User::factory()->employer()->create();
+    $expired = Job::factory()->approved()->create([
+        'employer_id' => $employer->id,
+        'title' => 'Operator Gudang',
+        'deadline_at' => now()->subDays(2),
+    ]);
+    Job::factory()->approved()->create([
+        'employer_id' => $employer->id,
+        'title' => 'Customer Service Chat',
+        'deadline_at' => now()->addDays(3),
+    ]);
+    Job::factory()->create([
+        'employer_id' => $employer->id,
+        'title' => 'Asisten Media Sosial',
+        'status' => JobStatus::Rejected,
+        'moderation_note' => 'Deskripsi lowongan belum menjelaskan tugas harian secara rinci.',
+    ]);
+    Application::factory()->create([
+        'job_id' => $expired->id,
+        'status' => ApplicationStatus::Submitted,
+    ]);
+    Application::factory()->create([
+        'job_id' => $expired->id,
+        'status' => ApplicationStatus::Rejected,
+    ]);
+
+    $this->actingAs($employer)
+        ->get(route('employer.jobs.index'))
+        ->assertOk()
+        ->assertSee('Tenggat lewat 2 hari')
+        ->assertSee('Tenggat 3 hari lagi')
+        ->assertSee('Belum ada pelamar')
+        ->assertSee('Deskripsi lowongan belum menjelaskan tugas harian secara rinci.')
+        ->assertSee('Perbaiki lowongan, lalu simpan untuk mengajukan moderasi ulang.');
+});
+
+it('offers a reset link when a status filter has no jobs', function () {
+    $employer = User::factory()->employer()->create();
+    Job::factory()->approved()->create(['employer_id' => $employer->id]);
+
+    $this->actingAs($employer)
+        ->get(route('employer.jobs.index', ['status' => 'rejected']))
+        ->assertOk()
+        ->assertSee('Tidak ada lowongan berstatus ini')
+        ->assertSee('Lihat semua lowongan');
+});
+
+it('explains the moderation state on the edit form', function () {
+    $employer = User::factory()->employer()->create();
+    $rejected = Job::factory()->create([
+        'employer_id' => $employer->id,
+        'status' => JobStatus::Rejected,
+        'moderation_note' => 'Lengkapi deskripsi pekerjaan harian.',
+    ]);
+    $approved = Job::factory()->approved()->create(['employer_id' => $employer->id]);
+
+    $this->actingAs($employer)
+        ->get(route('employer.jobs.edit', $rejected))
+        ->assertOk()
+        ->assertSee('Lowongan ditolak moderator')
+        ->assertSee('Catatan moderator:')
+        ->assertSee('Lengkapi deskripsi pekerjaan harian.');
+
+    $this->actingAs($employer)
+        ->get(route('employer.jobs.edit', $approved))
+        ->assertOk()
+        ->assertSee('Lowongan sedang tayang')
+        ->assertSee('moderasi ulang');
 });

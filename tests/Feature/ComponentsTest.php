@@ -186,7 +186,44 @@ it('renders layout landmarks, language, skip link, and title', function () {
         ->toContain('<main id="main-content"')
         ->toContain('<footer')
         ->toContain('images/brand/logo_txt_right.svg')
-        ->toContain('images/brand/logo_white.svg');
+        ->toContain('images/brand/logo_txt_right_white.svg')
+        ->toContain('data-surface="brand"')
+        ->toContain('aria-labelledby="footer-nav-explore"')
+        ->toContain('aria-labelledby="footer-nav-account"')
+        ->toContain('aria-labelledby="footer-nav-info"')
+        ->toContain(route('about'))
+        ->toContain(route('privacy'))
+        ->toContain(route('terms'))
+        ->toContain('KITARA tidak memproses dana');
+});
+
+it('renders role-aware account links inside the footer', function () {
+    $this->withoutVite();
+
+    $guest = Blade::render('<x-layout.footer />');
+    expect($guest)
+        ->toContain(route('login'))
+        ->toContain(route('register'))
+        ->not->toContain(route('profile.edit'));
+
+    $this->actingAs(User::factory()->applicant()->create());
+    $applicant = Blade::render('<x-layout.footer />');
+    expect($applicant)
+        ->toContain(route('profile.edit'))
+        ->toContain(route('applications.index'))
+        ->not->toContain(route('login'));
+
+    $this->actingAs(User::factory()->employer()->create());
+    $employer = Blade::render('<x-layout.footer />');
+    expect($employer)
+        ->toContain(route('profile.edit'))
+        ->toContain(route('employer.jobs.index'));
+
+    $this->actingAs(User::factory()->admin()->create());
+    $admin = Blade::render('<x-layout.footer />');
+    expect($admin)
+        ->toContain(route('profile.edit'))
+        ->toContain(route('admin.dashboard'));
 });
 
 it('marks the active accessibility choice with a blue background and white text', function () {
