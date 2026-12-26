@@ -105,11 +105,14 @@ return [
     'events' => [
         [
             'organizer' => 'volunteer@kitara.test',
+            'category' => 'Pendidikan & Bahasa',
             'title' => 'Kelas Bahasa Isyarat Dasar (BISINDO) untuk Pemula',
             'description' => 'Kelas pengenalan BISINDO selama setengah hari: abjad jari, salam sehari-hari, dan etika berkomunikasi dengan teman Tuli. Terbuka untuk umum dan keluarga penyandang disabilitas. Dipandu oleh penutur Tuli dari komunitas setempat.',
             'starts_in_days' => 14,
             'start_time' => '09:00',
-            'location' => 'Aula Komunitas Merdeka, Jl. Contoh No. 12',
+            'location' => 'Taman Budaya Yogyakarta (Gedung Societet Militair), Jl. Sriwedani No. 1',
+            'latitude' => -7.800185,
+            'longitude' => 110.368541,
             'is_online' => false,
             'needs' => [
                 'types' => ['volunteer', 'goods', 'fund'],
@@ -137,6 +140,7 @@ return [
         ],
         [
             'organizer' => 'volunteer2@kitara.test',
+            'category' => 'Karier & Ketenagakerjaan',
             'title' => 'Temu Kerja Inklusif: Simulasi Wawancara bersama Pemberi Kerja',
             'description' => 'Sesi daring untuk berlatih wawancara kerja. Pemberi kerja dari beberapa bidang akan memberi umpan balik. Tersedia juru bahasa isyarat dan teks langsung. Gratis untuk peserta.',
             'starts_in_days' => 21,
@@ -160,11 +164,14 @@ return [
         ],
         [
             'organizer' => 'volunteer@kitara.test',
+            'category' => 'Bantuan Sosial',
             'title' => 'Donasi Kursi Roda dan Alat Bantu Dengar',
             'description' => 'Kami mengumpulkan donasi dana dan barang untuk membantu pengadaan alat bantu bagi penyandang disabilitas yang membutuhkan.',
             'starts_in_days' => 30,
             'start_time' => '10:00',
             'location' => 'Sekretariat komunitas, Jl. Contoh No. 5',
+            'latitude' => -7.275841,
+            'longitude' => 112.755123,
             'is_online' => false,
             'needs' => [
                 'types' => ['fund', 'goods'],

@@ -21,6 +21,7 @@ class DatabaseSeeder extends Seeder
             DemoUserSeeder::class,
             JobSeeder::class,
             CommunityDemoSeeder::class,
+            EventSeeder::class,
         ]);
     }
 }

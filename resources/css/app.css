@@ -281,7 +281,34 @@ html[data-contrast='high'] {
   }
 }
 
-/* 5. Gerak: hormati preferensi pengguna (WCAG 2.3.3). */
+/* 5. Penanda peta acara. */
+.event-map-pin {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border: 2.5px solid #ffffff;
+  border-radius: 50% 50% 50% 0;
+  background-color: #27449b;
+  color: #ffffff;
+  box-shadow: 0 4px 8px rgb(0 0 0 / 0.35);
+  transform: rotate(-45deg);
+}
+
+.event-map-pin-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: rotate(45deg);
+}
+
+.event-map-pin-icon {
+  width: 18px;
+  height: 18px;
+}
+
+/* 6. Gerak: hormati preferensi pengguna (WCAG 2.3.3). */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
