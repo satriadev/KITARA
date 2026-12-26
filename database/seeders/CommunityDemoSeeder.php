@@ -122,10 +122,13 @@ class CommunityDemoSeeder extends Seeder
     {
         return [
             'organizer_id' => $this->userIdByEmail((string) $data['organizer']),
+            'category' => isset($data['category']) ? (string) $data['category'] : null,
             'description' => (string) $data['description'],
             'starts_at' => now()->addDays((int) $data['starts_in_days'])
                 ->setTimeFromTimeString((string) $data['start_time']),
             'location' => (string) $data['location'],
+            'latitude' => isset($data['latitude']) ? (float) $data['latitude'] : null,
+            'longitude' => isset($data['longitude']) ? (float) $data['longitude'] : null,
             'is_online' => (bool) $data['is_online'],
             'needs' => (array) $data['needs'],
             'fund_plan' => (string) $data['fund_plan'],

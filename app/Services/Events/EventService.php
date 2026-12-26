@@ -113,6 +113,7 @@ class EventService
             'joined' => $event->participants()->whereKey($viewer->id)->exists(),
             'canJoin' => $viewer->can('join', $event),
             'isOrganizer' => $isOrganizer,
+            'coordinates' => $event->coordinates(),
         ];
     }
 

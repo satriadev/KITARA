@@ -155,3 +155,53 @@ it('redirects guests away from the event listing and detail', function () {
     $this->get(route('events.index'))->assertRedirect(route('login'));
     $this->get(route('events.show', $event))->assertRedirect(route('login'));
 });
+
+it('renders interactive map container, category badge, and coordinates for offline events', function () {
+    $event = Event::factory()->approved()->create([
+        'title' => 'Pameran Seni Difabel Inklusif',
+        'category' => 'Seni & Budaya',
+        'location' => 'Galeri Balai Pemuda, Jl. Gubernur Suryo No. 15',
+        'city' => 'Surabaya',
+        'latitude' => -7.262842,
+        'longitude' => 112.744158,
+        'is_online' => false,
+    ]);
+    $applicant = User::factory()->applicant()->create();
+
+    $response = $this->actingAs($applicant)->get(route('events.show', $event));
+
+    $response->assertOk()
+        ->assertSee('id="event-map"', false)
+        ->assertSee('Pameran Seni Difabel Inklusif')
+        ->assertSee('Seni & Budaya')
+        ->assertSee('Tatap Muka di Lokasi')
+        ->assertSee('Galeri Balai Pemuda')
+        ->assertSee('Surabaya')
+        ->assertSee('leaflet')
+        ->assertSee('-7.262842')
+        ->assertSee('112.744158');
+
+    expect($event->coordinates())->toBe([
+        'lat' => -7.262842,
+        'lng' => 112.744158,
+    ]);
+});
+
+it('renders online banner without map container for virtual events', function () {
+    $event = Event::factory()->approved()->online()->create([
+        'title' => 'Webinar Aksesibilitas Nasional',
+        'category' => 'Teknologi & Desain',
+    ]);
+    $applicant = User::factory()->applicant()->create();
+
+    $response = $this->actingAs($applicant)->get(route('events.show', $event));
+
+    $response->assertOk()
+        ->assertSee('Acara Daring (Online)')
+        ->assertSee('Webinar Aksesibilitas Nasional')
+        ->assertSee('Teknologi & Desain')
+        ->assertSee('Diselenggarakan Secara Daring')
+        ->assertDontSee('id="event-map"', false);
+
+    expect($event->coordinates())->toBeNull();
+});

@@ -4,6 +4,7 @@
     'rows' => 4,
     'value' => null,
     'maxlength' => null,
+    'placeholder' => null,
 ])
 @aware(['hintId' => null, 'errorId' => null, 'error' => null])
 <div x-data="charCount({{ (int) ($maxlength ?? 0) }})">
@@ -11,6 +12,7 @@
         id="{{ $id ?? $name }}"
         name="{{ $name }}"
         rows="{{ $rows }}"
+        @if ($placeholder) placeholder="{{ $placeholder }}" @endif
         @if ($maxlength) maxlength="{{ $maxlength }}" @endif
         @if ($hintId || $error || $maxlength) aria-describedby="{{ collect([$hintId, $error ? $errorId : null, $maxlength ? ($id ?? $name).'-count' : null])->filter()->implode(' ') }}" @endif
         @if ($error) aria-invalid="true" @endif
