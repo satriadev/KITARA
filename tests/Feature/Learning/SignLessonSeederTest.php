@@ -18,8 +18,11 @@ it('seeds seven lessons with thirty-one questions from the content pack', functi
     foreach (SignLesson::query()->with('questions')->get() as $lesson) {
         expect($lesson->description)->not->toBeEmpty()
             ->and($lesson->transcript)->not->toBeEmpty()
-            ->and($lesson->video_url)->toBeNull()
             ->and($lesson->questions)->not->toBeEmpty();
+
+        if ($lesson->video_url !== null) {
+            expect($lesson->video_url)->toStartWith('https://www.youtube.com/watch?v=');
+        }
 
         foreach ($lesson->questions as $question) {
             expect($question->options)->toHaveCount(4)

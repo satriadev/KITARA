@@ -22,12 +22,33 @@ class Event extends Model
     /** @use HasFactory<EventFactory> */
     use HasFactory;
 
+    /** @var array<string, array{float, float}> */
+    private const CITY_COORDINATES = [
+        'jakarta' => [-6.2088, 106.8456],
+        'jakarta pusat' => [-6.1805, 106.8269],
+        'jakarta selatan' => [-6.2615, 106.8106],
+        'bandung' => [-6.9175, 107.6191],
+        'yogyakarta' => [-7.7956, 110.3695],
+        'surabaya' => [-7.2575, 112.7521],
+        'semarang' => [-6.9667, 110.4167],
+        'surakarta' => [-7.5540, 110.8034],
+        'solo' => [-7.5540, 110.8034],
+        'denpasar' => [-8.6534, 115.2342],
+        'bali' => [-8.6534, 115.2342],
+        'malang' => [-7.9667, 112.6326],
+        'medan' => [3.5952, 98.6722],
+        'makassar' => [-5.1477, 119.4327],
+    ];
+
     protected $fillable = [
         'organizer_id',
         'title',
+        'category',
         'description',
         'starts_at',
         'location',
+        'latitude',
+        'longitude',
         'is_online',
         'needs',
         'fund_plan',
@@ -52,11 +73,40 @@ class Event extends Model
     protected $casts = [
         'starts_at' => 'datetime',
         'is_online' => 'boolean',
+        'latitude' => 'float',
+        'longitude' => 'float',
         'needs' => 'array',
         'contact_consent' => 'boolean',
         'evidence_type' => EvidenceType::class,
         'status' => EventStatus::class,
     ];
+
+    /**
+     * @return array{lat: float, lng: float}|null
+     */
+    public function coordinates(): ?array
+    {
+        if ($this->is_online) {
+            return null;
+        }
+
+        if ($this->latitude !== null && $this->longitude !== null) {
+            return [
+                'lat' => (float) $this->latitude,
+                'lng' => (float) $this->longitude,
+            ];
+        }
+
+        $key = strtolower(trim($this->city));
+        if (isset(self::CITY_COORDINATES[$key])) {
+            return [
+                'lat' => self::CITY_COORDINATES[$key][0],
+                'lng' => self::CITY_COORDINATES[$key][1],
+            ];
+        }
+
+        return null;
+    }
 
     /**
      * @return BelongsTo<User, $this>

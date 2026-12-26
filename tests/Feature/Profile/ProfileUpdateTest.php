@@ -155,7 +155,11 @@ it('prefills name, phone, and bio from the current user on the edit page', funct
         ->assertOk()
         ->assertSee('value="Rina Kartika"', false)
         ->assertSee('value="081234567890"', false)
-        ->assertSee('Penyandang tunarungu, terbiasa administrasi data.');
+        ->assertSee('Penyandang tunarungu, terbiasa administrasi data.')
+        ->assertSee('placeholder="Nama lengkap"', false)
+        ->assertSee('placeholder="Contoh: 0812 3456 7890"', false)
+        ->assertSee('placeholder="Ceritakan singkat pengalaman dan minat kerja Anda"', false)
+        ->assertSee('placeholder="Masukkan kata sandi saat ini"', false);
 });
 
 it('shows an empty state when no skills are available yet', function () {

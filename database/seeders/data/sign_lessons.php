@@ -13,7 +13,7 @@ return [
         'title' => 'Mengenal Bahasa Isyarat: SIBI dan BISINDO',
         'level' => 1,
         'description' => 'Kenali dua sistem isyarat di Indonesia, siapa penggunanya, dan mengapa bahasa isyarat adalah bahasa yang utuh.',
-        'video_url' => null,
+        'video_url' => 'https://www.youtube.com/watch?v=bEwC4D18vdA',
         'image_path' => 'images/sign-lessons/visual-1a-sibi-bisindo.svg',
         'image_alt' => 'Dua kolom perbandingan. SIBI adalah sistem isyarat yang dipakai resmi di SLB, sedangkan BISINDO adalah bahasa isyarat yang tumbuh alami di komunitas Tuli.',
         'transcript' => <<<'TXT'
@@ -24,6 +24,10 @@ return [
             SIBI (Sistem Isyarat Bahasa Indonesia) disusun oleh pemerintah untuk menerjemahkan tata bahasa Indonesia ke dalam isyarat, termasuk awalan dan akhiran, dan dipakai dalam pengajaran di Sekolah Luar Biasa (SLB). Abjad SIBI umumnya diisyaratkan dengan satu tangan. Abjad BISINDO banyak memakai dua tangan, meskipun tidak semua hurufnya dua tangan, dan bentuknya dapat bervariasi antardaerah.
 
             Selain gerakan tangan, ekspresi wajah dan bahasa tubuh adalah bagian dari pesan. Materi di KITARA berfokus pada BISINDO karena itulah bahasa sehari-hari komunitas Tuli. Untuk belajar langsung, ikuti kelas yang dikelola komunitas Tuli, misalnya Pusbisindo (Pusat Bahasa Isyarat Indonesia) yang berada di bawah naungan Gerkatin (Gerakan untuk Kesejahteraan Tunarungu Indonesia).
+
+            Transkrip Video Pengenalan:
+            Video memperagakan perbandingan visual antara sistem SIBI dan BISINDO. Instruktur Tuli memperlihatkan bahwa SIBI menggunakan gerakan satu tangan yang terstruktur kaku mengikuti imbuhan kata bahasa Indonesia formal, sedangkan BISINDO memanfaatkan gerakan tangan visual yang luwes dan ekspresi wajah yang tegas untuk menyampaikan makna secara langsung dan efisien.
+            Sumber video: [Tutorial] Abjad dalam Bisindo dan SIBI (STT Abdiel).
             TXT,
         'questions' => [
             [
@@ -100,6 +104,9 @@ return [
             Saat komunikasi tersendat. Gunakan tulisan, ketikan di ponsel, atau gestur sederhana. Bersabarlah, ulangi dengan lebih pelan, dan jangan meminta orang lain menjawab untuknya.
 
             Beri perhatian penuh. Saat teman Tuli berisyarat, simpan ponsel Anda dan tatap lawan bicara. Menoleh berarti tidak membaca isyaratnya.
+
+            Transkrip Video Etika Komunikasi:
+            Video memperagakan etika dasar berkomunikasi: cara berdiri berhadapan menghadap cahaya, sentuhan lembut di bahu untuk memanggil, mempertahankan kontak visual saat lawan bicara berisyarat, serta menggunakan gerakan bibir yang wajar tanpa perlu mengeraskan suara atau berteriak.
             TXT,
         'questions' => [
             [
@@ -152,7 +159,7 @@ return [
         'title' => 'Abjad Jari dan Mengeja Nama',
         'level' => 1,
         'description' => 'Pahami fungsi abjad jari, perbedaannya pada SIBI dan BISINDO, serta cara mengeja nama dengan jelas.',
-        'video_url' => null,
+        'video_url' => 'https://www.youtube.com/watch?v=AZ8pT075NFI',
         'image_path' => null,
         'image_alt' => null,
         'transcript' => <<<'TXT'
@@ -169,6 +176,10 @@ return [
             Latihan sederhana: eja nama Anda sendiri, lalu nama benda di sekitar Anda, lima menit setiap hari. Banyak orang Tuli memiliki "nama isyarat" yang biasanya diberikan oleh sesama Tuli. Sebelum itu, perkenalkan diri dengan mengeja nama.
 
             Cara belajar terbaik adalah berlatih langsung dengan penutur Tuli atau mengikuti kelas yang dikelola komunitas Tuli, karena isyarat berkembang di komunitas dan dapat berbeda antardaerah.
+
+            Transkrip Video Abjad Jari:
+            Video memperagakan peragaan abjad BISINDO A sampai Z secara teratur dari tampak depan. Instruktur memperlihatkan ritme peragaan yang stabil, orientasi telapak tangan ke arah lawan bicara, serta penempatan kedua tangan yang seimbang di depan dada saat membentuk huruf abjad.
+            Sumber video: haiDokter bersama GERKATIN dan PUSBISINDO.
             TXT,
         'questions' => [
             [
@@ -221,7 +232,7 @@ return [
         'title' => 'Salam dan Ungkapan Sehari-hari',
         'level' => 2,
         'description' => 'Kerangka percakapan perkenalan, peran ekspresi wajah dalam kalimat tanya, dan sikap saat belum paham isyarat lawan bicara.',
-        'video_url' => null,
+        'video_url' => 'https://www.youtube.com/watch?v=NaafQwd0XEY',
         'image_path' => null,
         'image_alt' => null,
         'transcript' => <<<'TXT'
@@ -239,6 +250,10 @@ return [
             - Minta berisyarat lebih pelan jika terlalu cepat.
             - Jika tidak paham, minta diulang atau tuliskan. Jangan pura-pura paham.
             - Terbiasa adalah kunci: semakin sering berlatih dengan penutur Tuli, semakin cepat lancar.
+
+            Transkrip Video Salam dan Ungkapan Sehari-hari:
+            Video memperagakan salam harian: Halo, Selamat Pagi/Siang/Malam, Apa Kabar, Terima Kasih, Maaf, dan Tolong. Instruktur menunjukkan bagaimana ekspresi ramah dan alis sedikit terangkat memperkuat nada sapaan dan pertanyaan dalam percakapan sehari-hari.
+            Sumber video: Everyday Phrases in BISINDO Part 1 (Dan Hyuk).
             TXT,
         'questions' => [
             [
@@ -305,6 +320,9 @@ return [
             - Sampaikan instruksi kerja secara tertulis selain penjelasan langsung (pesan, surel, atau daftar tugas).
             - Pada wawancara daring, nyalakan teks langsung atau hadirkan JBI di layar, dan pastikan hanya satu orang berbicara pada satu waktu.
             - Tanyakan cara komunikasi yang paling nyaman, jangan berasumsi.
+
+            Transkrip Video Komunikasi di Tempat Kerja:
+            Video memperagakan peragaan kosakata tempat kerja seperti rapat, bekerja, tugas, jadwal, dan selesai. Diberikan contoh alur percakapan singkat saat meminta klarifikasi tugas dengan gestur tangan jelas dan tulisan ringkas sebagai penunjang.
             TXT,
         'questions' => [
             [
@@ -373,6 +391,9 @@ return [
             2. Satu pembicara pada satu waktu, dan sebut nama sebelum berbicara supaya orang Tuli tahu siapa yang bicara.
             3. Atur posisi JBI di dekat pembicara dan terlihat jelas oleh orang Tuli, dengan pencahayaan cukup.
             4. Untuk sesi panjang, lebih dari sekitar satu jam, siapkan dua JBI yang bergantian dan beri jeda berkala.
+
+            Transkrip Video Bekerja Bersama JBI:
+            Video memperagakan simulasi rapat bersama juru bahasa isyarat. Pembicara duduk menghadap karyawan Tuli dengan JBI berada tepat di samping pembicara. Pembicara berbicara normal menggunakan kata ganti pertama sambil tetap menjaga kontak mata dengan karyawan Tuli.
             TXT,
         'questions' => [
             [
@@ -450,6 +471,9 @@ return [
             - Budaya tim. Selenggarakan pengenalan kesadaran Tuli bagi tim dan dorong rekan belajar isyarat dasar.
 
             Langkah awal: tanyakan kepada karyawan Tuli cara komunikasi yang paling nyaman, sepakati bersama (tertulis atau JBI), lalu mulai belajar isyarat dasar sebagai tim.
+
+            Transkrip Video Kantor Inklusif:
+            Video memperlihatkan penerapan fasilitas kerja ramah Tuli: integrasi lampu strobo pada alarm gedung, layar presentasi dengan takarir otomatis (live captions), susunan meja rapat melingkar yang memungkinkan semua peserta saling melihat, serta panduan komunikasi tim tertulis.
             TXT,
         'questions' => [
             [

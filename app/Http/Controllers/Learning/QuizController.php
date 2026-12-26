@@ -16,9 +16,6 @@ class QuizController extends Controller
 {
     public function index(Request $request): View
     {
-        $user = $request->user();
-        abort_if($user === null, 401);
-
         $lessons = SignLesson::query()
             ->withCount('questions')
             ->orderBy('level')
@@ -31,14 +28,15 @@ class QuizController extends Controller
     public function show(Request $request, SignLesson $signLesson): View
     {
         $user = $request->user();
-        abort_if($user === null, 401);
 
         $signLesson->load(['questions' => fn ($query) => $query->orderBy('id')]);
-        $attempts = $signLesson->attempts()
-            ->where('user_id', $user->id)
-            ->latest()
-            ->limit(10)
-            ->get();
+        $attempts = $user !== null
+            ? $signLesson->attempts()
+                ->where('user_id', $user->id)
+                ->latest()
+                ->limit(10)
+                ->get()
+            : collect();
 
         return view('learning.show', [
             'lesson' => $signLesson,
