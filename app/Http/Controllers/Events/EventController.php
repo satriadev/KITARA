@@ -6,6 +6,7 @@ namespace App\Http\Controllers\Events;
 
 use App\Data\Events\EventData;
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Events\EventIndexRequest;
 use App\Http\Requests\Events\StoreEventRequest;
 use App\Http\Requests\Events\UpdateEventRequest;
 use App\Models\Event;
@@ -25,10 +26,14 @@ class EventController extends Controller
             ->with('events', $events->forOrganizer($user));
     }
 
-    public function index(EventService $events): View
+    public function index(EventIndexRequest $request, EventService $events): View
     {
+        $search = $request->validated('search');
+        $keyword = is_string($search) ? trim($search) : null;
+
         return view('events.index')
-            ->with('events', $events->publiclyListed());
+            ->with('events', $events->publiclyListed($keyword))
+            ->with('search', $keyword ?? '');
     }
 
     public function show(Request $request, EventService $events, Event $event): View
