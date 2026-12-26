@@ -24,7 +24,11 @@
         <p id="{{ $idPrefix ?? $name }}-hint" class="mt-1 text-sm text-ink-muted">{{ $hint }}</p>
     @endif
 
-    <div @class(['mt-1', 'grid gap-x-4 sm:grid-cols-2' => $columns === 2])>
+    <div @class([
+        'mt-1',
+        'grid gap-x-4 sm:grid-cols-2' => $columns === 2,
+        'grid gap-x-4 sm:grid-cols-3' => $columns === 3,
+    ])>
         @foreach ($options as $optValue => $optLabel)
             <label for="{{ $idPrefix ?? $name }}-{{ $loop->index }}" class="flex min-h-11 cursor-pointer items-center gap-2 text-ink">
                 <input

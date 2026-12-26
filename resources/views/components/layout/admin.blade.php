@@ -4,39 +4,38 @@
 <!DOCTYPE html>
 <html lang="id" data-text-size="md" data-contrast="normal">
     <x-layout.head :title="$title" />
-    <body {{ $attributes->merge(['class' => 'flex min-h-screen flex-col bg-surface font-sans text-ink antialiased']) }}>
+    <body {{ $attributes->merge(['class' => 'flex min-h-screen flex-col bg-surface font-sans text-ink antialiased md:flex-row']) }}>
         <x-a11y.skip-link />
 
-        <header class="border-b border-line bg-surface">
-            <div class="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-3 px-4">
-                <a href="{{ route('admin.dashboard') }}" class="flex min-h-11 items-center rounded-lg">
+        <aside class="border-b border-line bg-surface px-4 py-4 md:sticky md:top-0 md:flex md:h-screen md:w-64 md:shrink-0 md:flex-col md:overflow-y-auto md:border-b-0 md:border-r md:px-5 md:py-6">
+            <header class="flex items-center justify-between gap-3 md:flex-col md:items-center md:gap-1 md:text-center">
+                <a href="{{ url('/') }}" aria-label="KITARA - Kembali ke beranda" class="flex min-h-11 items-center justify-center rounded-lg">
                     <x-brand.logo variant="right" alt="KITARA" class="h-10 w-auto" />
                 </a>
-                <div class="flex items-center gap-2">
-                    <p class="font-bold text-brand">Panel Admin</p>
-                    <x-a11y.panel />
-                </div>
+                <p class="text-xs font-semibold text-ink-muted">Panel Admin</p>
+            </header>
+
+            <nav aria-label="Administrasi" class="mt-4 flex flex-wrap gap-1 md:mt-6 md:flex-col">
+                <x-layout.admin-nav-links />
+            </nav>
+
+            <div class="mt-4 flex flex-wrap items-center gap-2 border-t border-line pt-4 md:mt-auto md:flex-col md:items-stretch">
+                <x-layout.logout-button full />
             </div>
-        </header>
+        </aside>
 
-        <x-layout.flash-messages />
+        <div class="flex min-w-0 flex-1 flex-col">
+            <x-layout.flash-messages />
 
-        <div class="mx-auto flex w-full max-w-6xl flex-1 flex-col px-4 py-8 md:flex-row md:gap-8">
-            <aside class="border-b border-line pb-4 md:w-56 md:border-b-0 md:border-r md:pb-0 md:pr-6">
-                <nav aria-label="Administrasi" class="flex flex-wrap gap-1 md:flex-col">
-                    <x-layout.admin-nav-links />
-                </nav>
-            </aside>
-
-            <main id="main-content" tabindex="-1" class="flex-1 py-4 md:py-0">
+            <main id="main-content" tabindex="-1" class="mx-auto w-full max-w-5xl flex-1 px-4 py-6 md:px-8 md:py-8">
                 {{ $slot }}
             </main>
-        </div>
 
-        <footer class="border-t border-line">
-            <div class="mx-auto w-full max-w-6xl px-4 py-4">
-                <p class="text-sm text-ink-muted">KITARA &middot; Panel moderasi admin.</p>
-            </div>
-        </footer>
+            <footer class="border-t border-line">
+                <div class="mx-auto w-full max-w-5xl px-4 py-4 md:px-8">
+                    <p class="text-sm text-ink-muted">KITARA &middot; Panel moderasi admin.</p>
+                </div>
+            </footer>
+        </div>
     </body>
 </html>

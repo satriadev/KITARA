@@ -23,7 +23,7 @@
         @if ($required) required @endif
         @if ($hintId || $error) aria-describedby="{{ collect([$hintId, $error ? $errorId : null])->filter()->implode(' ') }}" @endif
         @if ($error) aria-invalid="true" @endif
-        {{ $attributes->merge(['class' => 'block min-h-11 w-full rounded-lg border border-line-strong bg-surface px-3 py-2 text-ink placeholder:text-ink-muted disabled:bg-surface-sunken '.($type === 'password' ? 'pr-11' : '')]) }}
+        {{ $attributes->merge(['class' => 'block min-h-11 w-full rounded-lg border border-line-strong bg-surface text-ink placeholder:text-ink-muted disabled:bg-surface-sunken '.match (true) { $type === 'password' => 'px-3 py-2 pr-11', $type === 'file' => 'p-0 file:mr-3 file:min-h-11 file:cursor-pointer file:rounded-l-lg file:border-0 file:border-r file:border-line file:bg-surface-alt file:px-4 file:text-sm file:font-bold file:text-ink hover:file:bg-surface-sunken', default => 'px-3 py-2' }]) }}
     />
 
     @if ($type === 'password')
