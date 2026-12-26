@@ -20,14 +20,17 @@ function openContentReport(array $attributes = []): ContentReport
 
 it('lists only open reports in the queue, oldest first and searchable', function () {
     $oldest = openContentReport([
+        'reporter_id' => User::factory()->create(['name' => 'Rina'])->id,
         'reason' => 'Konten penipuan',
         'created_at' => now()->subDays(2),
     ]);
     $newest = openContentReport([
+        'reporter_id' => User::factory()->create(['name' => 'Budi'])->id,
         'reason' => 'Komentar kasar',
         'created_at' => now()->subDay(),
     ]);
     openContentReport([
+        'reporter_id' => User::factory()->create(['name' => 'Dewi'])->id,
         'status' => ContentReportStatus::Dismissed,
         'reason' => 'Laporan lama',
         'created_at' => now()->subDays(3),
