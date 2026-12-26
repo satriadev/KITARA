@@ -6,6 +6,9 @@
     <x-layout.head :title="$title" />
     <body {{ $attributes->merge(['class' => 'flex min-h-screen flex-col bg-surface font-sans text-ink antialiased md:flex-row']) }}>
         <x-a11y.skip-link />
+        <div class="fixed bottom-4 right-4 z-40 md:bottom-auto md:right-8 md:top-4">
+            <x-a11y.panel />
+        </div>
 
         <aside class="border-b border-line bg-surface px-4 py-4 md:sticky md:top-0 md:flex md:h-screen md:w-64 md:shrink-0 md:flex-col md:overflow-y-auto md:border-b-0 md:border-r md:px-5 md:py-6">
             <header class="flex items-center justify-between gap-3 md:flex-col md:items-center md:gap-1 md:text-center">
