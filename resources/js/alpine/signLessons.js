@@ -294,6 +294,17 @@ const PHRASES_LIST = [
     },
 ];
 
+const PHRASE_CATEGORY_LABELS = {
+    greetings: 'Salam',
+    polite: 'Ungkapan sopan',
+    common: 'Perkenalan',
+    workplace: 'Dunia kerja',
+};
+
+function phraseCategoryLabel(category) {
+    return PHRASE_CATEGORY_LABELS[category] ?? category;
+}
+
 function findLetter(alphabetList, letter) {
     return alphabetList.find((item) => item.letter === letter) ?? alphabetList[0];
 }
@@ -317,12 +328,9 @@ function expandPracticeWord(word, alphabetList) {
 Alpine.data('signLessons', () => ({
     activeTab: 'lessons',
     filterLevel: 'all',
-    filterCategory: 'all',
     selectedLetter: 'A',
-    letterSystem: 'bisindo',
     practiceWord: 'KITARA',
     phraseCategory: 'all',
-    videoSpeed: '1.0',
     alphabetList: ALPHABET_LIST,
     numbersList: NUMBERS_LIST,
     phrasesList: PHRASES_LIST,
@@ -333,6 +341,10 @@ Alpine.data('signLessons', () => ({
 
     getFilteredPhrases() {
         return filterPhrases(this.phrasesList, this.phraseCategory);
+    },
+
+    categoryLabel(category) {
+        return phraseCategoryLabel(category);
     },
 
     getPracticeLetters() {
