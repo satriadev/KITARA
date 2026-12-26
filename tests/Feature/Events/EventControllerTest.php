@@ -26,6 +26,24 @@ function eventPayload(array $overrides = []): array
     ], $overrides);
 }
 
+it('renders a grouped create event form with helpful placeholders', function () {
+    $organizer = User::factory()->general()->create();
+
+    $this->actingAs($organizer)
+        ->get(route('events.create'))
+        ->assertOk()
+        ->assertSee('Tentang acara')
+        ->assertSee('Waktu dan lokasi')
+        ->assertSee('Kebutuhan acara')
+        ->assertSee('Kontak penyelenggara')
+        ->assertSee('Bukti pendukung')
+        ->assertSee('Yang perlu disiapkan')
+        ->assertSee('placeholder="Contoh: Pelatihan bahasa isyarat untuk relawan"', false)
+        ->assertSee('placeholder="Contoh: Aula Kelurahan Kebayoran Baru"', false)
+        ->assertSee('placeholder="Contoh: 0812 3456 7890"', false)
+        ->assertSee('Kirim untuk moderasi');
+});
+
 it('lets a general user create a pending event over HTTP', function () {
     Storage::fake('verification');
     $organizer = User::factory()->general()->create();

@@ -1,25 +1,34 @@
 @props([
     'event',
 ])
-<article class="rounded-lg border border-line bg-surface p-4 shadow-sm">
-    <div class="flex flex-wrap items-start justify-between gap-2">
+<article class="flex flex-col justify-between rounded-xl border border-line bg-surface p-5 transition-colors hover:border-brand/40 hover:bg-surface-alt">
+    <div class="space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+            @if ($event->category)
+                <x-ui.badge variant="brand">{{ $event->category }}</x-ui.badge>
+            @else
+                <span class="inline-block"></span>
+            @endif
+            <span class="text-sm font-semibold text-ink-muted">{{ $event->participants_count }} peserta</span>
+        </div>
+
         <h2 class="text-lg font-bold text-ink">
-            <a href="{{ route('events.show', $event) }}" class="hover:text-brand">{{ $event->title }}</a>
+            <a href="{{ route('events.show', $event) }}" class="transition-colors hover:text-brand">{{ $event->title }}</a>
         </h2>
-        <span class="text-sm font-bold text-ink-muted">{{ $event->participants_count }} peserta</span>
+
+        <x-event.meta-line :event="$event" />
+
+        <p class="text-sm font-medium text-ink">{{ $event->organizer_name }}</p>
+
+        <x-event.need-badges :event="$event" variant="neutral" />
     </div>
 
-    <x-event.meta-line :event="$event" />
-
-    <p class="mt-2 text-ink">{{ $event->organizer_name }}</p>
-
-    <x-event.need-badges :event="$event" />
-
-    <p class="mt-3">
+    <div class="mt-4 border-t border-line/60 pt-3">
         <x-ui.button
             :href="route('events.show', $event)"
             :aria-label="'Lihat detail acara: '.$event->title"
             variant="secondary"
+            class="w-full justify-center"
         >Lihat Detail</x-ui.button>
-    </p>
+    </div>
 </article>

@@ -6,19 +6,22 @@
     'buttonLabel',
     'variant' => 'primary',
     'required' => false,
+    'rows' => 3,
 ])
-<form method="post" action="{{ $action }}" class="space-y-2">
+<form method="post" action="{{ $action }}" class="flex h-full flex-col gap-3">
     @csrf
 
     <x-form.field name="note" :id="$fieldId" :label="$label">
         <x-ui.textarea
             name="note"
             :id="$fieldId"
-            rows="3"
+            :rows="$rows"
             maxlength="1000"
-            @required($required)
+            :required="$required"
         />
     </x-form.field>
 
-    <x-ui.button type="submit" :variant="$variant" :aria-label="$buttonLabel">{{ $button }}</x-ui.button>
+    <div class="mt-auto">
+        <x-ui.button type="submit" :variant="$variant" :aria-label="$buttonLabel">{{ $button }}</x-ui.button>
+    </div>
 </form>

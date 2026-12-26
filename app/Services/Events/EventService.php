@@ -87,13 +87,26 @@ class EventService
      *
      * @return LengthAwarePaginator<int, Event>
      */
-    public function publiclyListed(): LengthAwarePaginator
+    public function publiclyListed(?string $search = null): LengthAwarePaginator
     {
+        $keyword = trim($search ?? '');
+
         return Event::query()
             ->where('status', EventStatus::Approved->value)
+            ->when($keyword !== '', fn ($query) => $query->where(function ($query) use ($keyword): void {
+                $pattern = "%{$keyword}%";
+                $query->where('title', 'like', $pattern)
+                    ->orWhere('category', 'like', $pattern)
+                    ->orWhere('description', 'like', $pattern)
+                    ->orWhere('location', 'like', $pattern)
+                    ->orWhere('city', 'like', $pattern)
+                    ->orWhere('organizer_name', 'like', $pattern);
+            }))
             ->withCount('participants')
             ->orderBy('starts_at')
-            ->paginate(12);
+            ->orderBy('id')
+            ->paginate(12)
+            ->withQueryString();
     }
 
     /**
@@ -113,6 +126,7 @@ class EventService
             'joined' => $event->participants()->whereKey($viewer->id)->exists(),
             'canJoin' => $viewer->can('join', $event),
             'isOrganizer' => $isOrganizer,
+            'coordinates' => $event->coordinates(),
         ];
     }
 
