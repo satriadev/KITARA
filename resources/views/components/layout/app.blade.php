@@ -68,20 +68,7 @@
             {{ $slot }}
         </main>
 
-        <footer data-surface="brand" class="bg-neutral-900 text-white">
-            <div class="mx-auto flex w-full max-w-6xl flex-col gap-2 px-4 py-8">
-                <div class="flex items-center gap-2">
-                    <x-brand.logo variant="white" alt="" class="h-8 w-auto" />
-                    <span class="text-lg font-bold">KITARA</span>
-                </div>
-                <p class="text-sm text-neutral-200">
-                    Platform kerja inklusif untuk penyandang disabilitas.
-                </p>
-                <p class="text-sm text-neutral-200">
-                    &copy; {{ now()->year }} KITARA. KITARA tidak memproses dana.
-                </p>
-            </div>
-        </footer>
+        <x-layout.footer />
         @stack('scripts')
     </body>
 </html>
