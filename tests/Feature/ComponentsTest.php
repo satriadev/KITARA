@@ -165,6 +165,12 @@ it('renders the admin layout with labelled admin navigation', function () {
         ->toContain('<main id="main-content"');
 });
 
+it('renders an icon for each admin navigation link', function () {
+    $html = Blade::render('<x-layout.admin-nav-links />');
+
+    expect(substr_count($html, '<svg'))->toBe(5);
+});
+
 it('renders layout landmarks, language, skip link, and title', function () {
     $this->withoutVite();
 

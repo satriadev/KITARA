@@ -201,8 +201,14 @@ it('shows required and optional skill groups plus accommodations on the create f
         ->assertSee('Wajib — Administrasi')
         ->assertSee('Pelengkap — Administrasi')
         ->assertSee('Microsoft Excel')
-        ->assertSee('Akomodasi yang Disediakan')
-        ->assertSee('Akses Kursi Roda');
+        ->assertSee('Akomodasi yang disediakan')
+        ->assertSee('Akses Kursi Roda')
+        ->assertSee('placeholder="Contoh: Staf administrasi"', false)
+        ->assertSee('placeholder="Jelaskan tugas, kualifikasi, dan cara kerja sehari-hari"', false)
+        ->assertSee('placeholder="Contoh: Bandung, Jawa Barat"', false)
+        ->assertSee('Pilih tipe kerja')
+        ->assertSee('placeholder="Contoh: Rp4.500.000–Rp5.500.000 per bulan"', false)
+        ->assertSee('Pilih tanggal melalui kalender.');
 });
 
 it('stores required and optional skills submitted from the employer form', function () {
