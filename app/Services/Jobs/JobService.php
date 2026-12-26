@@ -12,7 +12,6 @@ use App\Models\Accommodation;
 use App\Models\Job;
 use App\Models\User;
 use App\Services\Profile\SkillChecklistService;
-use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\DB;
 use InvalidArgumentException;
 
@@ -63,18 +62,6 @@ class JobService
     public function close(Job $job): void
     {
         $job->update(['status' => JobStatus::Closed]);
-    }
-
-    /**
-     * @return LengthAwarePaginator<int, Job>
-     */
-    public function forEmployer(User $employer): LengthAwarePaginator
-    {
-        return Job::query()
-            ->where('employer_id', $employer->id)
-            ->with(['skills', 'accommodations'])
-            ->latest()
-            ->paginate(10);
     }
 
     /**

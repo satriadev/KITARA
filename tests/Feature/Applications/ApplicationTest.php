@@ -207,3 +207,113 @@ it('validates application status enum over HTTP', function () {
 
     expect($application->refresh()->status)->toBe(ApplicationStatus::Submitted);
 });
+
+it('summarizes and filters the applicant history by status', function () {
+    $applicant = User::factory()->applicant()->create();
+    $other = User::factory()->applicant()->create();
+    $employer = User::factory()->employer()->create();
+    $interviewJob = Job::factory()->approved()->create([
+        'employer_id' => $employer->id,
+        'title' => 'Operator Gudang',
+    ]);
+    $submittedJob = Job::factory()->approved()->create([
+        'employer_id' => $employer->id,
+        'title' => 'Staf Administrasi',
+    ]);
+
+    Application::factory()->create([
+        'job_id' => $interviewJob->id,
+        'user_id' => $applicant->id,
+        'status' => ApplicationStatus::Interview,
+    ]);
+    Application::factory()->create([
+        'job_id' => $submittedJob->id,
+        'user_id' => $applicant->id,
+        'status' => ApplicationStatus::Submitted,
+    ]);
+    Application::factory()->create([
+        'job_id' => $submittedJob->id,
+        'user_id' => $other->id,
+        'status' => ApplicationStatus::Accepted,
+    ]);
+
+    $summary = app(ApplicationService::class)->summaryForApplicant($applicant);
+
+    expect($summary->total)->toBe(2)
+        ->and($summary->inProgress())->toBe(1)
+        ->and($summary->countFor(ApplicationStatus::Interview))->toBe(1)
+        ->and($summary->countFor(ApplicationStatus::Rejected))->toBe(0);
+
+    $this->actingAs($applicant)
+        ->get(route('applications.index'))
+        ->assertOk()
+        ->assertSee('Total lamaran')
+        ->assertSee('Dalam proses')
+        ->assertSee('Operator Gudang')
+        ->assertSee('Staf Administrasi');
+
+    $this->actingAs($applicant)
+        ->get(route('applications.index', ['status' => 'interview']))
+        ->assertOk()
+        ->assertSee('Operator Gudang')
+        ->assertDontSee('Staf Administrasi')
+        ->assertSee('?status=interview', false);
+});
+
+it('shows job details, timeline, message, and rejection notice on application cards', function () {
+    $applicant = User::factory()->applicant()->create();
+    $employer = User::factory()->employer()->create(['name' => 'PT Sinar Inklusif']);
+    $job = Job::factory()->approved()->create([
+        'employer_id' => $employer->id,
+        'title' => 'Staf Administrasi',
+        'location' => 'Jakarta Selatan',
+        'work_type' => 'hybrid',
+        'salary_note' => 'Rp4.500.000 - Rp5.500.000',
+        'deadline_at' => '2026-12-25',
+    ]);
+    Application::factory()->create([
+        'job_id' => $job->id,
+        'user_id' => $applicant->id,
+        'status' => ApplicationStatus::Reviewed,
+        'message' => 'Saya siap bergabung.',
+    ]);
+    Application::factory()->create([
+        'job_id' => Job::factory()->approved()->create([
+            'employer_id' => $employer->id,
+            'title' => 'Desainer Grafis Junior',
+        ])->id,
+        'user_id' => $applicant->id,
+        'status' => ApplicationStatus::Rejected,
+    ]);
+
+    $this->actingAs($applicant)
+        ->get(route('applications.index'))
+        ->assertOk()
+        ->assertSee('PT Sinar Inklusif')
+        ->assertSee('Jakarta Selatan')
+        ->assertSee('Hybrid')
+        ->assertSee('Rp4.500.000 - Rp5.500.000')
+        ->assertSee('25 Des 2026')
+        ->assertSee('Saya siap bergabung.')
+        ->assertSee('Tahapan seleksi lamaran')
+        ->assertSee('aria-current="step"', false)
+        ->assertSee('Lamaran tidak dilanjutkan')
+        ->assertSee('Pesan lamaran Anda');
+});
+
+it('offers a reset link when a status filter has no results', function () {
+    $applicant = User::factory()->applicant()->create();
+    $employer = User::factory()->employer()->create();
+    $job = Job::factory()->approved()->create(['employer_id' => $employer->id]);
+    Application::factory()->create([
+        'job_id' => $job->id,
+        'user_id' => $applicant->id,
+        'status' => ApplicationStatus::Submitted,
+    ]);
+
+    $this->actingAs($applicant)
+        ->get(route('applications.index', ['status' => 'accepted']))
+        ->assertOk()
+        ->assertSee('Belum ada lamaran berstatus ini')
+        ->assertSee('Lihat semua lamaran');
+});

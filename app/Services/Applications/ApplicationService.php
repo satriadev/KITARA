@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Services\Applications;
 
+use App\Data\Applications\ApplicationSummary;
 use App\Data\Applications\ScoredApplication;
 use App\Data\Matching\SkillRequirement;
 use App\Enums\ApplicationStatus;
@@ -48,13 +49,38 @@ class ApplicationService
     /**
      * @return LengthAwarePaginator<int, Application>
      */
-    public function forApplicant(User $applicant): LengthAwarePaginator
+    public function forApplicant(User $applicant, ?ApplicationStatus $status = null): LengthAwarePaginator
     {
-        return Application::query()
+        $query = Application::query()
             ->where('user_id', $applicant->id)
             ->with(['job.employer'])
-            ->latest()
-            ->paginate(self::PER_PAGE);
+            ->latest();
+
+        if ($status !== null) {
+            $query->where('status', $status->value);
+        }
+
+        return $query->paginate(self::PER_PAGE)->withQueryString();
+    }
+
+    public function summaryForApplicant(User $applicant): ApplicationSummary
+    {
+        $counts = Application::query()
+            ->where('user_id', $applicant->id)
+            ->selectRaw('status, COUNT(*) as total')
+            ->groupBy('status')
+            ->pluck('total', 'status');
+
+        $countsByStatus = [];
+
+        foreach (ApplicationStatus::cases() as $status) {
+            $countsByStatus[$status->value] = (int) ($counts[$status->value] ?? 0);
+        }
+
+        return new ApplicationSummary(
+            total: array_sum($countsByStatus),
+            countsByStatus: $countsByStatus,
+        );
     }
 
     public function findForApplicant(User $applicant, Job $job): ?Application

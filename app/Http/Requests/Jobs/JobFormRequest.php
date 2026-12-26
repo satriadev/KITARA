@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace App\Http\Requests\Jobs;
 
+use App\Data\Jobs\JobData;
+use App\Data\Jobs\JobDetailsData;
+use App\Data\Jobs\JobTermsData;
 use App\Enums\WorkType;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
@@ -87,6 +90,28 @@ abstract class JobFormRequest extends FormRequest
                 );
             }
         });
+    }
+
+    public function toJobData(): JobData
+    {
+        /** @var array<string, mixed> $validated */
+        $validated = $this->validated();
+
+        return new JobData(
+            details: new JobDetailsData(
+                title: $validated['title'],
+                description: $validated['description'],
+                location: $validated['location'],
+                workType: WorkType::from($validated['work_type']),
+            ),
+            terms: new JobTermsData(
+                salaryNote: $validated['salary_note'] ?? null,
+                deadlineAt: $validated['deadline_at'] ?? null,
+                requiredSkillIds: $this->idList('required_skill_ids'),
+                optionalSkillIds: $this->idList('optional_skill_ids'),
+                accommodationIds: $this->idList('accommodation_ids'),
+            ),
+        );
     }
 
     /**

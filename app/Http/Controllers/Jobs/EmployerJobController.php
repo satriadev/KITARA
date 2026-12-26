@@ -4,14 +4,12 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers\Jobs;
 
-use App\Data\Jobs\JobData;
-use App\Data\Jobs\JobDetailsData;
-use App\Data\Jobs\JobTermsData;
-use App\Enums\WorkType;
+use App\Enums\JobStatus;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Jobs\StoreJobRequest;
 use App\Http\Requests\Jobs\UpdateJobRequest;
 use App\Models\Job;
+use App\Services\Jobs\EmployerJobDashboardService;
 use App\Services\Jobs\JobService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -19,13 +17,17 @@ use Illuminate\View\View;
 
 class EmployerJobController extends Controller
 {
-    public function index(Request $request, JobService $jobs): View
+    public function index(Request $request, EmployerJobDashboardService $dashboard): View
     {
         $user = $request->user();
         abort_if($user === null, 401);
+        $status = $this->statusFilter($request);
 
         return view('employer.jobs.index')
-            ->with('jobs', $jobs->forEmployer($user));
+            ->with('jobs', $dashboard->forEmployer($user, $status))
+            ->with('summary', $dashboard->summaryForEmployer($user))
+            ->with('activeStatus', $status)
+            ->with('statuses', JobStatus::cases());
     }
 
     public function create(JobService $jobs): View
@@ -35,7 +37,7 @@ class EmployerJobController extends Controller
 
     public function store(StoreJobRequest $request, JobService $jobs): RedirectResponse
     {
-        $jobs->create($request->user(), $this->toJobData($request->validated()));
+        $jobs->create($request->user(), $request->toJobData());
 
         return redirect()->route('employer.jobs.index')
             ->with('success', 'Lowongan berhasil dibuat dan menunggu moderasi.');
@@ -50,7 +52,7 @@ class EmployerJobController extends Controller
 
     public function update(UpdateJobRequest $request, JobService $jobs, Job $job): RedirectResponse
     {
-        $jobs->update($job, $this->toJobData($request->validated()));
+        $jobs->update($job, $request->toJobData());
 
         return redirect()->route('employer.jobs.index')
             ->with('success', 'Lowongan berhasil diperbarui dan menunggu moderasi ulang.');
@@ -66,50 +68,17 @@ class EmployerJobController extends Controller
             ->with('success', 'Lowongan berhasil ditutup.');
     }
 
+    private function statusFilter(Request $request): ?JobStatus
+    {
+        $status = $request->query('status');
+
+        return is_string($status) ? JobStatus::tryFrom($status) : null;
+    }
+
     private function formView(?Job $job, JobService $jobs): View
     {
         return view('employer.jobs.form')
             ->with('job', $job)
             ->with($jobs->formOptions($job));
-    }
-
-    /**
-     * @param  array<string, mixed>  $validated
-     */
-    private function toJobData(array $validated): JobData
-    {
-        return new JobData(
-            details: new JobDetailsData(
-                title: $validated['title'],
-                description: $validated['description'],
-                location: $validated['location'],
-                workType: WorkType::from($validated['work_type']),
-            ),
-            terms: new JobTermsData(
-                salaryNote: $validated['salary_note'] ?? null,
-                deadlineAt: $validated['deadline_at'] ?? null,
-                requiredSkillIds: $this->idList($validated, 'required_skill_ids'),
-                optionalSkillIds: $this->idList($validated, 'optional_skill_ids'),
-                accommodationIds: $this->idList($validated, 'accommodation_ids'),
-            ),
-        );
-    }
-
-    /**
-     * @param  array<string, mixed>  $validated
-     * @return list<int>
-     */
-    private function idList(array $validated, string $key): array
-    {
-        $values = $validated[$key] ?? [];
-
-        if (! is_array($values)) {
-            return [];
-        }
-
-        return array_values(array_unique(array_map(
-            static fn (mixed $id): int => (int) $id,
-            $values,
-        )));
     }
 }
