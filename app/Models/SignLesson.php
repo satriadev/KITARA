@@ -55,10 +55,10 @@ class SignLesson extends Model
     public function getEstimatedDurationAttribute(): string
     {
         return match ($this->level) {
-            1 => '10-15 Menit',
-            2 => '15-20 Menit',
-            3 => '20-25 Menit',
-            default => '15 Menit',
+            1 => '10–15 menit',
+            2 => '15–20 menit',
+            3 => '20–25 menit',
+            default => '15 menit',
         };
     }
 

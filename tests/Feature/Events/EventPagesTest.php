@@ -26,6 +26,91 @@ it('lists only approved events for logged-in users', function () {
     expect($approved->title)->toBe('Acara Pelatihan Tuli');
 });
 
+it('searches approved events by title and location', function () {
+    $titleMatch = Event::factory()->approved()->create([
+        'title' => 'Festival Inklusif Bandung',
+        'category' => 'Karier',
+        'description' => 'Festival pencarian kerja.',
+        'location' => 'Gedung Merdeka',
+        'city' => 'Surabaya',
+        'organizer_name' => 'Forum Kerja',
+    ]);
+    $locationMatch = Event::factory()->approved()->create([
+        'title' => 'Lokakarya Aksesibilitas',
+        'category' => 'Teknologi',
+        'description' => 'Lokakarya pembaca layar.',
+        'location' => 'Gedung Bandung Kreatif',
+        'city' => 'Surabaya',
+        'organizer_name' => 'Komunitas Digital',
+    ]);
+    $pendingMatch = Event::factory()->create([
+        'title' => 'Acara Bandung Menunggu',
+        'category' => 'Karier',
+        'description' => 'Acara yang belum disetujui.',
+        'location' => 'Gedung Merdeka',
+        'city' => 'Surabaya',
+        'organizer_name' => 'Forum Kerja',
+    ]);
+    $unmatched = Event::factory()->approved()->create([
+        'title' => 'Pameran Seni Surabaya',
+        'category' => 'Seni',
+        'description' => 'Pameran seni rupa.',
+        'location' => 'Galeri Surabaya',
+        'city' => 'Surabaya',
+        'organizer_name' => 'Sanggar Seni',
+    ]);
+    $applicant = User::factory()->applicant()->create();
+
+    $this->actingAs($applicant)
+        ->get(route('events.index', ['search' => 'Bandung']))
+        ->assertOk()
+        ->assertSee($titleMatch->title)
+        ->assertSee($locationMatch->title)
+        ->assertSee('name="search"', false)
+        ->assertSee('value="Bandung"', false)
+        ->assertSee('Hapus pencarian')
+        ->assertDontSee($pendingMatch->title)
+        ->assertDontSee($unmatched->title);
+});
+
+it('shows an empty state when no event matches the search', function () {
+    $applicant = User::factory()->applicant()->create();
+
+    $this->actingAs($applicant)
+        ->get(route('events.index', ['search' => 'Tidak ada']))
+        ->assertOk()
+        ->assertSee('Tidak ada acara yang cocok')
+        ->assertSee('Coba kata kunci lain atau hapus pencarian.')
+        ->assertSee('value="Tidak ada"', false);
+});
+
+it('keeps the event search when moving to another results page', function () {
+    Event::factory()->approved()->count(13)->create([
+        'title' => 'Kegiatan Bandung',
+        'category' => 'Komunitas',
+        'description' => 'Kegiatan komunitas inklusif.',
+        'location' => 'Gedung Merdeka',
+        'city' => 'Surabaya',
+        'organizer_name' => 'Forum Kerja',
+    ]);
+    $applicant = User::factory()->applicant()->create();
+
+    $this->actingAs($applicant)
+        ->get(route('events.index', ['search' => 'Bandung']))
+        ->assertOk()
+        ->assertSee('search=Bandung', false)
+        ->assertSee('page=2', false);
+});
+
+it('rejects an event search longer than 255 characters', function () {
+    $applicant = User::factory()->applicant()->create();
+
+    $this->from(route('events.index'))
+        ->actingAs($applicant)
+        ->get(route('events.index', ['search' => str_repeat('x', 256)]))
+        ->assertSessionHasErrors(['search' => 'Kata kunci pencarian maksimal 255 karakter.']);
+});
+
 it('shows approved event detail with WhatsApp button and join action', function () {
     $event = Event::factory()->approved()->create([
         'whatsapp_number' => '+62 812-3456-7890',
