@@ -4,6 +4,7 @@ import './alpine/autoFocus';
 import './alpine/charCount';
 import './alpine/dropdown';
 import './alpine/eventMap';
+import './alpine/flashMessage';
 import './alpine/interviewPractice';
 import './alpine/modal';
 import './alpine/moderationAction';

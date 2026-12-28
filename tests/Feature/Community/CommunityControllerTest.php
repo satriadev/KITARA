@@ -138,6 +138,24 @@ it('stores a report against a post and against a comment', function () {
     expect(ContentReport::query()->count())->toBe(2);
 });
 
+it('forbids reporting own post or comment', function () {
+    $author = User::factory()->general()->create();
+    $post = Post::factory()->for($author)->create();
+    $comment = Comment::factory()->for($post)->for($author)->create();
+
+    $this->actingAs($author)
+        ->from('/community')
+        ->post(route('community.posts.reports.store', $post), ['reason' => 'Konten spam'])
+        ->assertForbidden();
+
+    $this->actingAs($author)
+        ->from('/community')
+        ->post(route('community.comments.reports.store', $comment), ['reason' => 'Komentar kasar'])
+        ->assertForbidden();
+
+    expect(ContentReport::query()->count())->toBe(0);
+});
+
 it('requires a reason when reporting over HTTP', function () {
     $reporter = User::factory()->general()->create();
     $post = Post::factory()->create();

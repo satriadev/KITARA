@@ -18,4 +18,9 @@ class PostPolicy
     {
         return $post->user_id === $user->id;
     }
+
+    public function report(User $user, Post $post): bool
+    {
+        return $post->user_id !== $user->id;
+    }
 }

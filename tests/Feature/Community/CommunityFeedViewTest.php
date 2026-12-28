@@ -27,6 +27,18 @@ it('shows the community feed with posts, comments, and forms', function () {
         ->assertSee(route('community.posts.reports.store', $post), false);
 });
 
+it('hides the report action on own content', function () {
+    $author = User::factory()->general()->create();
+    $post = Post::factory()->for($author)->create();
+    $comment = Comment::factory()->for($post)->for($author)->create();
+
+    $this->actingAs($author)
+        ->get(route('community.index'))
+        ->assertOk()
+        ->assertDontSee(route('community.posts.reports.store', $post), false)
+        ->assertDontSee(route('community.comments.reports.store', $comment), false);
+});
+
 it('keeps the community sidebars neatly pinned and scrollable on desktop', function () {
     $viewer = User::factory()->general()->create();
 

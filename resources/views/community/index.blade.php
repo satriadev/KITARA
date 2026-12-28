@@ -6,19 +6,7 @@
             </div>
 
             <section aria-labelledby="community-heading" class="min-w-0 space-y-5 lg:col-span-6 sm:space-y-6">
-                <header class="overflow-hidden rounded-lg border border-line border-t-4 border-t-accent bg-brand p-5 text-on-brand shadow-sm sm:p-6">
-                    <div class="flex items-start gap-4">
-                        <span class="inline-flex size-11 shrink-0 items-center justify-center rounded-lg bg-brand-hover sm:size-12" aria-hidden="true">
-                            <x-heroicon-o-users class="size-6" />
-                        </span>
-                        <div class="min-w-0">
-                            <h1 id="community-heading" class="text-2xl font-bold text-on-brand sm:text-3xl">Komunitas KITARA</h1>
-                            <p class="mt-1.5 max-w-2xl text-brand-soft">
-                                Ruang aman untuk berbagi cerita, berdiskusi, dan saling mendukung bersama seluruh anggota KITARA.
-                            </p>
-                        </div>
-                    </div>
-                </header>
+                <h1 id="community-heading" class="sr-only">Komunitas KITARA</h1>
 
                 <x-ui.card class="border-t-4 border-t-brand">
                     <form method="post" action="{{ route('community.posts.store') }}" class="space-y-4">
