@@ -2,12 +2,21 @@
     'id',
     'action',
     'triggerLabel',
+    'iconOnly' => false,
 ])
 <x-ui.modal :id="'report-'.$id" title="Laporkan konten">
     <x-slot:trigger>
-        <x-ui.button type="button" variant="ghost" :aria-label="$triggerLabel">
-            <x-heroicon-o-flag class="size-5" aria-hidden="true" />
-            Laporkan
+        <x-ui.button
+            type="button"
+            variant="danger-ghost"
+            size="sm"
+            :icon-only="$iconOnly"
+            :aria-label="$triggerLabel"
+        >
+            <x-heroicon-o-flag class="size-4" aria-hidden="true" />
+            @unless ($iconOnly)
+                Laporkan
+            @endunless
         </x-ui.button>
     </x-slot:trigger>
 

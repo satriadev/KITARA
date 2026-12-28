@@ -1,22 +1,6 @@
 <x-layout.app title="Pelatihan">
     <div class="space-y-6 sm:space-y-8">
-        <header class="overflow-hidden rounded-xl border border-line border-t-4 border-t-accent bg-brand p-6 text-on-brand shadow-sm sm:p-8">
-            <div class="flex items-start gap-4">
-                <span class="inline-flex size-12 shrink-0 items-center justify-center rounded-xl bg-brand-hover text-accent sm:size-14" aria-hidden="true">
-                    <x-heroicon-o-academic-cap class="size-7 sm:size-8" />
-                </span>
-                <div class="min-w-0">
-                    <div class="flex items-center gap-2">
-                        <h1 id="trainings-heading" class="text-2xl font-bold text-on-brand sm:text-3xl">Pelatihan</h1>
-                        <span class="rounded-full bg-brand-hover px-2.5 py-0.5 text-xs font-bold text-brand-soft">Inklusif</span>
-                    </div>
-                    <p class="mt-2 max-w-2xl text-sm leading-relaxed text-brand-soft sm:text-base">
-                        Modul langkah demi langkah untuk menutup kesenjangan keahlian Anda.
-                        Tandai setiap langkah yang sudah selesai untuk mencatat progres Anda.
-                    </p>
-                </div>
-            </div>
-        </header>
+        <h1 class="sr-only">Pelatihan</h1>
 
         <div class="flex items-center gap-3 rounded-lg border border-info-line bg-info-surface p-4 text-info-ink">
             <x-heroicon-o-light-bulb class="size-6 shrink-0 text-brand" aria-hidden="true" />

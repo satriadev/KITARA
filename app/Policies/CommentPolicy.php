@@ -18,4 +18,9 @@ class CommentPolicy
     {
         return $comment->user_id === $user->id;
     }
+
+    public function report(User $user, Comment $comment): bool
+    {
+        return $comment->user_id !== $user->id;
+    }
 }

@@ -71,6 +71,7 @@ class CommunityController extends Controller
     ): RedirectResponse {
         $user = $request->user();
         abort_if($user === null, 401);
+        abort_unless($user->can('report', $post), 403);
 
         $reports->report($user, $post, $request->reason());
 
@@ -84,6 +85,7 @@ class CommunityController extends Controller
     ): RedirectResponse {
         $user = $request->user();
         abort_if($user === null, 401);
+        abort_unless($user->can('report', $comment), 403);
 
         $reports->report($user, $comment, $request->reason());
 

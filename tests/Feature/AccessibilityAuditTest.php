@@ -122,8 +122,11 @@ it('keeps sign lesson pages navigable with labelled quiz groups', function () {
 
 it('labels community actions so repeated controls stay distinguishable', function () {
     $applicant = User::factory()->applicant()->create();
+    $other = User::factory()->general()->create();
     $post = Post::factory()->create(['user_id' => $applicant, 'body' => 'Halo Komunitas']);
     Comment::factory()->create(['post_id' => $post->id, 'user_id' => $applicant]);
+    $otherPost = Post::factory()->create(['user_id' => $other, 'body' => 'Halo juga']);
+    Comment::factory()->create(['post_id' => $otherPost->id, 'user_id' => $other]);
 
     $this->actingAs($applicant);
     $response = $this->get(route('community.index'));
@@ -131,10 +134,10 @@ it('labels community actions so repeated controls stay distinguishable', functio
     $response->assertOk()
         ->assertSee('<label for="new-post-body"', false)
         ->assertSee('<label for="comment-body-'.$post->id.'"', false)
-        ->assertSee('<label for="reason-post-'.$post->id.'"', false)
+        ->assertSee('<label for="reason-post-'.$otherPost->id.'"', false)
         ->assertSee('aria-label="Hapus postingan oleh '.$applicant->name.'"', false)
-        ->assertSee('aria-label="Laporkan postingan oleh '.$applicant->name.'"', false)
-        ->assertSee('aria-label="Laporkan komentar oleh '.$applicant->name.'"', false);
+        ->assertSee('aria-label="Laporkan postingan oleh '.$other->name.'"', false)
+        ->assertSee('aria-label="Laporkan komentar oleh '.$other->name.'"', false);
 });
 
 it('announces new-tab contact links and labels event detail links', function () {

@@ -21,7 +21,7 @@
         <x-ui.button
             :href="route('sign-lessons.show', $lesson)"
             :aria-label="'Buka materi: '.$lesson->title"
-            variant="secondary"
+            variant="primary"
             class="shrink-0"
         >Buka materi</x-ui.button>
     </div>

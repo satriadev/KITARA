@@ -18,33 +18,37 @@
                 </div>
             </div>
 
-            @can('delete', $post)
-                <form method="post" action="{{ route('community.posts.destroy', $post) }}">
-                    @csrf
-                    @method('delete')
-                    <x-ui.button
-                        type="submit"
-                        variant="danger"
-                        :aria-label="'Hapus postingan oleh '.$post->user->name"
-                    >
-                        <x-heroicon-o-trash class="size-5" aria-hidden="true" />
-                        Hapus postingan
-                    </x-ui.button>
-                </form>
-            @endcan
+            @canany(['delete', 'report'], $post)
+                <div class="flex flex-wrap items-center gap-2">
+                    @can('delete', $post)
+                        <form method="post" action="{{ route('community.posts.destroy', $post) }}">
+                            @csrf
+                            @method('delete')
+                            <x-ui.button
+                                type="submit"
+                                variant="danger"
+                                icon-only
+                                :aria-label="'Hapus postingan oleh '.$post->user->name"
+                            >
+                                <x-heroicon-o-trash class="size-5" aria-hidden="true" />
+                            </x-ui.button>
+                        </form>
+                    @endcan
+
+                    @can('report', $post)
+                        <x-community.report-button
+                            :id="'post-'.$post->id"
+                            :action="route('community.posts.reports.store', $post)"
+                            :trigger-label="'Laporkan postingan oleh '.$post->user->name"
+                        />
+                    @endcan
+                </div>
+            @endcanany
         </header>
 
         <p class="break-words leading-relaxed text-ink">{!! nl2br(e($post->body)) !!}</p>
 
-        <div class="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-line bg-surface-alt p-2">
-            <x-a11y.speak-button :text="$post->body" />
-
-            <x-community.report-button
-                :id="'post-'.$post->id"
-                :action="route('community.posts.reports.store', $post)"
-                :trigger-label="'Laporkan postingan oleh '.$post->user->name"
-            />
-        </div>
+        <x-a11y.speak-button :text="$post->body" />
 
         <section aria-labelledby="comments-{{ $post->id }}" class="space-y-3 border-t border-line pt-3" x-data="postComments">
             <div class="flex flex-wrap items-center justify-between gap-2">

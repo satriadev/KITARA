@@ -42,6 +42,21 @@ it('rejects an empty report reason', function () {
     app(ReportService::class)->report($reporter, $post, '   ');
 })->throws(InvalidArgumentException::class, 'Alasan laporan tidak boleh kosong.');
 
+it('rejects reporting own post or comment', function () {
+    $author = User::factory()->create();
+    $post = Post::factory()->for($author)->create();
+    $comment = Comment::factory()->for($post)->for($author)->create();
+
+    app(ReportService::class)->report($author, $post, 'Alasan apa pun');
+})->throws(InvalidArgumentException::class, 'Anda tidak dapat melaporkan konten sendiri.');
+
+it('rejects reporting own comment', function () {
+    $author = User::factory()->create();
+    $comment = Comment::factory()->for($author)->create();
+
+    app(ReportService::class)->report($author, $comment, 'Alasan apa pun');
+})->throws(InvalidArgumentException::class, 'Anda tidak dapat melaporkan konten sendiri.');
+
 it('rejects a report against unsupported content', function () {
     $reporter = User::factory()->create();
     $other = User::factory()->create();

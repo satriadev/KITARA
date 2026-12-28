@@ -20,6 +20,7 @@ class ReportService
     public function report(User $reporter, Model $reportable, string $reason): ContentReport
     {
         $this->ensureReportable($reportable);
+        $this->ensureNotOwnContent($reporter, $reportable);
 
         return ContentReport::query()->create([
             'reporter_id' => $reporter->id,
@@ -54,6 +55,15 @@ class ReportService
     {
         if (! $reportable instanceof Post && ! $reportable instanceof Comment) {
             throw new InvalidArgumentException('Konten ini tidak dapat dilaporkan.');
+        }
+    }
+
+    private function ensureNotOwnContent(User $reporter, Model $reportable): void
+    {
+        if ($reportable instanceof Post || $reportable instanceof Comment) {
+            if ($reportable->user_id === $reporter->id) {
+                throw new InvalidArgumentException('Anda tidak dapat melaporkan konten sendiri.');
+            }
         }
     }
 

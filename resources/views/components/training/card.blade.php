@@ -47,7 +47,11 @@
         </div>
 
         <progress
-            class="h-2.5 w-full overflow-hidden rounded-full bg-neutral-200 accent-brand [&::-moz-progress-bar]:bg-brand [&::-webkit-progress-bar]:rounded-full [&::-webkit-progress-bar]:bg-neutral-200 [&::-webkit-progress-value]:rounded-full [&::-webkit-progress-value]:bg-brand"
+            @class([
+                'h-2.5 w-full overflow-hidden rounded-full bg-neutral-200 [&::-webkit-progress-bar]:rounded-full [&::-webkit-progress-bar]:bg-neutral-200 [&::-webkit-progress-value]:rounded-full',
+                '[&::-moz-progress-bar]:bg-success-600 [&::-webkit-progress-value]:bg-success-600 accent-success-600' => count($training->progress->first()?->completed_steps ?? []) > 0,
+                '[&::-moz-progress-bar]:bg-brand [&::-webkit-progress-value]:bg-brand accent-brand' => count($training->progress->first()?->completed_steps ?? []) === 0,
+            ])
             value="{{ count($training->progress->first()?->completed_steps ?? []) }}"
             max="{{ count($training->steps) }}"
             aria-label="Progres modul {{ $training->title }}"
