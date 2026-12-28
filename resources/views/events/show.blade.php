@@ -224,6 +224,7 @@
                                 x-data="eventMap"
                                 data-lat="{{ $coordinates['lat'] ?? '' }}"
                                 data-lng="{{ $coordinates['lng'] ?? '' }}"
+                                data-tile-url="{{ config('maps.osm_tile_url') }}"
                                 data-title="{{ $event->title }}"
                                 data-venue="{{ $event->location ?? $event->city }}"
                                 class="h-80 sm:h-96 w-full rounded-xl border border-line shadow-inner overflow-hidden z-0 bg-neutral-100 dark:bg-neutral-800"
