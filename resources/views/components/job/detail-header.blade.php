@@ -22,23 +22,23 @@
     </div>
 
     <ul class="flex flex-wrap gap-2 text-sm" aria-label="Informasi ringkas lowongan">
-        <li class="inline-flex items-center gap-1.5 rounded-lg border border-line bg-surface-alt px-3 py-1.5 text-ink">
-            <x-heroicon-o-map-pin class="size-4 shrink-0 text-ink-muted" aria-hidden="true" />
+        <li class="inline-flex items-center gap-2 rounded-lg bg-brand px-3 py-2 text-on-brand">
+            <x-heroicon-o-map-pin class="size-4 shrink-0" aria-hidden="true" />
             <span>{{ $job->location }}</span>
         </li>
-        <li class="inline-flex items-center gap-1.5 rounded-lg border border-line bg-surface-alt px-3 py-1.5 text-ink">
-            <x-heroicon-o-briefcase class="size-4 shrink-0 text-ink-muted" aria-hidden="true" />
+        <li class="inline-flex items-center gap-2 rounded-lg bg-brand px-3 py-2 text-on-brand">
+            <x-heroicon-o-briefcase class="size-4 shrink-0" aria-hidden="true" />
             <span>{{ $job->work_type->label() }}</span>
         </li>
         @if ($job->salary_note)
-            <li class="inline-flex items-center gap-1.5 rounded-lg border border-line bg-surface-alt px-3 py-1.5 text-ink">
-                <x-heroicon-o-banknotes class="size-4 shrink-0 text-ink-muted" aria-hidden="true" />
+            <li class="inline-flex items-center gap-2 rounded-lg bg-brand px-3 py-2 text-on-brand">
+                <x-heroicon-o-banknotes class="size-4 shrink-0" aria-hidden="true" />
                 <span>{{ $job->salary_note }}</span>
             </li>
         @endif
         @if ($job->deadline_at)
-            <li class="inline-flex items-center gap-1.5 rounded-lg border border-line bg-surface-alt px-3 py-1.5 text-ink">
-                <x-heroicon-o-calendar-days class="size-4 shrink-0 text-ink-muted" aria-hidden="true" />
+            <li class="inline-flex items-center gap-2 rounded-lg bg-brand px-3 py-2 text-on-brand">
+                <x-heroicon-o-calendar-days class="size-4 shrink-0" aria-hidden="true" />
                 <span>Tenggat: {{ $job->deadline_at->translatedFormat('d M Y') }}</span>
             </li>
         @endif

@@ -24,18 +24,13 @@
             class="flex flex-col gap-3 sm:flex-row sm:items-end"
         >
             <div class="min-w-0 flex-1">
-                <x-form.field
+                <label for="search" class="sr-only">Cari acara</label>
+                <x-ui.input
                     name="search"
-                    label="Cari acara"
-                    hint="Cari berdasarkan judul, kategori, deskripsi, lokasi, kota, atau penyelenggara."
-                >
-                    <x-ui.input
-                        name="search"
-                        type="search"
-                        placeholder="Masukkan kata kunci"
-                        :value="$search"
-                    />
-                </x-form.field>
+                    type="search"
+                    placeholder="Cari berdasarkan judul, kategori, deskripsi, lokasi, kota, atau penyelenggara"
+                    :value="$search"
+                />
             </div>
             <div class="flex gap-2">
                 <x-ui.button type="submit" variant="primary" class="flex-1 justify-center sm:flex-none">
