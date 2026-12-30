@@ -50,7 +50,7 @@
                         'border-line-strong bg-surface text-ink hover:bg-brand-soft': textSize !== 'xl',
                     }"
                     class="min-h-11 flex-1 rounded-lg border px-2 font-bold"
-                >Terbesar</button>
+                >Sangat besar</button>
             </div>
         </div>
 

@@ -88,14 +88,16 @@ it('renders an error summary linking to the faulty control', function () {
 });
 
 it('renders modal dialog and speak button hooks', function () {
-    $modal = Blade::render('<x-ui.modal id="demo" title="Judul">Isi</x-ui.modal>');
+    $modal = Blade::render('<x-ui.modal id="demo" title="Judul" size="lg" full-height>Isi</x-ui.modal>');
     $speak = Blade::render('<x-a11y.speak-button text="Halo dunia" />');
 
     expect($modal)
         ->toContain('<dialog')
         ->toContain('m-auto')
+        ->toContain('max-w-2xl')
         ->toContain('max-h-[calc(100dvh-2rem)]')
         ->toContain('aria-labelledby="demo-title"')
+        ->toContain('class="h-full"')
         ->and($speak)
         ->toContain('data-speak-text="Halo dunia"')
         ->toContain('Bacakan');

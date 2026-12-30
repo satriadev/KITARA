@@ -37,12 +37,13 @@ function initMap(element) {
     const leaflet = window.L;
     const lat = Number(element.dataset.lat);
     const lng = Number(element.dataset.lng);
+    const tileUrl = element.dataset.tileUrl ?? '';
 
-    if (!leaflet || Number.isNaN(lat) || Number.isNaN(lng)) return;
+    if (!leaflet || !tileUrl || Number.isNaN(lat) || Number.isNaN(lng)) return;
 
     const map = leaflet.map(element, { scrollWheelZoom: false }).setView([lat, lng], 15);
     leaflet
-        .tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        .tileLayer(tileUrl, {
             maxZoom: 19,
             attribution:
                 '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> contributors',

@@ -45,7 +45,7 @@ Perbarui status setiap selesai (command `/done T-xx`). Gunakan `/next-task S` at
 | T-10 | `RegisterRequest`, `RegistrationService`, controller registrasi (pilihan peran, disability_type) | S | T-06 | DONE |
 | T-11 | `OtpService` (hash, 5 menit, 5 percobaan, throttle kirim ulang) + `OtpMail` + unit test | S | T-10 | DONE |
 | T-12 | Halaman auth: registrasi, login, verifikasi OTP, kirim ulang; galat aksesibel | P | T-08, T-10 | DONE |
-| T-12b | **(Wajib)** Beranda tamu: hero + tagline + tombol Daftar/Masuk, "Cara kerja" 3 langkah, sorotan fitur, ajakan per peran. `HomeController` hanya mengembalikan view, tanpa query | P | T-08b, T-12 | DONE |
+| T-12b | **(Wajib)** Beranda tamu: hero + pratinjau kecocokan, masalah, cara kerja 3 langkah, fitur, kontrol aksesibilitas, peran, kepercayaan, ajakan akhir. `HomeController` hanya mengembalikan view, tanpa query (redesain sesuai `docs/redesign-welcome/`) | P | T-08b, T-12 | DONE |
 | T-12c | **(Wajib)** Halaman statis: Tentang KITARA, Kebijakan Privasi (mengacu UU 27/2022), Syarat & Ketentuan. Tambahkan checkbox persetujuan pada registrasi (aturan `accepted` di `RegisterRequest`) yang menautkan ke halaman itu | P (+S validasi) | T-12 | DONE |
 | T-12d | **(Disarankan)** Halaman galat 403, 404, 419, 429, 500 berbahasa Indonesia, aksesibel, dengan tautan kembali (`resources/views/errors/`) | P | T-07b | DONE |
 | T-13 | Login/logout, middleware `EnsureOtpVerified` dan `EnsureRole`, rate limit login, tes feature | S | T-11 | DONE |

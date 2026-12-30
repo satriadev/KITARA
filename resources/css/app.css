@@ -130,6 +130,7 @@
   --brand-soft: var(--color-primary-50);
 
   --accent: var(--color-yellow-400);
+  --accent-hover: var(--color-yellow-300);
   --on-accent: var(--color-neutral-900);
 
   --danger: var(--color-danger-700);
@@ -172,6 +173,7 @@
   --color-brand-soft: var(--brand-soft);
   --color-on-brand: var(--on-brand);
   --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
   --color-on-accent: var(--on-accent);
   --color-danger: var(--danger);
   --color-danger-hover: var(--danger-hover);
