@@ -34,19 +34,54 @@ class EventService
 
     public function update(Event $event, EventData $data, ?UploadedFile $evidenceFile = null): Event
     {
-        if ($event->status !== EventStatus::RevisionRequested) {
-            throw new InvalidArgumentException('Hanya acara yang diminta direvisi yang dapat dikirim ulang.');
-        }
+        $this->ensureEditable($event);
 
-        // Resubmitting sends the event back to moderation (status
-        // pending) so the public listing only shows reviewed changes.
         $event->fill([
             ...$this->attributes($data),
             'evidence_path' => $this->updatedEvidencePath($event, $data, $evidenceFile),
-            'status' => EventStatus::Pending,
+            'status' => $this->updatedStatus($event, $data),
         ])->save();
 
         return $event;
+    }
+
+    private function ensureEditable(Event $event): void
+    {
+        if (! in_array($event->status, [
+            EventStatus::Pending,
+            EventStatus::Approved,
+            EventStatus::RevisionRequested,
+        ], true)) {
+            throw new InvalidArgumentException('Acara berstatus ini tidak dapat diubah.');
+        }
+    }
+
+    /**
+     * Editing an approved event keeps it approved unless a critical field
+     * changes; those changes require moderation again (rule 3.8).
+     */
+    private function updatedStatus(Event $event, EventData $data): EventStatus
+    {
+        if ($event->status !== EventStatus::Approved) {
+            return EventStatus::Pending;
+        }
+
+        return $this->changesCriticalFields($event, $data)
+            ? EventStatus::Pending
+            : EventStatus::Approved;
+    }
+
+    private function changesCriticalFields(Event $event, EventData $data): bool
+    {
+        if (! $event->starts_at->equalTo($data->details->startsAt)) {
+            return true;
+        }
+
+        if ($event->location !== $data->details->location) {
+            return true;
+        }
+
+        return $event->whatsapp_number !== $data->contact->whatsappNumber;
     }
 
     public function join(User $user, Event $event): void
@@ -113,7 +148,7 @@ class EventService
      * Data for the event detail page. The participant list is only
      * loaded for the organizer, matching EventPolicy::viewParticipants.
      *
-     * @return array{event: Event, participants: Collection<int, User>, joined: bool, canJoin: bool, isOrganizer: bool}
+     * @return array{event: Event, participants: Collection<int, array{name: string}>, joined: bool, canJoin: bool, isOrganizer: bool, coordinates: array{lat: float, lng: float}|null}
      */
     public function detailFor(User $viewer, Event $event): array
     {
@@ -122,12 +157,26 @@ class EventService
 
         return [
             'event' => $event,
-            'participants' => $isOrganizer ? $event->participants()->get() : new Collection,
+            'participants' => $isOrganizer ? $this->participantNames($event) : new Collection,
             'joined' => $event->participants()->whereKey($viewer->id)->exists(),
             'canJoin' => $viewer->can('join', $event),
             'isOrganizer' => $isOrganizer,
             'coordinates' => $event->coordinates(),
         ];
+    }
+
+    /**
+     * Only display names are exposed to the organizer (rule 3.4).
+     *
+     * @return Collection<int, array{name: string}>
+     */
+    private function participantNames(Event $event): Collection
+    {
+        return $event->participants()
+            ->orderBy('users.name')
+            ->get(['users.id', 'users.name'])
+            ->map(fn (User $participant): array => ['name' => $participant->name])
+            ->values();
     }
 
     /**

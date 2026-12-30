@@ -20,9 +20,9 @@
                 </nav>
 
                 <div class="flex shrink-0 items-center gap-2">
-                    @if (in_array(auth()->user()?->role->value, ['general', 'employer', 'admin'], true))
+                    @auth
                         <x-layout.account-menu class="hidden md:block" />
-                    @endif
+                    @endauth
 
                     <x-a11y.panel />
 
@@ -36,10 +36,6 @@
                             Masuk
                         </a>
                     @endguest
-
-                    @if (auth()->user()?->role->value === 'applicant')
-                        <x-layout.logout-button class="hidden md:block" />
-                    @endif
 
                     <button
                         type="button"

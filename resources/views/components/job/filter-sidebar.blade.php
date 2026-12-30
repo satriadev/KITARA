@@ -4,6 +4,7 @@
     'workTypes',
     'skillOptions',
     'accommodationOptions',
+    'isApplicant' => true,
 ])
 <aside
     aria-label="Filter lowongan"
@@ -31,6 +32,7 @@
                 :work-types="$workTypes"
                 :skill-options="$skillOptions"
                 :accommodation-options="$accommodationOptions"
+                :is-applicant="$isApplicant"
                 id-prefix="sidebar"
             />
 

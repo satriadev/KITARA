@@ -25,6 +25,28 @@ class JobRecommendationService
     ) {}
 
     /**
+     * Approved, unexpired jobs for any viewer. Applicants receive scored
+     * results; other roles receive the latest jobs without match data.
+     *
+     * @return LengthAwarePaginator<int, ScoredJob>
+     */
+    public function forUser(User $user, JobFilter $filter, int $page = 1): LengthAwarePaginator
+    {
+        if ($user->role->value === 'applicant') {
+            return $this->forApplicant($user, $filter, $page);
+        }
+
+        $jobs = $this->query->approved($filter)
+            ->reorder()
+            ->orderByDesc('created_at')
+            ->orderByDesc('id')
+            ->get()
+            ->map(fn (Job $job): ScoredJob => new ScoredJob(job: $job, match: null));
+
+        return $this->paginate($jobs, $page);
+    }
+
+    /**
      * Approved, unexpired jobs scored for the applicant, best match first.
      *
      * @return LengthAwarePaginator<int, ScoredJob>
@@ -37,18 +59,24 @@ class JobRecommendationService
             ->get()
             ->map(fn (Job $job): ScoredJob => $this->scoreJobWithSkills($job, $applicantSkillIds))
             ->when($filter->matchScope === MatchScope::Matched, fn ($jobs) => $jobs->filter(
-                fn (ScoredJob $scored): bool => $scored->match->percentage > 0,
+                fn (ScoredJob $scored): bool => $scored->match !== null && $scored->match->percentage > 0,
             ))
             ->sortByDesc(fn (ScoredJob $scored) => $scored->job->created_at)
-            ->sortByDesc(fn (ScoredJob $scored): int => $scored->match->percentage)
+            ->sortByDesc(fn (ScoredJob $scored): int => $scored->match->percentage ?? 0)
             ->values();
 
         return $this->paginate($scored, $page);
     }
 
-    public function scoreJob(Job $job, User $applicant): ScoredJob
+    public function scoreJob(Job $job, User $viewer): ScoredJob
     {
-        return $this->scoreJobWithSkills($job, $this->applicantSkillIds($applicant));
+        if ($viewer->role->value !== 'applicant') {
+            $job->loadMissing(['skills', 'accommodations', 'employer']);
+
+            return new ScoredJob(job: $job, match: null);
+        }
+
+        return $this->scoreJobWithSkills($job, $this->applicantSkillIds($viewer));
     }
 
     /**

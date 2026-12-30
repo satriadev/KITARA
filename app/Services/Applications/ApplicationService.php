@@ -99,12 +99,10 @@ class ApplicationService
     public function forJob(Job $job): Collection
     {
         $requirements = $this->requirementsOf($job);
+        $applications = $this->applicationsForJob($job);
+        $this->attachContactDetails($applications);
 
-        return Application::query()
-            ->where('job_id', $job->id)
-            ->with(['user.skills'])
-            ->oldest()
-            ->get()
+        return $applications
             ->map(function (Application $application) use ($requirements): ScoredApplication {
                 $skillIds = $application->user->skills->modelKeys();
 
@@ -115,6 +113,60 @@ class ApplicationService
             })
             ->sortByDesc(fn (ScoredApplication $scored): int => $scored->match->percentage)
             ->values();
+    }
+
+    /**
+     * Applications for a job with only the applicant fields the employer may see.
+     *
+     * @return Collection<int, Application>
+     */
+    private function applicationsForJob(Job $job): Collection
+    {
+        return Application::query()
+            ->where('job_id', $job->id)
+            ->with([
+                'user' => fn ($query) => $query->select('id', 'name'),
+                'user.skills',
+            ])
+            ->oldest()
+            ->get();
+    }
+
+    /**
+     * Contact details are only loaded once the employer moves the application
+     * to interview or accepted (rule 3.4).
+     *
+     * @param  Collection<int, Application>  $applications
+     */
+    private function attachContactDetails(Collection $applications): void
+    {
+        $contactIds = $applications
+            ->filter(fn (Application $application): bool => in_array(
+                $application->status,
+                [ApplicationStatus::Interview, ApplicationStatus::Accepted],
+                true,
+            ))
+            ->pluck('user_id')
+            ->unique();
+
+        if ($contactIds->isEmpty()) {
+            return;
+        }
+
+        $contacts = User::query()
+            ->whereIn('id', $contactIds)
+            ->get(['id', 'email', 'phone'])
+            ->keyBy('id');
+
+        foreach ($applications as $application) {
+            $contact = $contacts->get($application->user_id);
+            $user = $application->user;
+
+            if ($contact !== null && $user !== null) {
+                $user->setAttribute('email', $contact->getAttribute('email'));
+                $user->setAttribute('phone', $contact->getAttribute('phone'));
+            }
+        }
     }
 
     private function ensureCanApply(User $applicant, Job $job): void

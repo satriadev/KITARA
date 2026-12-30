@@ -6,6 +6,7 @@ namespace App\Http\Controllers\Jobs;
 
 use App\Data\Jobs\JobFilter;
 use App\Enums\MatchScope;
+use App\Enums\Role;
 use App\Enums\WorkType;
 use App\Http\Controllers\Controller;
 use App\Models\Job;
@@ -22,13 +23,15 @@ class JobController extends Controller
         $user = $request->user();
         abort_if($user === null, 401);
 
-        $filter = $this->filterFrom($request);
+        $isApplicant = $user->role === Role::Applicant;
+        $filter = $this->filterFrom($request, $isApplicant);
         $page = (int) $request->query('page', '1');
 
         return view('jobs.index')
-            ->with('scoredJobs', $recommendations->forApplicant($user, $filter, $page))
+            ->with('scoredJobs', $recommendations->forUser($user, $filter, $page))
             ->with('filter', $filter)
-            ->with('hasChecklist', $user->skills()->exists())
+            ->with('isApplicant', $isApplicant)
+            ->with('hasChecklist', $isApplicant && $user->skills()->exists())
             ->with('workTypes', WorkType::options())
             ->with('skillOptions', $jobs->skillOptions())
             ->with('accommodationOptions', $jobs->accommodationOptions());
@@ -42,16 +45,19 @@ class JobController extends Controller
     ): View {
         $user = $request->user();
         abort_if($user === null, 401);
-        abort_unless($user->can('view', $job), 403);
 
         $scoredJob = $recommendations->scoreJob($job, $user);
+        $trainingSuggestions = $scoredJob->match === null
+            ? collect()
+            : $suggestions->forMissingSkills($scoredJob->match->missingSkillIds);
 
         return view('jobs.show')
             ->with('scoredJob', $scoredJob)
-            ->with('trainingSuggestions', $suggestions->forMissingSkills($scoredJob->match->missingSkillIds));
+            ->with('isApplicant', $user->role === Role::Applicant)
+            ->with('trainingSuggestions', $trainingSuggestions);
     }
 
-    private function filterFrom(Request $request): JobFilter
+    private function filterFrom(Request $request, bool $isApplicant): JobFilter
     {
         $workType = $request->query('work_type');
 
@@ -60,7 +66,7 @@ class JobController extends Controller
             workType: is_string($workType) ? WorkType::tryFrom($workType) : null,
             accommodationIds: $this->queryIds($request, 'accommodations'),
             skillIds: $this->queryIds($request, 'skills'),
-            matchScope: $request->query('only_matched', '1') === '1'
+            matchScope: $isApplicant && $request->query('only_matched', '1') === '1'
                 ? MatchScope::Matched
                 : MatchScope::All,
         );

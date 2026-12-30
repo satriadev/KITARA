@@ -3,6 +3,7 @@
     'workTypes',
     'skillOptions',
     'accommodationOptions',
+    'isApplicant' => true,
     'idPrefix' => 'job-filter',
 ])
 <div class="space-y-4">
@@ -24,20 +25,22 @@
         />
     </x-form.field>
 
-    <div>
-        <input type="hidden" name="only_matched" value="0">
-        <label for="{{ $idPrefix }}-only-matched" class="flex min-h-11 cursor-pointer items-center gap-2 text-ink">
-            <input
-                id="{{ $idPrefix }}-only-matched"
-                type="checkbox"
-                name="only_matched"
-                value="1"
-                class="size-5 shrink-0 accent-brand"
-                @checked($filter->matchScope->value === 'matched')
-            />
-            <span>Hanya yang cocok</span>
-        </label>
-    </div>
+    @if ($isApplicant)
+        <div>
+            <input type="hidden" name="only_matched" value="0">
+            <label for="{{ $idPrefix }}-only-matched" class="flex min-h-11 cursor-pointer items-center gap-2 text-ink">
+                <input
+                    id="{{ $idPrefix }}-only-matched"
+                    type="checkbox"
+                    name="only_matched"
+                    value="1"
+                    class="size-5 shrink-0 accent-brand"
+                    @checked($filter->matchScope->value === 'matched')
+                />
+                <span>Hanya yang cocok</span>
+            </label>
+        </div>
+    @endif
 
     <x-ui.checkbox-group
         name="accommodations"

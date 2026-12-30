@@ -71,7 +71,7 @@ Perbarui status setiap selesai (command `/done T-xx`). Gunakan `/next-task S` at
 | T-23b | **(Disarankan)** *Empty state*: pelamar belum mengisi checklist → ajak ke profil; hasil filter kosong → saran ubah filter | P | T-23 | DONE |
 | T-24 | `ApplicationService` (apply, updateStatus, riwayat) + tes | S | T-22 | DONE |
 | T-25 | View lamaran: riwayat pelamar, daftar pelamar employer terurut kecocokan | P | T-24 | DONE |
-| T-25b | **(Wajib)** Tes otorisasi: dataset Pest peran (tamu, applicant, general, employer, admin) × rute utama, memastikan 200/302/403 sesuai matriks di `docs/ARCHITECTURE.md` §6 | S | T-25 | DONE |
+| T-25b | **(Digantikan oleh A-05)** Tes otorisasi lama (model ketat peran); digantikan suite Model Otorisasi Campuran di `tests/Feature/Authorization/` | S | T-25 | DONE |
 
 ## Hari 4 (Kam 10 Des): F3 Pelatihan + F6 Aksesibilitas
 
@@ -148,5 +148,19 @@ Perbarui status setiap selesai (command `/done T-xx`). Gunakan `/next-task S` at
 3. F5 Komunitas: B-05 (dengan rate limit pelaporan sejak awal) → B-06.
 4. F5 Acara: B-08 (disk privat `verification`) → B-09 → B-11 **bersama B-11b** (rute bukti aman, tidak dipisahkan) → B-09b/B-10b → B-10.
 5. Penutup: B-12/B-13 → B-14 → B-15 → B-18 → B-16 (code freeze 4 Jan). B-17 hanya bila B-15 selesai.
+
+---
+
+## Model Otorisasi Campuran (A-01 s.d. A-07)
+
+| ID | Tugas | Pemilik | Bergantung | Status |
+|---|---|---|---|---|
+| A-01 | Audit rute dan tulis `docs/authz/ROUTE-ACCESS.md` (Langkah 1) | S | - | DONE |
+| A-02 | Policy dan Gate sesuai bagian 6; hapus middleware peran dari rute baca | S | A-01 | DONE |
+| A-03 | Pembatasan di query (scope kepemilikan) dan penyesuaian service untuk non-pelamar | S | A-02 | DONE |
+| A-04 | Antarmuka per peran: navigasi, `@can`, pesan penjelas, `match = null` | P | A-02 | DONE |
+| A-05 | Tes otorisasi (bagian 8), ganti T-25b | S | A-02, A-03 | DONE |
+| A-06 | Penyelarasan dokumen (bagian 9) | S+P | A-05 | DONE |
+| A-07 | Regresi: `composer check`, `npm run lint`, `npm run build`, `php artisan test`, uji manual tiap peran | S+P | A-06 | DONE* |
 
 ---

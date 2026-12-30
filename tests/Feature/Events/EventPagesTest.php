@@ -147,7 +147,7 @@ it('hides the WhatsApp button when the organizer did not consent', function () {
         ->assertDontSee('wa.me/6281234567890');
 });
 
-it('forbids applicants from viewing pending events but allows the organizer and admin', function () {
+it('hides pending events from non-organizers with not found but allows organizer and admin', function () {
     $organizer = User::factory()->general()->create();
     $event = Event::factory()->create(['organizer_id' => $organizer->id]);
     $applicant = User::factory()->applicant()->create();
@@ -155,7 +155,7 @@ it('forbids applicants from viewing pending events but allows the organizer and 
 
     $this->actingAs($applicant)
         ->get(route('events.show', $event))
-        ->assertForbidden();
+        ->assertNotFound();
 
     $this->actingAs($organizer)
         ->get(route('events.show', $event))

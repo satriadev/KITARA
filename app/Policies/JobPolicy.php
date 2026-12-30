@@ -8,13 +8,30 @@ use App\Enums\JobStatus;
 use App\Enums\Role;
 use App\Models\Job;
 use App\Models\User;
+use Illuminate\Auth\Access\Response;
 
 class JobPolicy
 {
-    public function view(User $user, Job $job): bool
+    public function viewAny(User $user): bool
     {
-        return $job->employer_id === $user->id
-            || $job->status === JobStatus::Approved;
+        return true;
+    }
+
+    public function view(User $user, Job $job): bool|Response
+    {
+        if ($job->employer_id === $user->id || $user->role === Role::Admin) {
+            return true;
+        }
+
+        if ($job->status !== JobStatus::Approved) {
+            return Response::denyAsNotFound();
+        }
+
+        if ($job->deadline_at !== null && $job->deadline_at->isPast()) {
+            return Response::denyAsNotFound();
+        }
+
+        return true;
     }
 
     public function create(User $user): bool
@@ -22,15 +39,31 @@ class JobPolicy
         return $user->role === Role::Employer;
     }
 
-    public function update(User $user, Job $job): bool
+    public function update(User $user, Job $job): bool|Response
     {
-        return $job->employer_id === $user->id
-            && $job->status !== JobStatus::Closed;
+        if ($job->employer_id !== $user->id) {
+            return Response::denyAsNotFound();
+        }
+
+        return $user->role === Role::Employer && $job->status !== JobStatus::Closed;
     }
 
-    public function delete(User $user, Job $job): bool
+    public function close(User $user, Job $job): bool|Response
     {
-        return $job->employer_id === $user->id;
+        if ($job->employer_id !== $user->id) {
+            return Response::denyAsNotFound();
+        }
+
+        return $user->role === Role::Employer && $job->status !== JobStatus::Closed;
+    }
+
+    public function delete(User $user, Job $job): bool|Response
+    {
+        if ($job->employer_id !== $user->id) {
+            return Response::denyAsNotFound();
+        }
+
+        return $user->role === Role::Employer;
     }
 
     public function moderate(User $user, Job $job): bool
@@ -39,9 +72,12 @@ class JobPolicy
             && $job->status === JobStatus::Pending;
     }
 
-    public function viewApplications(User $user, Job $job): bool
+    public function viewApplicants(User $user, Job $job): bool|Response
     {
-        return $user->role === Role::Employer
-            && $job->employer_id === $user->id;
+        if ($job->employer_id !== $user->id) {
+            return Response::denyAsNotFound();
+        }
+
+        return $user->role === Role::Employer;
     }
 }

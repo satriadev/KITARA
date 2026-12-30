@@ -109,8 +109,7 @@ it('submits and finds an application over HTTP', function () {
 
     $this->actingAs($applicant)
         ->post(route('jobs.apply', $job), [])
-        ->assertRedirect()
-        ->assertSessionHas('error');
+        ->assertForbidden();
 
     expect(Application::query()->count())->toBe(1);
 });
@@ -150,10 +149,11 @@ it('orders applicants by match percentage and allows the owner employer to updat
         ->assertOk()
         ->assertSee('Pelamar Tinggi')
         ->assertSee('Pelamar Rendah')
-        ->assertSee('pelamar-tinggi@contoh.id')
-        ->assertSee('081234567890')
-        ->assertSee('pelamar-rendah@contoh.id')
-        ->assertSee('089876543210')
+        ->assertDontSee('pelamar-tinggi@contoh.id')
+        ->assertDontSee('081234567890')
+        ->assertDontSee('pelamar-rendah@contoh.id')
+        ->assertDontSee('089876543210')
+        ->assertSee('Kontak pelamar ditampilkan setelah status diubah menjadi Wawancara atau Diterima.')
         ->assertSee('Komunikasi Tulis')
         ->assertSee('Belum mengisi keahlian.');
 
@@ -165,9 +165,17 @@ it('orders applicants by match percentage and allows the owner employer to updat
         ->assertSessionHasNoErrors();
 
     expect($high->refresh()->status)->toBe(ApplicationStatus::Interview);
+
+    $this->actingAs($employer)
+        ->get(route('employer.jobs.applications', $job))
+        ->assertOk()
+        ->assertSee('pelamar-tinggi@contoh.id')
+        ->assertSee('081234567890')
+        ->assertDontSee('pelamar-rendah@contoh.id')
+        ->assertDontSee('089876543210');
 });
 
-it('forbids another employer and non-employer from applicant management', function () {
+it('hides applicant management on other employers jobs with not found', function () {
     $owner = User::factory()->employer()->create();
     $intruder = User::factory()->employer()->create();
     $applicant = User::factory()->applicant()->create();
@@ -179,15 +187,15 @@ it('forbids another employer and non-employer from applicant management', functi
 
     $this->actingAs($intruder)
         ->get(route('employer.jobs.applications', $job))
-        ->assertForbidden();
+        ->assertNotFound();
 
     $this->actingAs($intruder)
         ->put(route('employer.jobs.applications.status', $application), ['status' => 'reviewed'])
-        ->assertForbidden();
+        ->assertNotFound();
 
     $this->actingAs($applicant)
         ->get(route('employer.jobs.applications', $job))
-        ->assertForbidden();
+        ->assertNotFound();
 
     expect($application->refresh()->status)->toBe(ApplicationStatus::Submitted);
 });

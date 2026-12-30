@@ -105,11 +105,55 @@ it('resubmits a revision-requested event back to pending with new data', functio
         ->and($updated->title)->toBe('Pelatihan Bahasa Isyarat');
 });
 
-it('rejects resubmitting an event that was not requested for revision', function () {
-    $event = Event::factory()->approved()->create();
+it('keeps an approved event approved when non-critical fields change', function () {
+    $startsAt = now()->addDays(14)->startOfMinute();
+    $event = Event::factory()->approved()->create([
+        'starts_at' => $startsAt,
+        'location' => 'Jakarta Selatan',
+        'whatsapp_number' => '6281234567890',
+    ]);
+    $data = new EventData(
+        details: new EventDetailsData(
+            title: 'Judul Diperbarui',
+            description: 'Deskripsi diperbarui.',
+            startsAt: $startsAt->format('Y-m-d H:i:s'),
+            location: 'Jakarta Selatan',
+            isOnline: false,
+        ),
+        needs: new EventNeedsData(types: ['volunteer'], notes: '', fundPlan: null),
+        contact: new EventContactData(
+            organizerName: 'Komunitas Peduli Tuli',
+            city: 'Jakarta',
+            whatsappNumber: '6281234567890',
+            contactConsent: true,
+        ),
+        evidence: new EventEvidenceData(type: EvidenceType::SocialLink, url: 'https://example.com/komunitas'),
+    );
+
+    $updated = app(EventService::class)->update($event, $data);
+
+    expect($updated->status)->toBe(EventStatus::Approved)
+        ->and($updated->title)->toBe('Judul Diperbarui');
+});
+
+it('returns an approved event to pending when a critical field changes', function () {
+    $event = Event::factory()->approved()->create([
+        'starts_at' => now()->addDays(14)->startOfMinute(),
+        'location' => 'Bandung',
+        'whatsapp_number' => '6281234567890',
+    ]);
+
+    $updated = app(EventService::class)->update($event, sampleEventData());
+
+    expect($updated->status)->toBe(EventStatus::Pending);
+});
+
+it('rejects updating a rejected or finished event', function (EventStatus $status) {
+    $event = Event::factory()->create(['status' => $status]);
 
     app(EventService::class)->update($event, sampleEventData());
-})->throws(InvalidArgumentException::class, 'Hanya acara yang diminta direvisi yang dapat dikirim ulang.');
+})->with([EventStatus::Rejected, EventStatus::Finished])
+    ->throws(InvalidArgumentException::class, 'Acara berstatus ini tidak dapat diubah.');
 
 it('replaces the evidence file and deletes the previous one on resubmit', function () {
     Storage::fake('verification');

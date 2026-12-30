@@ -32,15 +32,15 @@
                         @endguest
                         @auth
                             <li><x-layout.footer-link :href="route('profile.edit')" :active="request()->routeIs('profile.edit')">Profil</x-layout.footer-link></li>
-                            @if (auth()->user()?->role->value === 'applicant')
+                            @can('viewAny', App\Models\Application::class)
                                 <li><x-layout.footer-link :href="route('applications.index')" :active="request()->routeIs('applications.*')">Lamaran Saya</x-layout.footer-link></li>
-                            @endif
-                            @if (auth()->user()?->role->value === 'employer')
+                            @endcan
+                            @can('create', App\Models\Job::class)
                                 <li><x-layout.footer-link :href="route('employer.jobs.index')" :active="request()->routeIs('employer.jobs.*')">Lowongan Saya</x-layout.footer-link></li>
-                            @endif
-                            @if (auth()->user()?->role->value === 'admin')
+                            @endcan
+                            @can('access-admin')
                                 <li><x-layout.footer-link :href="route('admin.dashboard')" :active="request()->routeIs('admin.*')">Panel Admin</x-layout.footer-link></li>
-                            @endif
+                            @endcan
                         @endauth
                     </ul>
                 </nav>

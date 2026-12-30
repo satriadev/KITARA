@@ -44,13 +44,13 @@ it('renders Indonesian dates on the job detail', function () {
     $employer = User::factory()->employer()->create();
     $job = Job::factory()->approved()->create([
         'employer_id' => $employer->id,
-        'deadline_at' => '2026-12-25',
+        'deadline_at' => '2027-12-25',
     ]);
 
     $this->actingAs($applicant)
         ->get(route('jobs.show', $job))
         ->assertOk()
-        ->assertSee('25 Des 2026');
+        ->assertSee('25 Des 2027');
 });
 
 it('labels the login and interview practice fields', function () {

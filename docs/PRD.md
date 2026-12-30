@@ -12,12 +12,14 @@ acara inklusif yang dibuat relawan dan diverifikasi Admin.
 
 ## 2. Peran pengguna
 
-| Peran (`users.role`) | Siapa | Hak utama |
+Semua pengguna yang login dan terverifikasi OTP dapat **membaca** halaman fitur umum (lowongan terbuka, pelatihan, bahasa isyarat, komunitas, dan acara `approved`). Peran menentukan **aksi** dan **data milik** (Model Otorisasi Campuran):
+
+| Peran (`users.role`) | Siapa | Aksi utama |
 |---|---|---|
-| `applicant` | Penyandang disabilitas pencari kerja | Profil + checklist keahlian, cari/lamar lowongan, pelatihan, bahasa isyarat, Komunitas |
-| `general` | Masyarakat umum / relawan | Komunitas, buat dan ikuti acara, bahasa isyarat |
-| `employer` | Pemberi kerja (instansi/individu) | Buat lowongan, lihat pelamar, Komunitas |
-| `admin` | Pengelola platform | Moderasi lowongan, acara, laporan konten |
+| `applicant` | Penyandang disabilitas pencari kerja | Profil + checklist keahlian, rekomendasi & melamar lowongan, simpan progres pelatihan/kuis, Komunitas, ikut acara |
+| `general` | Masyarakat umum / relawan | Komunitas, buat & kelola acara sendiri, ikut acara, simpan progres pelatihan/kuis |
+| `employer` | Pemberi kerja (instansi/individu) | Buat & kelola lowongan sendiri, lihat pelamar (kontak hanya setelah `interview`/`accepted`), Komunitas, ikut acara, simpan progres pelatihan/kuis |
+| `admin` | Pengelola platform | Moderasi lowongan, acara, laporan konten; akses bukti acara; Komunitas & ikut acara; mode baca saja untuk pelatihan/kuis |
 
 `applicant` memilih `disability_type`: `physical`, `deaf`, atau `speech_impaired`.
 
@@ -47,19 +49,19 @@ acara inklusif yang dibuat relawan dan diverifikasi Admin.
 
 - **F2-A1** `employer` membuat, mengubah, dan menutup lowongan: judul, deskripsi, lokasi, tipe kerja (`onsite`/`remote`/`hybrid`), catatan gaji (opsional), tenggat (opsional), keahlian yang dibutuhkan bertipe **wajib** atau **pelengkap**, dan akomodasi yang disediakan. Status awal `pending`.
 - **F2-A2** `admin` menyetujui atau menolak lowongan dengan catatan. Hanya lowongan `approved` tampil publik. Employer melihat status dan catatan.
-- **F2-A3** Daftar lowongan untuk `applicant` terurut kecocokan menurun. Setiap kartu menampilkan: persentase kecocokan, keahlian yang cocok, keahlian yang kurang, dan label akomodasi. Paginasi 10 per halaman.
-- **F2-A4** Filter: akomodasi (boleh lebih dari satu), tipe kerja, kata kunci. Dapat dioperasikan dengan keyboard. Pilihan "Hanya yang cocok" (default aktif) menyembunyikan lowongan berkecocokan 0%.
-- **F2-A5** Rumus kecocokan: bobot wajib = 3, pelengkap = 1 (dari `config/matching.php`). `persen = round(bobot cocok / total bobot dibutuhkan x 100)`. Lowongan tanpa persyaratan keahlian = 100%. Contoh: Excel (wajib), komunikasi tulis (wajib), desain dasar (pelengkap); pelamar punya Excel dan desain -> (3+1)/(3+3+1) = **57%**.
+- **F2-A3** Daftar lowongan untuk `applicant` terurut kecocokan menurun; setiap kartu menampilkan persentase kecocokan, keahlian cocok/kurang, dan label akomodasi. Untuk peran non-pelamar (`general`, `employer`, `admin`), daftar lowongan diurutkan terbaru tanpa data kecocokan dan detail menampilkan pesan "Hanya akun pelamar yang dapat melamar." Paginasi 10 per halaman.
+- **F2-A4** Filter: akomodasi (boleh lebih dari satu), tipe kerja, kata kunci. Dapat dioperasikan dengan keyboard. Pilihan "Hanya yang cocok" (default aktif) hanya untuk `applicant`.
+- **F2-A5** Rumus kecocokan (khusus `applicant`): bobot wajib = 3, pelengkap = 1 (dari `config/matching.php`). `persen = round(bobot cocok / total bobot dibutuhkan x 100)`. Lowongan tanpa persyaratan keahlian = 100%. Contoh: Excel (wajib), komunikasi tulis (wajib), desain dasar (pelengkap); pelamar punya Excel dan desain -> (3+1)/(3+3+1) = **57%**.
 - **F2-A6** Pelamar melamar satu kali per lowongan dengan pesan opsional. Riwayat lamaran menampilkan status: `submitted`, `reviewed`, `interview`, `accepted`, `rejected`.
-- **F2-A7** Employer melihat pelamar per lowongannya, terurut persentase kecocokan, dan mengubah status lamaran.
+- **F2-A7** Employer melihat pelamar per lowongannya, terurut persentase kecocokan, dan mengubah status lamaran. Kontak pelamar (email & telepon) baru tampil setelah status `interview` atau `accepted`; `disability_type` dan `bio` tidak pernah ditampilkan.
 
 ## F3. Pelatihan dan Analisis Kesenjangan Keahlian (Inti)
 
-**Cerita:** Sebagai pelamar, saya tahu keahlian apa yang kurang dan modul pelatihan mana yang membantu menutupnya.
+**Cerita:** Sebagai pelamar, saya tahu keahlian apa yang kurang dan modul pelatihan mana yang membantu menutupnya. Semua pengguna terverifikasi dapat membaca modul pelatihan.
 
-- **F3-A1** Daftar modul pelatihan dengan kategori: `interview`, `answer_building`, `technical`. Setiap modul menampilkan progres milik pengguna.
-- **F3-A2** Modul berisi langkah-langkah berurutan. Menandai satu langkah selesai menyimpan progres; modul selesai setelah semua langkah selesai.
-- **F3-A3** Pada detail lowongan, keahlian yang kurang ditampilkan dengan saran modul (relasi `skill_trainings`) dan tautan ke modul.
+- **F3-A1** Daftar modul pelatihan dengan kategori: `interview`, `answer_building`, `technical`. Dapat dibaca semua peran terverifikasi; setiap modul menampilkan progres milik pengguna (admin mode baca saja).
+- **F3-A2** Modul berisi langkah-langkah berurutan. Menandai satu langkah selesai menyimpan progres bagi semua peran non-admin; modul selesai setelah semua langkah selesai.
+- **F3-A3** Pada detail lowongan (khusus `applicant`), keahlian yang kurang ditampilkan dengan saran modul (relasi `skill_trainings`) dan tautan ke modul.
 - **F3-A4** Modul "Penyusunan Jawaban Wawancara": pengguna memilih pertanyaan umum, menulis jawaban pada kolom teks, lalu menekan "Bacakan" (TTS dari F6). Jawaban tidak disimpan di server.
 
 ## F4. Pendidikan Bahasa Isyarat (Pengembangan)
@@ -69,7 +71,7 @@ acara inklusif yang dibuat relawan dan diverifikasi Admin.
 - **F4-A1** Materi berjenjang (`level` 1-3): judul, deskripsi, video, dan **transkrip teks** (wajib, untuk aksesibilitas).
 - **F4-A2** Setiap materi memiliki kuis pilihan ganda (4 opsi, satu benar, dengan penjelasan jawaban).
 - **F4-A3** Hasil kuis (skor dan jawaban) disimpan sebagai percobaan; pengguna dapat mengulang dan melihat riwayat.
-- **F4-A4** Tersedia untuk `applicant` dan `general`.
+- **F4-A4** Dapat dibaca semua pengguna login dan terverifikasi OTP; pengerjaan kuis tersedia untuk semua peran non-admin (admin mode baca saja).
 
 ## F5. Komunitas dan Acara Inklusif (Pengembangan)
 
@@ -79,7 +81,7 @@ acara inklusif yang dibuat relawan dan diverifikasi Admin.
 - **F5-A2** `general` membuat acara: judul, deskripsi, waktu, lokasi atau daring, kebutuhan (relawan/barang/dana + keterangan), rencana penggunaan dana, nama penyelenggara atau komunitas, kota, nomor WhatsApp, **persetujuan penayangan nomor**, dan bukti pendukung (salah satu): foto kartu identitas/pelajar (data sensitif disamarkan), surat pengantar, atau tautan media sosial komunitas. Status awal `pending`.
 - **F5-A3** Admin memverifikasi acara: **setujui**, **minta revisi**, atau **tolak** dengan catatan. Keputusan dicatat di `event_reviews` (admin, keputusan, catatan, waktu). Dokumen identitas dihapus dari penyimpanan privat saat keputusan `approved`/`rejected`.
 - **F5-A4** Acara `approved` tampil bagi pengguna login dan terverifikasi: detail, jumlah peserta, tombol **Hubungi penyelenggara** (tautan `wa.me` dengan pesan awal), serta peringatan bahwa KITARA tidak memproses dana.
-- **F5-A5** Pengguna dapat mendaftar atau batal mendaftar sebagai peserta acara. Penyelenggara melihat daftar peserta.
+- **F5-A5** Semua pengguna terverifikasi (selain penyelenggara acara sendiri) dapat mendaftar atau batal mendaftar sebagai peserta acara `approved`. Penyelenggara hanya melihat daftar nama tampilan peserta.
 - **F5-A6** Postingan, komentar, dan acara dapat dilaporkan (lihat F7).
 
 ## F6. Aksesibilitas (Inti)
@@ -99,7 +101,7 @@ acara inklusif yang dibuat relawan dan diverifikasi Admin.
 - **F7-A2** Antrean lowongan `pending` dengan aksi setujui/tolak + catatan.
 - **F7-A3** Antrean acara `pending` dengan aksi setujui/minta revisi/tolak + catatan; melihat bukti pendukung lewat rute yang dilindungi Policy.
 - **F7-A4** Antrean `content_reports`: tindak lanjuti (hapus konten atau turunkan acara) atau abaikan; mencatat admin dan waktu.
-- **F7-A5** Seluruh rute admin dilindungi middleware peran dan Policy.
+- **F7-A5** Seluruh rute `/admin/*` dilindungi `auth`, `otp.verified`, `can:access-admin`, dan Policy per aksi (tanpa `Gate::before`).
 
 ---
 

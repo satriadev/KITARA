@@ -26,6 +26,15 @@
     </div>
 
     <div class="mt-5 space-y-3 border-t border-line/60 pt-4">
+        @cannot('saveProgress', \App\Models\Training::class)
+            <p class="text-xs text-ink-muted">Mode baca saja &middot; {{ count($training->steps) }} langkah</p>
+            <div class="pt-1">
+                <x-ui.button :href="route('trainings.show', $training)" variant="secondary" class="w-full">
+                    <span>Baca Modul</span>
+                    <x-heroicon-o-arrow-right class="size-4" aria-hidden="true" />
+                </x-ui.button>
+            </div>
+        @else
         <div class="flex items-center justify-between text-xs font-bold sm:text-sm">
             <span class="text-ink">Progres Modul</span>
             @if (count($training->steps) > 0 && count($training->progress->first()?->completed_steps ?? []) === count($training->steps))
@@ -85,5 +94,6 @@
                 </x-ui.button>
             @endif
         </div>
+        @endcannot
     </div>
 </article>

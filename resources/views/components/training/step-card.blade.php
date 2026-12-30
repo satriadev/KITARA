@@ -41,21 +41,23 @@
             </p>
 
             <div class="flex flex-wrap items-center gap-3 pt-2">
-                @if ($isCompleted)
-                    <span class="inline-flex items-center gap-1.5 text-sm font-bold text-success-ink">
-                        <x-heroicon-s-check-circle class="size-4 text-success-icon" aria-hidden="true" />
-                        Langkah ini telah diselesaikan
-                    </span>
-                @else
-                    <form method="post" action="{{ route('trainings.steps.store', $training) }}">
-                        @csrf
-                        <input type="hidden" name="step" value="{{ $iteration }}">
-                        <x-ui.button type="submit" variant="primary">
-                            <x-heroicon-o-check class="size-4" aria-hidden="true" />
-                            <span>Tandai langkah selesai</span>
-                        </x-ui.button>
-                    </form>
-                @endif
+                @can('saveProgress', \App\Models\Training::class)
+                    @if ($isCompleted)
+                        <span class="inline-flex items-center gap-1.5 text-sm font-bold text-success-ink">
+                            <x-heroicon-s-check-circle class="size-4 text-success-icon" aria-hidden="true" />
+                            Langkah ini telah diselesaikan
+                        </span>
+                    @else
+                        <form method="post" action="{{ route('trainings.steps.store', $training) }}">
+                            @csrf
+                            <input type="hidden" name="step" value="{{ $iteration }}">
+                            <x-ui.button type="submit" variant="primary">
+                                <x-heroicon-o-check class="size-4" aria-hidden="true" />
+                                <span>Tandai langkah selesai</span>
+                            </x-ui.button>
+                        </form>
+                    @endif
+                @endcan
 
                 <x-a11y.speak-button target="step-body-{{ $iteration }}" />
             </div>

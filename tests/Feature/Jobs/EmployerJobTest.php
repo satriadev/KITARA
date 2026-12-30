@@ -143,25 +143,25 @@ it('forbids non-employer roles from employer job pages', function (Role $role) {
 
     $this->actingAs($user)->get(route('employer.jobs.index'))->assertForbidden();
     $this->actingAs($user)->post(route('employer.jobs.store'), jobDataPayload())->assertForbidden();
-    $this->actingAs($user)->put(route('employer.jobs.update', $job), jobDataPayload())->assertForbidden();
+    $this->actingAs($user)->put(route('employer.jobs.update', $job), jobDataPayload())->assertNotFound();
 })->with([Role::Applicant, Role::General, Role::Admin]);
 
-it('forbids an employer from editing another employers job', function () {
+it('hides another employers job from editing with not found', function () {
     $owner = User::factory()->employer()->create();
     $intruder = User::factory()->employer()->create();
     $job = Job::factory()->create(['employer_id' => $owner->id]);
 
     $this->actingAs($intruder)
         ->get(route('employer.jobs.edit', $job))
-        ->assertForbidden();
+        ->assertNotFound();
 
     $this->actingAs($intruder)
         ->put(route('employer.jobs.update', $job), jobDataPayload())
-        ->assertForbidden();
+        ->assertNotFound();
 
     $this->actingAs($intruder)
         ->post(route('employer.jobs.close', $job))
-        ->assertForbidden();
+        ->assertNotFound();
 
     expect($job->refresh()->status)->not->toBe(JobStatus::Closed);
 });

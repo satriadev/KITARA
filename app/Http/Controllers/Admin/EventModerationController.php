@@ -52,10 +52,10 @@ final class EventModerationController extends Controller
             ->with('success', 'Acara berhasil ditolak.');
     }
 
-    public function evidence(Request $request, Event $event): StreamedResponse
+    public function evidence(Event $event): StreamedResponse
     {
-        abort_unless($request->user()?->can('viewEvidence', $event), 403);
+        abort_if(blank($event->evidence_path), 404);
 
-        return Storage::disk('verification')->download($event->evidence_path);
+        return Storage::disk('verification')->download((string) $event->evidence_path);
     }
 }

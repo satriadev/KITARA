@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace App\Http\Requests\Jobs;
 
-use App\Enums\Role;
+use App\Models\Job;
 
 class StoreJobRequest extends JobFormRequest
 {
     public function authorize(): bool
     {
-        return $this->user()?->role === Role::Employer;
+        return $this->user()?->can('create', Job::class) === true;
     }
 }

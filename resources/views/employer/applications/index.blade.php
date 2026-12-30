@@ -1,3 +1,5 @@
+@use('App\Enums\ApplicationStatus')
+
 <x-layout.app title="Pelamar — {{ $job->title }}">
     <section aria-labelledby="applicants-heading" class="space-y-6">
         <div>
@@ -15,20 +17,26 @@
                     <x-job.match-badge :percentage="$scoredApplication->match->percentage" />
                 </div>
 
-                <dl class="mt-3 grid gap-1 text-sm sm:grid-cols-2">
-                    <div class="flex flex-wrap gap-x-2">
-                        <dt class="font-bold text-ink">Email:</dt>
-                        <dd class="break-all text-ink">
-                            <a href="mailto:{{ $scoredApplication->application->user->email }}" class="text-brand underline hover:text-brand-hover">
-                                {{ $scoredApplication->application->user->email }}
-                            </a>
-                        </dd>
-                    </div>
-                    <div class="flex flex-wrap gap-x-2">
-                        <dt class="font-bold text-ink">No. telepon:</dt>
-                        <dd class="text-ink">{{ $scoredApplication->application->user->phone ?: 'Belum diisi' }}</dd>
-                    </div>
-                </dl>
+                @if (in_array($scoredApplication->application->status, [ApplicationStatus::Interview, ApplicationStatus::Accepted], true))
+                    <dl class="mt-3 grid gap-1 text-sm sm:grid-cols-2">
+                        <div class="flex flex-wrap gap-x-2">
+                            <dt class="font-bold text-ink">Email:</dt>
+                            <dd class="break-all text-ink">
+                                <a href="mailto:{{ $scoredApplication->application->user->email }}" class="text-brand underline hover:text-brand-hover">
+                                    {{ $scoredApplication->application->user->email }}
+                                </a>
+                            </dd>
+                        </div>
+                        <div class="flex flex-wrap gap-x-2">
+                            <dt class="font-bold text-ink">No. telepon:</dt>
+                            <dd class="text-ink">{{ $scoredApplication->application->user->phone ?: 'Belum diisi' }}</dd>
+                        </div>
+                    </dl>
+                @else
+                    <p class="mt-3 text-sm text-ink-muted">
+                        Kontak pelamar ditampilkan setelah status diubah menjadi Wawancara atau Diterima.
+                    </p>
+                @endif
 
                 <div class="mt-3">
                     <p class="text-sm font-bold text-ink">Keahlian</p>

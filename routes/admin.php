@@ -8,7 +8,7 @@ use App\Http\Controllers\Admin\JobModerationController;
 use App\Http\Controllers\Admin\ReportModerationController;
 use Illuminate\Support\Facades\Route;
 
-Route::middleware(['auth', 'otp.verified', 'role:admin'])
+Route::middleware(['auth', 'otp.verified', 'can:access-admin'])
     ->prefix('admin')
     ->name('admin.')
     ->group(function (): void {
@@ -20,7 +20,9 @@ Route::middleware(['auth', 'otp.verified', 'role:admin'])
         Route::post('/events/{event}/approve', [EventModerationController::class, 'approve'])->name('events.approve');
         Route::post('/events/{event}/revision', [EventModerationController::class, 'revision'])->name('events.revision');
         Route::post('/events/{event}/reject', [EventModerationController::class, 'reject'])->name('events.reject');
-        Route::get('/events/{event}/evidence', [EventModerationController::class, 'evidence'])->name('events.evidence');
+        Route::get('/events/{event}/evidence', [EventModerationController::class, 'evidence'])
+            ->name('events.evidence')
+            ->can('viewEvidence', 'event');
         Route::get('/reports/open', [ReportModerationController::class, 'queue'])->name('reports.open');
         Route::post('/reports/{report}/uphold', [ReportModerationController::class, 'uphold'])->name('reports.uphold');
         Route::post('/reports/{report}/dismiss', [ReportModerationController::class, 'dismiss'])->name('reports.dismiss');
