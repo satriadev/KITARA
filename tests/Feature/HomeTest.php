@@ -2,22 +2,37 @@
 
 declare(strict_types=1);
 
-use App\Data\Matching\SkillRequirement;
-use App\Enums\SkillType;
-use App\Services\Matching\MatchingService;
-use Illuminate\Support\Facades\Blade;
+use App\Models\User;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
 
-it('renders the guest home with hero copy and auth links', function () {
+it('renders the guest home with hero copy, illustration, and auth links', function () {
     $this->get('/')
         ->assertOk()
-        ->assertSee('Kerja sesuai keahlian, bukan keterbatasan.')
-        ->assertSee('KITARA mempertemukan penyandang disabilitas dengan lowongan, pelatihan, dan komunitas yang setara.')
+        ->assertSee('Kerja Sesuai ')
+        ->assertSee('Keahlian,')
+        ->assertSee('Menembus Keterbatasan')
+        ->assertSee('KITARA mempertemukan penyandang disabilitas dengan lowongan, pelatihan, dan komunitas yang saling membangun menjunjung kesetaraan.')
+        ->assertSee('src="'.asset('images/view/welcome/hero.webp').'"', false)
+        ->assertSee('fetchpriority="high"', false)
         ->assertSee('href="'.route('register').'"', false)
-        ->assertSee('href="'.route('login').'"', false)
-        ->assertSee('Contoh tampilan. Data fiktif.');
+        ->assertSee('href="'.route('jobs.index').'"', false);
 });
+
+it('shows role-specific hero actions for signed-in users', function (string $role, string $routeName, string $label) {
+    $user = User::factory()->{$role}()->create();
+
+    $this->actingAs($user)
+        ->get('/')
+        ->assertOk()
+        ->assertSee('href="'.route($routeName).'"', false)
+        ->assertSee($label);
+})->with([
+    'applicant' => ['applicant', 'jobs.index', 'Cari Lowongan'],
+    'general' => ['general', 'events.create', 'Buat Acara'],
+    'employer' => ['employer', 'employer.jobs.create', 'Pasang Lowongan'],
+    'admin' => ['admin', 'admin.dashboard', 'Panel Admin'],
+]);
 
 it('has exactly one h1, a main landmark, and all home sections', function () {
     $html = (string) $this->get('/')->getContent();
@@ -79,34 +94,42 @@ it('does not query the database for guests', function () {
     DB::disableQueryLog();
 });
 
-it('links ready feature cards to existing routes and keeps soon cards unlinked', function () {
+it('renders four feature cards that open illustrated detail dialogs', function () {
     $response = $this->get('/')->assertOk();
+    $html = (string) $response->getContent();
+    $features = config('showcase.features');
 
-    foreach (config('showcase.features') as $feature) {
-        $response->assertSee(__('home.features.items.'.$feature['key'].'.title'));
+    expect($features)->toHaveCount(4)
+        ->and(array_column($features, 'key'))->toBe(['jobs', 'training', 'community', 'events'])
+        ->and(substr_count($html, 'aria-haspopup="dialog"'))->toBe(4);
 
-        if ($feature['status'] !== 'ready') {
-            continue;
-        }
+    $response->assertSee('Empat fitur utama KITARA. Pilih kartu untuk melihat ilustrasi dan penjelasannya.');
 
-        if (isset($feature['route'])) {
-            expect(Route::has($feature['route']))->toBeTrue();
-            $response->assertSee('href="'.route($feature['route']).'"', false);
-        } else {
-            $response->assertSee('href="'.$feature['anchor'].'"', false);
+    foreach ($features as $feature) {
+        $item = __('home.features.items.'.$feature['key']);
+        $dialogId = 'fitur-'.$feature['key'];
+
+        expect(is_file(public_path($item['image'])))->toBeTrue()
+            ->and($item['image_width'])->toBeInt()->toBeGreaterThan(0)
+            ->and($item['image_height'])->toBeInt()->toBeGreaterThan(0)
+            ->and(Route::has($feature['route']))->toBeTrue();
+
+        $response->assertSee('id="'.$dialogId.'"', false)
+            ->assertSee('aria-labelledby="'.$dialogId.'-title"', false)
+            ->assertSee($item['title'])
+            ->assertSee($item['description'])
+            ->assertSee($item['detail'])
+            ->assertSee('src="'.asset($item['image']).'"', false)
+            ->assertSee('alt="'.$item['image_alt'].'"', false)
+            ->assertSee('href="'.route($feature['route']).'"', false)
+            ->assertSee($item['cta']);
+
+        if (isset($feature['secondary_route'])) {
+            expect(Route::has($feature['secondary_route']))->toBeTrue();
+            $response->assertSee('href="'.route($feature['secondary_route']).'"', false)
+                ->assertSee($item['cta_secondary']);
         }
     }
-
-    $soon = Blade::render(<<<'BLADE'
-        <x-home.feature-card
-            :feature="['key' => 'sign', 'icon' => 'hand-raised', 'status' => 'soon']"
-            title="Bahasa isyarat"
-            description="Segera tersedia."
-            badge-soon="Segera"
-        />
-        BLADE);
-
-    expect($soon)->toContain('Segera')->not->toContain('<a ');
 });
 
 it('exposes accessibility controls and speech demo on the home page', function () {
@@ -118,19 +141,4 @@ it('exposes accessibility controls and speech demo on the home page', function (
         ->assertSee('Sangat besar')
         ->assertSee('data-speak-target="home-sample-text"', false)
         ->assertSee('Bacakan');
-});
-
-it('keeps the showcase match percentage consistent with MatchingService', function () {
-    $preview = config('showcase.preview');
-    $names = array_column($preview['requirements'], 'name');
-    $requirements = array_map(
-        fn (array $item, int $id) => new SkillRequirement($id, SkillType::from($item['type'])),
-        $preview['requirements'],
-        array_keys($names),
-    );
-    $applicantIds = array_keys(array_intersect($names, $preview['applicant_skills']));
-
-    $result = (new MatchingService(requiredWeight: 3, optionalWeight: 1))->score($applicantIds, $requirements);
-
-    expect($result->percentage)->toBe($preview['match_percentage']);
 });

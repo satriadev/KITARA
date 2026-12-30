@@ -3,9 +3,7 @@
     description="KITARA mempertemukan penyandang disabilitas dengan lowongan, pelatihan, dan komunitas yang setara."
     :fluid="true"
 >
-    <x-home.hero>
-        <x-home.match-preview :preview="$preview" />
-    </x-home.hero>
+    <x-home.hero />
 
     <x-home.problem />
     <x-home.section
@@ -28,17 +26,17 @@
             @endforeach
         </ol>
     </x-home.section>
-    <x-home.section id="fitur" :heading="__('home.features.heading')">
-        <ul class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+    <x-home.section
+        id="fitur"
+        :heading="__('home.features.heading')"
+        :intro="__('home.features.intro')"
+    >
+        <ul class="mt-10 grid gap-6 md:grid-cols-2">
             @foreach ($features as $feature)
-                <li>
-                    <x-home.feature-card
-                        :feature="$feature"
-                        :title="__('home.features.items.'.$feature['key'].'.title')"
-                        :description="__('home.features.items.'.$feature['key'].'.description')"
-                        :badge-soon="__('home.features.badge_soon')"
-                    />
-                </li>
+                <x-home.feature-card
+                    :feature="$feature"
+                    :item="__('home.features.items.'.$feature['key'])"
+                />
             @endforeach
         </ul>
     </x-home.section>

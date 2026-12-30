@@ -11,7 +11,6 @@ class HomeController extends Controller
     public function index(): View
     {
         return view('welcome', [
-            'preview' => config('showcase.preview'),
             'features' => config('showcase.features'),
         ]);
     }

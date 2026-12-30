@@ -3,29 +3,35 @@
 declare(strict_types=1);
 
 return [
-    'preview' => [
-        'job_title' => 'Staf Administrasi Data',
-        'employer' => 'Toko Maju Bersama (contoh)',
-        'location' => 'Bandung · Hibrida',
-        'requirements' => [
-            ['name' => 'Excel', 'type' => 'required'],
-            ['name' => 'Komunikasi tulis', 'type' => 'required'],
-            ['name' => 'Desain dasar', 'type' => 'optional'],
-        ],
-        'applicant_skills' => ['Excel', 'Desain dasar'],
-        'match_percentage' => 57,
-        'matched_skills' => ['Excel', 'Desain dasar'],
-        'missing_skills' => ['Komunikasi tulis'],
-        'accommodations' => ['Jam kerja fleksibel', 'Komunikasi tertulis'],
-        'suggested_training' => 'Komunikasi Tulis di Tempat Kerja',
-    ],
     'features' => [
         ['key' => 'jobs', 'icon' => 'briefcase', 'status' => 'ready', 'route' => 'jobs.index'],
-        ['key' => 'training', 'icon' => 'academic-cap', 'status' => 'ready', 'route' => 'trainings.index'],
-        ['key' => 'sign', 'icon' => 'hand-raised', 'status' => 'ready', 'route' => 'sign-lessons.index'],
+        [
+            'key' => 'training',
+            'icon' => 'academic-cap',
+            'status' => 'ready',
+            'route' => 'trainings.index',
+            'secondary_route' => 'sign-lessons.index',
+        ],
         ['key' => 'community', 'icon' => 'user-group', 'status' => 'ready', 'route' => 'community.index'],
-        ['key' => 'a11y', 'icon' => 'eye', 'status' => 'ready', 'anchor' => '#aksesibilitas'],
-        ['key' => 'admin', 'icon' => 'shield-check', 'status' => 'ready', 'route' => 'admin.dashboard'],
+        ['key' => 'events', 'icon' => 'calendar-days', 'status' => 'ready', 'route' => 'events.index'],
+    ],
+    'hero_actions' => [
+        'applicant' => [
+            ['key' => 'jobs', 'route' => 'jobs.index', 'variant' => 'primary', 'icon' => 'briefcase'],
+            ['key' => 'trainings', 'route' => 'trainings.index', 'variant' => 'secondary', 'icon' => 'academic-cap'],
+        ],
+        'general' => [
+            ['key' => 'create_event', 'route' => 'events.create', 'variant' => 'primary', 'icon' => 'plus'],
+            ['key' => 'events', 'route' => 'events.index', 'variant' => 'secondary', 'icon' => 'calendar-days'],
+        ],
+        'employer' => [
+            ['key' => 'create_job', 'route' => 'employer.jobs.create', 'variant' => 'primary', 'icon' => 'plus'],
+            ['key' => 'employer_jobs', 'route' => 'employer.jobs.index', 'variant' => 'secondary', 'icon' => 'briefcase'],
+        ],
+        'admin' => [
+            ['key' => 'admin_dashboard', 'route' => 'admin.dashboard', 'variant' => 'primary', 'icon' => 'shield-check'],
+            ['key' => 'admin_jobs', 'route' => 'admin.jobs.pending', 'variant' => 'secondary', 'icon' => 'clipboard-document-list'],
+        ],
     ],
     'sources' => [
         'workforce' => [
