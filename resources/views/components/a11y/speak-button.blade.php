@@ -1,6 +1,7 @@
 @props([
     'text' => null,
     'target' => null,
+    'unsupported' => 'Peramban ini tidak mendukung fitur bacakan.',
 ])
 <div
     x-data="speech"
@@ -26,6 +27,6 @@
     </x-ui.button>
 
     <p x-show="!supported" x-cloak class="text-sm text-ink-muted">
-        Peramban ini tidak mendukung fitur bacakan.
+        {{ $unsupported }}
     </p>
 </div>

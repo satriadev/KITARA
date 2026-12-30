@@ -39,6 +39,7 @@ acara inklusif yang dibuat relawan dan diverifikasi Admin.
 - **F1-A4** Login dan logout. Pesan galat jelas, tidak membocorkan apakah email terdaftar, dan dibacakan pembaca layar (`aria-live`). Rate limit login 5 percobaan/menit.
 - **F1-A5** Profil: ubah nama, telepon, bio singkat. Untuk `applicant`: checklist keahlian (`user_skills`) dikelompokkan per kategori dan bisa disimpan ulang.
 - **F1-A6** Kata sandi di-hash; sesi diregenerasi saat login.
+- **F1-A7** Beranda tamu menjadi peta produk statis: hero dengan pratinjau kecocokan, masalah, cara kerja, fitur nyata, kontrol aksesibilitas yang dapat dicoba, peran, kepercayaan, dan ajakan akhir. Tanpa query database; teks di `lang/id/home.php` dan data contoh di `config/showcase.php`.
 
 ## F2. Lowongan, Rekomendasi, dan Lamaran (Inti)
 

@@ -20,12 +20,16 @@ function writePreference(key, value) {
     }
 }
 
-const accessibilityPanel = {
-    open: false,
+const a11yStore = {
     textSize: 'md',
     contrast: 'normal',
+    ready: false,
 
-    init() {
+    bootstrap() {
+        if (this.ready) {
+            return;
+        }
+
         const savedSize = readPreference(TEXT_SIZE_KEY);
         const savedContrast = readPreference(CONTRAST_KEY);
 
@@ -37,6 +41,7 @@ const accessibilityPanel = {
             this.contrast = 'high';
         }
 
+        this.ready = true;
         this.apply();
     },
 
@@ -66,4 +71,41 @@ const accessibilityPanel = {
     },
 };
 
-Alpine.data('accessibilityPanel', () => accessibilityPanel);
+function a11yBinding() {
+    return {
+        textSize: 'md',
+        contrast: 'normal',
+
+        init() {
+            const store = this.$store.a11y;
+            store.bootstrap();
+
+            const sync = () => {
+                this.textSize = store.textSize;
+                this.contrast = store.contrast;
+            };
+
+            sync();
+            Alpine.effect(sync);
+        },
+
+        setTextSize(size) {
+            this.$store.a11y.setTextSize(size);
+        },
+
+        setContrast(value) {
+            this.$store.a11y.setContrast(value);
+        },
+
+        toggleContrast() {
+            this.$store.a11y.toggleContrast();
+        },
+    };
+}
+
+Alpine.store('a11y', a11yStore);
+Alpine.data('accessibilityPanel', () => ({
+    open: false,
+    ...a11yBinding(),
+}));
+Alpine.data('a11yQuick', () => a11yBinding());
