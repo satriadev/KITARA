@@ -29,7 +29,8 @@ it('renders the registration page with accessible landmarks and form labels', fu
         ->assertSee('x-data="passwordToggle"', false)
         ->assertSee('Tampilkan kata sandi', false)
         ->assertSee('logo_txt_right_white.svg', false)
-        ->assertSee('login_register.webp', false)
+        ->assertSee('images/view/register.webp', false)
+        ->assertSee('Mulai perjalanan menuju dunia yang setara')
         ->assertSee('Sudah punya akun? Masuk')
         ->assertDontSee('value="admin"', false);
 });
@@ -58,7 +59,7 @@ it('renders the login page and shows accessible error summary on bad credentials
         ->assertSee('Tampilkan kata sandi', false)
         ->assertSee('Lanjutkan perjalanan menuju dunia yang setara')
         ->assertSee('logo_txt_right_white.svg', false)
-        ->assertSee('login_register.webp', false)
+        ->assertSee('images/view/login.webp', false)
         ->assertSee('Belum punya akun? Daftar');
 
     $this->from(route('login'))
