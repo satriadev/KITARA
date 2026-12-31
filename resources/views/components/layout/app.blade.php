@@ -9,7 +9,12 @@
     <body {{ $attributes->merge(['class' => 'flex min-h-screen flex-col bg-surface font-sans text-ink antialiased']) }}>
         <x-a11y.skip-link />
 
-        <header x-data="dropdown" class="sticky top-0 z-40 border-b border-line bg-surface">
+        <header
+            x-data="navbar"
+            @scroll.window.passive="updateScroll()"
+            :class="scrolled ? 'border-line shadow-sm' : 'border-transparent'"
+            class="sticky top-0 z-40 border-b bg-surface transition-[border-color,box-shadow]"
+        >
             <div class="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-3 px-4">
                 <a href="{{ url('/') }}" class="flex min-h-11 shrink-0 items-center rounded-lg">
                     <x-brand.logo variant="right" alt="KITARA" class="h-10 w-auto" />
