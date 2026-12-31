@@ -20,11 +20,11 @@
                 </nav>
 
                 <div class="flex shrink-0 items-center gap-2">
+                    <x-a11y.panel />
+
                     @auth
                         <x-layout.account-menu class="hidden md:block" />
                     @endauth
-
-                    <x-a11y.panel />
 
                     @guest
                         <a
@@ -53,7 +53,7 @@
 
             <div id="mobile-nav" x-show="open" x-cloak @keydown.escape.window="close()" class="border-t border-line px-4 py-2 md:hidden">
                 <nav aria-label="Navigasi seluler" class="flex flex-col">
-                    <x-layout.nav-links :mobile="true" />
+                    <x-layout.nav-links mode="mobile" />
                 </nav>
             </div>
         </header>

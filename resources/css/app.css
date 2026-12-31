@@ -230,6 +230,7 @@ html[data-contrast='high'] {
   html {
     font-size: 100%;
     scroll-padding-top: 5rem;
+    scroll-behavior: smooth;
   }
 
   /* Ukuran teks (F6-A1): semua ukuran memakai rem sehingga ikut berskala. */
