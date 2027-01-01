@@ -2,12 +2,13 @@
 
 declare(strict_types=1);
 
+use App\Http\Controllers\AboutController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\OtpController;
 use App\Http\Controllers\Auth\RegisterController;
 use Illuminate\Support\Facades\Route;
 
-Route::view('/tentang', 'pages.about')->name('about');
+Route::get('/tentang', AboutController::class)->name('about');
 Route::view('/privasi', 'pages.privacy')->name('privacy');
 Route::view('/syarat-ketentuan', 'pages.terms')->name('terms');
 

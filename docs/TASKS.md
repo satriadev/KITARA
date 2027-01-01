@@ -47,6 +47,8 @@ Perbarui status setiap selesai (command `/done T-xx`). Gunakan `/next-task S` at
 | T-12 | Halaman auth: registrasi, login, verifikasi OTP, kirim ulang; galat aksesibel | P | T-08, T-10 | DONE |
 | T-12b | **(Wajib)** Beranda tamu: hero + pratinjau kecocokan, masalah, cara kerja 3 langkah, fitur, kontrol aksesibilitas, peran, kepercayaan, ajakan akhir. `HomeController` hanya mengembalikan view, tanpa query (redesain sesuai `docs/redesign-welcome/`) | P | T-08b, T-12 | DONE |
 | T-12c | **(Wajib)** Halaman statis: Tentang KITARA, Kebijakan Privasi (mengacu UU 27/2022), Syarat & Ketentuan. Tambahkan checkbox persetujuan pada registrasi (aturan `accepted` di `RegisterRequest`) yang menautkan ke halaman itu | P (+S validasi) | T-12 | DONE |
+
+Catatan: halaman Tentang (`/tentang`) diperbarui sesuai F1-A8 dan `docs/ABOUT-PAGE.md` (controller tipis `AboutController`, `config/about.php`, `lang/id/about.php`, komponen `x-about.*`, tautan "Kredit gambar" di footer, dan `tests/Feature/AboutTest.php`).
 | T-12d | **(Disarankan)** Halaman galat 403, 404, 419, 429, 500 berbahasa Indonesia, aksesibel, dengan tautan kembali (`resources/views/errors/`) | P | T-07b | DONE |
 | T-13 | Login/logout, middleware `EnsureOtpVerified` dan `EnsureRole`, rate limit login, tes feature | S | T-11 | DONE |
 | T-13b | **(Wajib)** Pengalihan setelah login sesuai peran: applicant → daftar lowongan, employer → lowongan miliknya, admin → dashboard, general → Komunitas. Sementara rute belum ada, arahkan ke profil lalu perbarui | S | T-13 | DONE |

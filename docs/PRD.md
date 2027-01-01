@@ -42,6 +42,7 @@ Semua pengguna yang login dan terverifikasi OTP dapat **membaca** halaman fitur 
 - **F1-A5** Profil: ubah nama, telepon, bio singkat. Untuk `applicant`: checklist keahlian (`user_skills`) dikelompokkan per kategori dan bisa disimpan ulang.
 - **F1-A6** Kata sandi di-hash; sesi diregenerasi saat login.
 - **F1-A7** Beranda tamu menjadi peta produk statis: hero dengan pratinjau kecocokan, masalah, cara kerja, fitur nyata, kontrol aksesibilitas yang dapat dicoba, peran, kepercayaan, dan ajakan akhir. Tanpa query database; teks di `lang/id/home.php` dan data contoh di `config/showcase.php`.
+- **F1-A8** Halaman Tentang (`/tentang`) bersifat publik untuk tamu dan semua peran tanpa pengalihan, tanpa query database dan tanpa formulir. Memuat pengantar, daftar isi, latar belakang, empat pilar fitur dari `config('showcase.features')` (status `soon` tanpa tautan), nilai, komitmen dan batas aksesibilitas, kepercayaan, tim, alur teknis dan tabel teknologi, kredit, serta kontak. Teks di `lang/id/about.php`, data di `config/about.php`; bagian opsional disembunyikan bila datanya kosong. Footer menautkan "Kredit gambar" ke `/tentang#kredit`.
 
 ## F2. Lowongan, Rekomendasi, dan Lamaran (Inti)
 

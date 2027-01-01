@@ -1,8 +1,40 @@
 @props([
     'feature',
     'item',
+    'plain' => false,
 ])
 
+@if ($plain)
+    <li {{ $attributes->merge(['class' => 'h-full']) }}>
+        <article class="flex h-full flex-col gap-4 rounded-lg border border-line bg-surface p-6">
+            <div class="flex items-start justify-between gap-3">
+                <span class="inline-flex size-12 shrink-0 items-center justify-center text-brand" aria-hidden="true">
+                    <x-dynamic-component :component="'heroicon-o-'.$feature['icon']" class="size-6" />
+                </span>
+                @if (($feature['status'] ?? 'ready') === 'soon')
+                    <x-ui.badge variant="warning">{{ __('home.roles.badge_soon') }}</x-ui.badge>
+                @endif
+            </div>
+
+            <div>
+                <h3 class="text-xl font-bold text-ink">
+                    @if (($feature['status'] ?? 'ready') === 'ready' && ! empty($feature['route']))
+                        <a
+                            href="{{ route($feature['route']) }}"
+                            class="underline-offset-4 hover:underline"
+                        >{{ $item['title'] }}</a>
+                    @else
+                        {{ $item['title'] }}
+                    @endif
+                </h3>
+
+                <p class="mt-2 max-w-prose text-base leading-relaxed text-ink-muted">
+                    {{ $item['description'] }}
+                </p>
+            </div>
+        </article>
+    </li>
+@else
 <li {{ $attributes->merge(['class' => 'h-full']) }}>
     <x-ui.modal
         :id="'fitur-'.$feature['key']"
@@ -78,3 +110,4 @@
         </div>
     </x-ui.modal>
 </li>
+@endif

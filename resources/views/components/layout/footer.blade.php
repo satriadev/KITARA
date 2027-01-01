@@ -49,6 +49,7 @@
                     <h2 id="footer-nav-info" class="text-sm font-bold text-white">Informasi</h2>
                     <ul class="mt-3 space-y-1">
                         <li><x-layout.footer-link :href="route('about')" :active="request()->routeIs('about')">Tentang KITARA</x-layout.footer-link></li>
+                        <li><x-layout.footer-link :href="route('about').'#kredit'" :active="false">Kredit gambar</x-layout.footer-link></li>
                         <li><x-layout.footer-link :href="route('privacy')" :active="request()->routeIs('privacy')">Kebijakan Privasi</x-layout.footer-link></li>
                         <li><x-layout.footer-link :href="route('terms')" :active="request()->routeIs('terms')">Syarat dan Ketentuan</x-layout.footer-link></li>
                     </ul>
