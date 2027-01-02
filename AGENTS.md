@@ -86,11 +86,11 @@ Alur satu arah: `routes` -> middleware -> `FormRequest` -> `Controller` -> `Serv
 
 ## Alur kerja per tugas
 
-1. Ambil satu tugas dari `docs/TASKS.md` (satu tugas = satu branch `feat/T-xx-slug`).
+1. Ambil satu tugas yang telah disepakati tim (satu tugas = satu branch `feat/T-xx-slug`).
 2. Baca fitur terkait di `docs/PRD.md`. Rencanakan dulu, kode kemudian.
 3. Kerjakan dalam irisan kecil: migrasi -> model -> service -> controller -> view -> tes.
 4. Jalankan `composer check` sampai hijau. Perbaiki akar masalah, jangan menekan aturan.
-5. Perbarui status di `docs/TASKS.md`. Commit kecil dengan format `feat(T-12): short description`.
+5. Perbarui status tugas yang dikelola tim. Commit kecil dengan format `feat(T-12): short description`.
 6. Jangan push, jangan menambah dependensi, dan jangan mengubah file di luar lingkup tugas **tanpa bertanya**.
 
 Dependensi yang sudah disetujui: `pestphp/pest`, `pest-plugin-laravel`, `pest-plugin-arch`, `larastan/larastan`,
@@ -101,5 +101,3 @@ Selain itu: tanya dulu.
 
 - `docs/ARCHITECTURE.md` (selalu dimuat): struktur folder, lapisan, skema data, daftar service.
 - `docs/PRD.md`: kebutuhan fitur F1-F7 beserta kriteria penerimaan. Baca bagian fitur yang sedang dikerjakan.
-- `docs/TASKS.md`: daftar tugas, pemilik, dan definisi selesai.
-- `docs/DEMO-AND-INTERVIEW.md`: skrip demo juri dan bank pertanyaan bedah kode.
