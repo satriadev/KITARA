@@ -76,13 +76,16 @@ it('renders the login page and shows accessible error summary on bad credentials
 
 it('renders the otp verification page for authenticated unverified users', function () {
     $user = User::factory()->unverified()->create(['email' => 'pelamar@kitara.test']);
+    app()->detectEnvironment(fn (): string => 'local');
 
     $this->actingAs($user)
         ->get(route('otp.notice'))
         ->assertOk()
         ->assertSee('<h1', false)
-        ->assertSee('Verifikasi Kode OTP')
+        ->assertSee('Verifikasi kode OTP')
         ->assertSee('pelamar@kitara.test')
+        ->assertSee('Kode verifikasi dapat dilihat di')
+        ->assertSee('storage/logs/laravel.log', false)
         ->assertSee(route('otp.verify'), false)
         ->assertSee(route('otp.resend'), false);
 });
