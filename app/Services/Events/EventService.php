@@ -19,15 +19,15 @@ use InvalidArgumentException;
 class EventService
 {
     public function __construct(
-        private EvidenceStorageService $evidence,
+        private EventPayloadService $payload,
     ) {}
 
     public function create(User $organizer, EventData $data, ?UploadedFile $evidenceFile = null): Event
     {
         return Event::create([
-            ...$this->attributes($data),
+            ...$this->payload->attributes($data),
             'organizer_id' => $organizer->id,
-            'evidence_path' => $this->storedEvidencePath($data, $evidenceFile),
+            'evidence_path' => $this->payload->storedEvidencePath($data, $evidenceFile),
             'status' => EventStatus::Pending,
         ]);
     }
@@ -37,8 +37,8 @@ class EventService
         $this->ensureEditable($event);
 
         $event->fill([
-            ...$this->attributes($data),
-            'evidence_path' => $this->updatedEvidencePath($event, $data, $evidenceFile),
+            ...$this->payload->attributes($data),
+            'evidence_path' => $this->payload->updatedEvidencePath($event, $data, $evidenceFile),
             'status' => $this->updatedStatus($event, $data),
         ])->save();
 
@@ -219,60 +219,5 @@ class EventService
             'selectedNeedTypes' => $event?->needs['types'] ?? [],
             'latestReviewNote' => $event?->reviews()->latest()->first()?->note,
         ];
-    }
-
-    /**
-     * @return array<string, mixed>
-     */
-    private function attributes(EventData $data): array
-    {
-        return [
-            'title' => $data->details->title,
-            'description' => $data->details->description,
-            'starts_at' => $data->details->startsAt,
-            'location' => $data->details->location,
-            'is_online' => $data->details->isOnline,
-            'needs' => [
-                'types' => $data->needs->types,
-                'notes' => $data->needs->notes,
-            ],
-            'fund_plan' => $data->needs->fundPlan,
-            'organizer_name' => $data->contact->organizerName,
-            'city' => $data->contact->city,
-            'whatsapp_number' => $data->contact->whatsappNumber,
-            'contact_consent' => $data->contact->contactConsent,
-            'evidence_type' => $data->evidence->type,
-            'evidence_url' => $data->evidence->type === EvidenceType::SocialLink
-                ? $data->evidence->url
-                : null,
-        ];
-    }
-
-    private function updatedEvidencePath(Event $event, EventData $data, ?UploadedFile $evidenceFile): ?string
-    {
-        if ($evidenceFile !== null) {
-            return $this->evidence->replace($event, $evidenceFile);
-        }
-
-        if ($data->evidence->type === EvidenceType::SocialLink) {
-            $this->evidence->deletePath($event->evidence_path);
-
-            return null;
-        }
-
-        return $event->evidence_path;
-    }
-
-    private function storedEvidencePath(EventData $data, ?UploadedFile $evidenceFile): ?string
-    {
-        if ($data->evidence->type === EvidenceType::SocialLink) {
-            return null;
-        }
-
-        if ($evidenceFile === null) {
-            throw new InvalidArgumentException('Bukti pendukung wajib diunggah.');
-        }
-
-        return $this->evidence->store($evidenceFile);
     }
 }
