@@ -149,20 +149,39 @@ return [
 
     'roles' => [
         'heading' => 'Untuk siapa KITARA?',
+        'intro' => 'Tiga peran dalam satu ekosistem kerja yang saling terhubung dan diverifikasi.',
         'cta' => 'Daftar',
         'badge_soon' => 'Segera',
         'items' => [
             'applicant' => [
+                'icon' => 'user',
                 'title' => 'Pelamar',
                 'description' => 'Cari lowongan, latihan kerja, belajar bahasa isyarat, dan bergabung di komunitas.',
+                'points' => [
+                    'Persentase kecocokan keahlian',
+                    'Saran pelatihan dan pelajaran BISINDO',
+                    'Komunitas inklusif yang dimoderasi',
+                ],
             ],
             'employer' => [
+                'icon' => 'building-office-2',
                 'title' => 'Pemberi kerja',
                 'description' => 'Pasang lowongan dengan akomodasi yang jelas dan lihat pelamar paling cocok lebih dulu.',
+                'points' => [
+                    'Label akomodasi kerja yang transparan',
+                    'Pelamar paling cocok tampil lebih dulu',
+                    'Moderasi Admin sebelum lowongan tayang',
+                ],
             ],
             'volunteer' => [
+                'icon' => 'hand-raised',
                 'title' => 'Relawan',
                 'description' => 'Selenggarakan acara untuk penyandang disabilitas, diverifikasi Admin.',
+                'points' => [
+                    'Publikasikan acara lengkap dengan lokasi',
+                    'Verifikasi Admin sebelum tampil',
+                    'Pantau daftar peserta yang bergabung',
+                ],
             ],
         ],
     ],
@@ -178,7 +197,13 @@ return [
 
     'cta' => [
         'heading' => 'Mulai dari keahlian yang sudah Anda punya',
+        'description' => 'Buat profil singkat, lihat kecocokan lowongan secara transparan, dan terhubung dengan pelatihan maupun komunitas inklusif.',
         'primary' => 'Daftar gratis',
         'secondary' => 'Masuk',
+        'points' => [
+            'Gratis untuk mendaftar',
+            'Lowongan dan acara terverifikasi',
+            'Tanpa pemrosesan dana',
+        ],
     ],
 ];

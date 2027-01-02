@@ -94,15 +94,19 @@
             </div>
         </div>
     </x-layout.section>
-    <x-layout.section id="peran" :heading="__('home.roles.heading')">
-        <ul class="mt-8 grid gap-6 md:grid-cols-3">
+    <x-layout.section
+        id="peran"
+        :heading="__('home.roles.heading')"
+        :intro="__('home.roles.intro')"
+    >
+        <ul class="mt-10 grid gap-8 md:grid-cols-3 md:gap-10">
             @foreach (__('home.roles.items') as $role)
                 <li>
                     <x-home.role-card
+                        :icon="$role['icon']"
                         :title="$role['title']"
                         :description="$role['description']"
-                        :href="route('register')"
-                        :cta="__('home.roles.cta')"
+                        :points="$role['points']"
                     />
                 </li>
             @endforeach
@@ -118,22 +122,5 @@
             @endforeach
         </ul>
     </x-layout.section>
-    <x-layout.section id="mulai" :heading="__('home.cta.heading')" variant="brand">
-        <div class="mt-6 flex flex-wrap gap-3">
-            @guest
-                <x-ui.button :href="route('register')" size="lg" variant="accent">
-                    {{ __('home.cta.primary') }}
-                </x-ui.button>
-                <x-ui.button :href="route('login')" size="lg" variant="secondary">
-                    {{ __('home.cta.secondary') }}
-                </x-ui.button>
-            @endguest
-
-            @auth
-                <x-ui.button :href="route('profile.edit')" size="lg" variant="accent">
-                    {{ __('home.hero.profile_link') }}
-                </x-ui.button>
-            @endauth
-        </div>
-    </x-layout.section>
+    <x-home.cta />
 </x-layout.app>
