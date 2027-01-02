@@ -26,22 +26,17 @@ it('renders the about page for every authenticated role without redirecting', fu
     $this->actingAs($user)->get(route('about'))->assertOk()->assertSee('Tentang KITARA');
 })->with(['applicant', 'general', 'employer', 'admin']);
 
-it('has one h1, all section anchors, and a table of contents targeting existing ids', function () {
-    config(['about.contact_email' => 'tim@example.test']);
-
+it('has one h1 and two sections: about KITARA and the team', function () {
     $html = (string) $this->get('/tentang')->assertOk()->getContent();
 
     expect(substr_count($html, '<h1'))->toBe(1)
-        ->and($html)->toContain('<main id="main-content"');
+        ->and(substr_count($html, '<section'))->toBe(2)
+        ->and($html)->toContain('<main id="main-content"')
+        ->and($html)->toContain('id="tentang"')
+        ->and($html)->toContain('id="tim"');
 
-    preg_match('/<nav[^>]*aria-label="Isi halaman"[^>]*>(.*?)<\/nav>/s', $html, $nav);
-    expect($nav)->not->toBeEmpty();
-
-    preg_match_all('/href="#([^"]+)"/', $nav[1] ?? '', $targets);
-
-    foreach (['tentang', 'latar-belakang', 'yang-kami-bangun', 'nilai', 'aksesibilitas', 'kepercayaan', 'tim', 'teknis', 'kredit', 'kontak'] as $id) {
-        expect($html)->toContain('id="'.$id.'"')
-            ->and($targets[1])->toContain($id);
+    foreach (['id="teknis"', 'id="kredit"', 'id="kontak"', 'id="mulai"', 'Isi halaman', 'Lompat ke bagian teknis', 'Batas yang kami ketahui', 'Menemukan kendala?'] as $removed) {
+        expect($html)->not->toContain($removed);
     }
 });
 
@@ -56,39 +51,17 @@ it('does not query the database', function () {
     DB::disableQueryLog();
 });
 
-it('hides the contact section and link while no email is configured', function () {
-    config(['about.contact_email' => null]);
-
-    $html = (string) $this->get('/tentang')->assertOk()->getContent();
-
-    expect($html)->not->toContain('id="kontak"')
-        ->not->toContain('href="#kontak"')
-        ->not->toContain('mailto:');
-});
-
-it('shows the contact section with a mailto link when an email is configured', function () {
-    config(['about.contact_email' => 'tim@example.test']);
-
-    $response = $this->get('/tentang')->assertOk();
-
-    $response->assertSee('id="kontak"', false)
-        ->assertSee('href="#kontak"', false)
-        ->assertSee('href="mailto:tim@example.test"', false);
-});
-
-it('shows team members and hides optional institution and demo notice when absent', function () {
+it('shows team members and hides the demo notice by default', function () {
     $response = $this->get('/tentang')->assertOk();
 
     $response->assertSee('I Putu Satria Mahatama')
         ->assertSee('I Komang Putra Mahardika')
-        ->assertSee('UNUD x INSTIKI')
         ->assertDontSee('Ini versi demo');
 
-    config(['about.institution' => null, 'about.demo_notice' => true]);
+    config(['about.demo_notice' => true]);
 
     $this->get('/tentang')
         ->assertOk()
-        ->assertDontSee('UNUD x INSTIKI')
         ->assertSee('Ini versi demo');
 });
 
@@ -99,7 +72,7 @@ it('renders ready feature cards with routes and soon cards without links', funct
     ]]);
 
     $html = (string) $this->get('/tentang')->assertOk()->getContent();
-    $section = aboutSection($html, 'yang-kami-bangun');
+    $section = aboutSection($html, 'tentang');
 
     expect(Route::has('jobs.index'))->toBeTrue()
         ->and($section)->toContain('href="'.route('jobs.index').'"')
@@ -107,12 +80,14 @@ it('renders ready feature cards with routes and soon cards without links', funct
         ->and($section)->not->toContain(route('trainings.index'));
 });
 
-it('uses an accessible tech table and marks external links safe', function () {
-    $html = (string) $this->get('/tentang')->assertOk()->getContent();
+it('marks external links safe and links the repository inside the team section', function () {
+    config(['about.repo_url' => 'https://github.com/example/kitara']);
 
-    expect($html)->toContain('<caption')
-        ->and($html)->toContain('scope="col"')
-        ->and($html)->toContain('scope="row"');
+    $html = (string) $this->get('/tentang')->assertOk()->getContent();
+    $section = aboutSection($html, 'tim');
+
+    expect($section)->toContain('https://github.com/example/kitara')
+        ->and($section)->toContain('rel="noopener noreferrer"');
 
     preg_match_all('/<a\b[^>]*href="(https?:\/\/[^"]*)"[^>]*>/i', $html, $external, PREG_SET_ORDER);
     $localHost = parse_url(url('/'), PHP_URL_HOST);
@@ -125,9 +100,9 @@ it('uses an accessible tech table and marks external links safe', function () {
     }
 });
 
-it('links the footer credit entry to the credits section', function () {
+it('does not link the removed credits section from the footer', function () {
     $html = (string) $this->get('/tentang')->assertOk()->getContent();
 
-    expect($html)->toContain('href="'.route('about').'#kredit"')
-        ->and($html)->toContain('Kredit gambar');
+    expect($html)->not->toContain('#kredit')
+        ->not->toContain('Kredit gambar');
 });
