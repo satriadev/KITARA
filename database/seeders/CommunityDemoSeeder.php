@@ -8,19 +8,15 @@ use App\Models\Comment;
 use App\Models\ContentReport;
 use App\Models\Event;
 use App\Models\Post;
-use App\Models\QuizAttempt;
-use App\Models\SignLesson;
 use App\Models\User;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Seeder;
 
 /**
- * Demo data for community, events, and one quiz attempt.
+ * Demo data for community posts, comments, events, and moderation reports.
  *
- * Content lives in data/community_demo.php (task C-03); this seeder only
- * converts it. Extra users, posts, and events require DemoUserSeeder
- * (and SignLessonSeeder for the quiz attempt) to run first.
+ * Content lives in data/community_demo.php; DemoUserSeeder must run first.
  */
 class CommunityDemoSeeder extends Seeder
 {
@@ -29,11 +25,9 @@ class CommunityDemoSeeder extends Seeder
         /** @var array<string, mixed> $data */
         $data = require database_path('seeders/data/community_demo.php');
 
-        $this->createExtraUsers($this->listOf($data['extra_users']));
         $posts = $this->createPosts($this->listOf($data['posts']));
         $this->createEvents($this->listOf($data['events']));
         $this->createReports($this->listOf($data['reports']), $posts);
-        $this->seedQuizAttempt();
     }
 
     /**
@@ -48,23 +42,6 @@ class CommunityDemoSeeder extends Seeder
         }
 
         return $items;
-    }
-
-    /** @param list<array<string, mixed>> $users */
-    private function createExtraUsers(array $users): void
-    {
-        foreach ($users as $user) {
-            User::query()->updateOrCreate(
-                ['email' => (string) $user['email']],
-                [
-                    'name' => (string) $user['name'],
-                    'password' => 'password',
-                    'role' => (string) $user['role'],
-                    'disability_type' => null,
-                    'email_verified_at' => now(),
-                ],
-            );
-        }
     }
 
     /**
@@ -182,6 +159,9 @@ class CommunityDemoSeeder extends Seeder
     {
         foreach ($reports as $data) {
             $reportable = $this->reportableOf((array) $data['target'], $posts);
+            $handler = isset($data['handler']) ? $this->userIdByEmail((string) $data['handler']) : null;
+            $handledAt = isset($data['handled_days_ago']) ? Carbon::now()->subDays((int) $data['handled_days_ago']) : null;
+
             ContentReport::query()->updateOrCreate(
                 [
                     'reporter_id' => $this->userIdByEmail((string) $data['reporter']),
@@ -189,7 +169,11 @@ class CommunityDemoSeeder extends Seeder
                     'reportable_id' => $reportable->getKey(),
                     'reason' => (string) $data['reason'],
                 ],
-                ['status' => (string) $data['status']],
+                [
+                    'status' => (string) $data['status'],
+                    'handled_by' => $handler,
+                    'handled_at' => $handledAt,
+                ],
             );
         }
     }
@@ -207,43 +191,6 @@ class CommunityDemoSeeder extends Seeder
         }
 
         return $post;
-    }
-
-    private function seedQuizAttempt(): void
-    {
-        $lesson = SignLesson::query()->with('questions')->orderBy('id')->first();
-
-        if ($lesson === null) {
-            return;
-        }
-
-        $answers = $this->demoAnswers($lesson);
-        $attempt = QuizAttempt::query()->updateOrCreate(
-            [
-                'user_id' => $this->userIdByEmail('applicant.deaf@kitara.test'),
-                'sign_lesson_id' => $lesson->id,
-            ],
-            [
-                'score' => count($answers) - 1,
-                'total' => count($answers),
-                'answers' => $answers,
-            ],
-        );
-        $this->backdate($attempt, 1);
-    }
-
-    /** @return list<int> */
-    private function demoAnswers(SignLesson $lesson): array
-    {
-        $answers = [];
-        $questions = $lesson->questions->values();
-
-        foreach ($questions as $index => $question) {
-            $isLast = $index === $questions->count() - 1;
-            $answers[] = $isLast ? ($question->correct_index + 1) % 4 : $question->correct_index;
-        }
-
-        return $answers;
     }
 
     private function backdate(Model $model, int $daysAgo): void
