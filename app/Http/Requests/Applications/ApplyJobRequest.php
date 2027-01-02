@@ -4,14 +4,18 @@ declare(strict_types=1);
 
 namespace App\Http\Requests\Applications;
 
-use App\Enums\Role;
+use App\Models\Application;
+use App\Models\Job;
 use Illuminate\Foundation\Http\FormRequest;
 
 class ApplyJobRequest extends FormRequest
 {
     public function authorize(): bool
     {
-        return $this->user()?->role === Role::Applicant;
+        $job = $this->route('job');
+
+        return $job instanceof Job
+            && $this->user()?->can('create', [Application::class, $job]) === true;
     }
 
     /**

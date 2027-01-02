@@ -88,13 +88,20 @@ it('requires every question to be answered over HTTP', function () {
     expect(QuizAttempt::query()->count())->toBe(0);
 });
 
-it('forbids employers from submitting a quiz', function () {
+it('allows employers to submit a quiz and forbids admins', function () {
     $employer = User::factory()->employer()->create();
+    $admin = User::factory()->admin()->create();
     $lesson = lessonWithQuiz([0, 1]);
 
-    $this->actingAs($employer)
+    $this->actingAs($admin)
         ->post(route('sign-lessons.quiz.store', $lesson), ['answers' => [0, 1]])
         ->assertForbidden();
 
     expect(QuizAttempt::query()->count())->toBe(0);
+
+    $this->actingAs($employer)
+        ->post(route('sign-lessons.quiz.store', $lesson), ['answers' => [0, 1]])
+        ->assertRedirect();
+
+    expect(QuizAttempt::query()->count())->toBe(1);
 });

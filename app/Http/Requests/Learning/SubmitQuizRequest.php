@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Http\Requests\Learning;
 
-use App\Enums\Role;
 use App\Models\SignLesson;
 use Illuminate\Foundation\Http\FormRequest;
 
@@ -12,9 +11,10 @@ class SubmitQuizRequest extends FormRequest
 {
     public function authorize(): bool
     {
-        $role = $this->user()?->role;
+        $lesson = $this->route('signLesson');
 
-        return $role === Role::Applicant || $role === Role::General;
+        return $lesson instanceof SignLesson
+            && $this->user()?->can('submit', $lesson) === true;
     }
 
     /**

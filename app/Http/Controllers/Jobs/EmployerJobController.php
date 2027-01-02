@@ -43,10 +43,8 @@ class EmployerJobController extends Controller
             ->with('success', 'Lowongan berhasil dibuat dan menunggu moderasi.');
     }
 
-    public function edit(Request $request, JobService $jobs, Job $job): View
+    public function edit(JobService $jobs, Job $job): View
     {
-        abort_unless($request->user()?->can('update', $job) === true, 403);
-
         return $this->formView($job, $jobs);
     }
 
@@ -58,10 +56,8 @@ class EmployerJobController extends Controller
             ->with('success', 'Lowongan berhasil diperbarui dan menunggu moderasi ulang.');
     }
 
-    public function close(Request $request, JobService $jobs, Job $job): RedirectResponse
+    public function close(JobService $jobs, Job $job): RedirectResponse
     {
-        abort_unless($request->user()?->can('update', $job) === true, 403);
-
         $jobs->close($job);
 
         return redirect()->route('employer.jobs.index')

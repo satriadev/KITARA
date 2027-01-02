@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Http\Controllers\Events;
 
 use App\Data\Events\EventData;
+use App\Enums\EventStatus;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Events\EventIndexRequest;
 use App\Http\Requests\Events\StoreEventRequest;
@@ -40,7 +41,6 @@ class EventController extends Controller
     {
         $user = $request->user();
         abort_if($user === null, 401);
-        abort_unless($user->can('view', $event), 403);
 
         return view('events.show')
             ->with($events->detailFor($user, $event))
@@ -64,30 +64,30 @@ class EventController extends Controller
             ->with('success', 'Acara berhasil dibuat dan menunggu moderasi.');
     }
 
-    public function edit(Request $request, EventService $events, Event $event): View
+    public function edit(EventService $events, Event $event): View
     {
-        abort_unless($request->user()?->can('update', $event) === true, 403);
-
         return $this->formView($event, $events);
     }
 
     public function update(UpdateEventRequest $request, EventService $events, Event $event): RedirectResponse
     {
-        $events->update(
+        $updated = $events->update(
             $event,
             EventData::fromValidated($request->validated()),
             $request->file('evidence_file'),
         );
 
-        return redirect()->route('events.mine')
-            ->with('success', 'Perubahan acara berhasil dikirim ulang dan menunggu moderasi.');
+        $message = $updated->status === EventStatus::Pending
+            ? 'Perubahan acara berhasil dikirim ulang dan menunggu moderasi.'
+            : 'Perubahan acara berhasil disimpan.';
+
+        return redirect()->route('events.mine')->with('success', $message);
     }
 
     public function join(Request $request, EventService $events, Event $event): RedirectResponse
     {
         $user = $request->user();
         abort_if($user === null, 401);
-        abort_unless($user->can('join', $event), 403);
 
         $events->join($user, $event);
 

@@ -7,9 +7,9 @@
                     Lihat jadwal, lokasi, dan kebutuhan dukungan dari acara yang telah disetujui.
                 </p>
             </div>
-            @if (auth()->user()?->role->value === 'general')
+            @can('create', \App\Models\Event::class)
                 <x-ui.button :href="route('events.mine')" variant="secondary">Acara Saya</x-ui.button>
-            @endif
+            @endcan
         </div>
 
         <x-ui.alert variant="info" title="Perhatian soal dana">

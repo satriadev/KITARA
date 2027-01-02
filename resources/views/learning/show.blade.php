@@ -129,7 +129,7 @@
             @if ($lesson->questions->isEmpty())
                 <x-ui.alert variant="warning">Kuis belum tersedia untuk materi ini.</x-ui.alert>
             @else
-                @auth
+                @can('submit', $lesson)
                     <x-form.errors />
                     <form method="post" action="{{ route('sign-lessons.quiz.store', $lesson) }}" class="space-y-4">
                         @csrf
@@ -151,13 +151,10 @@
                         </div>
                     </form>
                 @else
-                    <div class="rounded-xl border border-line bg-surface p-5 text-center shadow-xs space-y-3">
-                        <x-heroicon-o-lock-closed class="mx-auto size-8 text-ink-muted" aria-hidden="true" />
-                        <h3 class="text-base font-bold text-ink">Masuk untuk Mengikuti Kuis</h3>
-                        <p class="text-sm text-ink-muted">Silakan masuk ke akun Anda untuk mengerjakan kuis pemahaman dan menyimpan skor evaluasi hasil belajar.</p>
-                        <x-ui.button :href="route('login')">Masuk Sekarang</x-ui.button>
-                    </div>
-                @endauth
+                    <x-ui.alert variant="info" title="Mode baca saja">
+                        Akun admin dapat membaca materi bahasa isyarat, tetapi tidak dapat mengerjakan kuis atau menyimpan hasil belajar.
+                    </x-ui.alert>
+                @endcan
             @endif
         </section>
 

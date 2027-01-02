@@ -219,17 +219,20 @@ it('shows the admin note and lets the organizer resubmit a revised event', funct
         ->and($event->title)->toBe('Pelatihan Bahasa Isyarat Dasar');
 });
 
-it('forbids editing events that are not pending revision or not ones own', function () {
+it('forbids editing rejected events or viewing another organizers event edit page', function () {
     Storage::fake('verification');
     $organizer = User::factory()->general()->create();
-    $pending = Event::factory()->create(['organizer_id' => $organizer->id]);
+    $rejected = Event::factory()->create([
+        'organizer_id' => $organizer->id,
+        'status' => EventStatus::Rejected,
+    ]);
 
     $this->actingAs($organizer)
-        ->get(route('events.edit', $pending))
+        ->get(route('events.edit', $rejected))
         ->assertForbidden();
 
     $this->actingAs($organizer)
-        ->put(route('events.update', $pending), eventPayload())
+        ->put(route('events.update', $rejected), eventPayload())
         ->assertForbidden();
 
     $other = User::factory()->general()->create();
@@ -240,7 +243,7 @@ it('forbids editing events that are not pending revision or not ones own', funct
 
     $this->actingAs($organizer)
         ->get(route('events.edit', $revision))
-        ->assertForbidden();
+        ->assertNotFound();
 });
 
 it('requires evidence when a resubmitted event never had a file', function () {

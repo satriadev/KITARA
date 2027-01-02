@@ -11,6 +11,6 @@ readonly class ScoredJob
 {
     public function __construct(
         public Job $job,
-        public MatchResult $match,
+        public ?MatchResult $match,
     ) {}
 }

@@ -9,7 +9,12 @@
     <body {{ $attributes->merge(['class' => 'flex min-h-screen flex-col bg-surface font-sans text-ink antialiased']) }}>
         <x-a11y.skip-link />
 
-        <header x-data="dropdown" class="sticky top-0 z-40 border-b border-line bg-surface">
+        <header
+            x-data="navbar"
+            @scroll.window.passive="updateScroll()"
+            :class="scrolled ? 'border-line shadow-sm' : 'border-transparent'"
+            class="sticky top-0 z-40 border-b bg-surface transition-[border-color,box-shadow]"
+        >
             <div class="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-3 px-4">
                 <a href="{{ url('/') }}" class="flex min-h-11 shrink-0 items-center rounded-lg">
                     <x-brand.logo variant="right" alt="KITARA" class="h-10 w-auto" />
@@ -20,11 +25,11 @@
                 </nav>
 
                 <div class="flex shrink-0 items-center gap-2">
-                    @if (in_array(auth()->user()?->role->value, ['general', 'employer', 'admin'], true))
-                        <x-layout.account-menu class="hidden md:block" />
-                    @endif
-
                     <x-a11y.panel />
+
+                    @auth
+                        <x-layout.account-menu class="hidden md:block" />
+                    @endauth
 
                     @guest
                         <a
@@ -36,10 +41,6 @@
                             Masuk
                         </a>
                     @endguest
-
-                    @if (auth()->user()?->role->value === 'applicant')
-                        <x-layout.logout-button class="hidden md:block" />
-                    @endif
 
                     <button
                         type="button"
@@ -57,7 +58,7 @@
 
             <div id="mobile-nav" x-show="open" x-cloak @keydown.escape.window="close()" class="border-t border-line px-4 py-2 md:hidden">
                 <nav aria-label="Navigasi seluler" class="flex flex-col">
-                    <x-layout.nav-links :mobile="true" />
+                    <x-layout.nav-links mode="mobile" />
                 </nav>
             </div>
         </header>

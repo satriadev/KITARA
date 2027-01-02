@@ -7,6 +7,12 @@
             </p>
         </header>
 
+        @cannot('submit', \App\Models\SignLesson::class)
+            <x-ui.alert variant="info" title="Mode baca saja">
+                Akun admin dapat membaca materi bahasa isyarat, tetapi tidak dapat mengerjakan kuis atau menyimpan hasil belajar.
+            </x-ui.alert>
+        @endcannot
+
         <nav aria-label="Navigasi bagian materi pembelajaran" class="border-b border-line">
             <div class="flex gap-6 overflow-x-auto" role="tablist">
                 <x-learning.section-tab tab="lessons" :label="'Modul & kuis ('.$lessons->count().')'" />

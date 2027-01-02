@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Http\Requests\Training;
 
-use App\Enums\Role;
 use App\Models\Training;
 use Illuminate\Foundation\Http\FormRequest;
 
@@ -12,7 +11,7 @@ class MarkTrainingStepRequest extends FormRequest
 {
     public function authorize(): bool
     {
-        return $this->user()?->role === Role::Applicant;
+        return $this->user()?->can('saveProgress', Training::class) === true;
     }
 
     /**

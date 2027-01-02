@@ -29,7 +29,8 @@ it('renders the registration page with accessible landmarks and form labels', fu
         ->assertSee('x-data="passwordToggle"', false)
         ->assertSee('Tampilkan kata sandi', false)
         ->assertSee('logo_txt_right_white.svg', false)
-        ->assertSee('login_register.webp', false)
+        ->assertSee('images/view/register.webp', false)
+        ->assertSee('Mulai perjalanan menuju dunia yang setara')
         ->assertSee('Sudah punya akun? Masuk')
         ->assertDontSee('value="admin"', false);
 });
@@ -58,7 +59,7 @@ it('renders the login page and shows accessible error summary on bad credentials
         ->assertSee('Tampilkan kata sandi', false)
         ->assertSee('Lanjutkan perjalanan menuju dunia yang setara')
         ->assertSee('logo_txt_right_white.svg', false)
-        ->assertSee('login_register.webp', false)
+        ->assertSee('images/view/login.webp', false)
         ->assertSee('Belum punya akun? Daftar');
 
     $this->from(route('login'))
@@ -75,13 +76,16 @@ it('renders the login page and shows accessible error summary on bad credentials
 
 it('renders the otp verification page for authenticated unverified users', function () {
     $user = User::factory()->unverified()->create(['email' => 'pelamar@kitara.test']);
+    app()->detectEnvironment(fn (): string => 'local');
 
     $this->actingAs($user)
         ->get(route('otp.notice'))
         ->assertOk()
         ->assertSee('<h1', false)
-        ->assertSee('Verifikasi Kode OTP')
+        ->assertSee('Verifikasi kode OTP')
         ->assertSee('pelamar@kitara.test')
+        ->assertSee('Kode verifikasi dapat dilihat di')
+        ->assertSee('storage/logs/laravel.log', false)
         ->assertSee(route('otp.verify'), false)
         ->assertSee(route('otp.resend'), false);
 });

@@ -183,6 +183,9 @@ it('renders layout landmarks, language, skip link, and title', function () {
         ->toContain('<title>Beranda — KITARA</title>')
         ->toContain('href="#main-content"')
         ->toContain('<header')
+        ->toContain('x-data="navbar"')
+        ->toContain('@scroll.window.passive="updateScroll()"')
+        ->toContain("scrolled ? 'border-line shadow-sm' : 'border-transparent'")
         ->toContain('<nav aria-label="Utama"')
         ->toContain('sticky top-0 z-40')
         ->toContain('<main id="main-content"')
@@ -255,64 +258,110 @@ it('renders the logout button in red with white text and an icon', function () {
         ->toContain('Keluar');
 });
 
-it('renders an icon on every mobile nav link', function () {
-    $this->actingAs(User::factory()->applicant()->create());
+it('renders the guest navbar with feature, how-it-works, about, and login-only dropdown links', function () {
+    $this->withoutVite();
+    $html = Blade::render('<x-layout.app title="Beranda"><h1>Halo</h1></x-layout.app>');
+    $mainNav = substr($html, (int) strpos($html, '<nav aria-label="Utama"'));
+    $mainNav = substr($mainNav, 0, (int) strpos($mainNav, '</nav>'));
+    $overflow = substr($html, (int) strpos($html, 'id="nav-overflow-menu"'));
+    $overflow = substr($overflow, 0, (int) strpos($overflow, '</nav>'));
 
-    $mobile = Blade::render('<x-layout.nav-links :mobile="true" />');
-    $desktop = Blade::render('<x-layout.nav-links />');
+    expect($mainNav)
+        ->toContain('>Fitur<')
+        ->toContain('>Cara kerja<')
+        ->toContain('>Tentang<')
+        ->toContain('Lainnya')
+        ->toContain(url('/#fitur'))
+        ->toContain(url('/#cara-kerja'))
+        ->toContain(route('about'))
+        ->not->toContain('Lowongan Saya')
+        ->not->toContain('Panel Admin')
+        ->and(strpos($mainNav, 'Cara kerja'))->toBeLessThan(strpos($mainNav, 'Fitur'))
+        ->and(strpos($mainNav, 'Fitur'))->toBeLessThan(strpos($mainNav, 'Tentang'))
+        ->and(strpos($mainNav, 'Tentang'))->toBeLessThan(strpos($mainNav, 'Lainnya'))
+        ->and($overflow)
+        ->toContain('>Lowongan<')
+        ->toContain('>Acara<')
+        ->toContain('>Komunitas<')
+        ->toContain('>Pelatihan<')
+        ->toContain('>Bahasa Isyarat<')
+        ->toContain('href="'.route('login').'"')
+        ->and(substr_count($overflow, '<svg'))->toBe(5)
+        ->and(substr_count($overflow, 'href="'.route('login').'"'))->toBe(5)
+        ->and($html)
+        ->toContain('bg-brand px-3 font-bold text-on-brand')
+        ->toContain('hover:bg-brand-hover')
+        ->toContain('href="'.route('login').'"')
+        ->and(strpos($html, 'Aksesibilitas'))->toBeLessThan(strpos($html, 'bg-brand px-3'));
 
-    expect(substr_count($mobile, '<svg'))->toBeGreaterThanOrEqual(9)
+    $mobile = Blade::render('<x-layout.nav-links mode="mobile" />');
+    expect(substr_count($mobile, '<svg'))->toBe(9)
         ->and($mobile)
-        ->toContain('>Beranda<')
-        ->toContain('Komunitas')
-        ->toContain('Lamaran Saya')
+        ->toContain('Fitur')
+        ->toContain('Cara kerja')
+        ->toContain('Tentang')
+        ->toContain('Lainnya')
+        ->toContain('Lowongan')
         ->toContain('Bahasa Isyarat')
-        ->toContain('Profil')
-        ->toContain('Keluar')
-        ->and(substr_count($desktop, '<svg'))->toBeLessThan(substr_count($mobile, '<svg'));
+        ->toContain('Masuk')
+        ->not->toContain('Daftar')
+        ->not->toContain('Profil')
+        ->not->toContain('Keluar');
+
+    $this->get(route('jobs.index'))->assertRedirect(route('login'));
+    $this->get(route('trainings.index'))->assertRedirect(route('login'));
+    $this->get(route('sign-lessons.index'))->assertRedirect(route('login'));
+    $this->get(route('events.index'))->assertRedirect(route('login'));
+    $this->get(route('community.index'))->assertRedirect(route('login'));
 });
 
-it('renders the applicant navbar with primary links and a more dropdown', function () {
+it('renders the applicant navbar with three primary links and the rest in an icon dropdown', function () {
     $this->withoutVite();
 
     $this->actingAs(User::factory()->applicant()->create());
     $html = Blade::render('<x-layout.app title="Beranda"><h1>Halo</h1></x-layout.app>');
+    $mainNav = substr($html, (int) strpos($html, '<nav aria-label="Utama"'));
+    $mainNav = substr($mainNav, 0, (int) strpos($mainNav, '</nav>'));
+    $overflow = substr($html, (int) strpos($html, 'id="nav-overflow-menu"'));
+    $overflow = substr($overflow, 0, (int) strpos($overflow, '</nav>'));
 
-    expect($html)
-        ->toContain('Lihat lebih banyak')
-        ->toContain('id="nav-more-menu"')
-        ->toContain('x-data="navDropdown"')
-        ->toContain(route('events.index'))
-        ->toContain(route('jobs.index'))
-        ->toContain(route('trainings.index'))
+    expect($mainNav)
+        ->toContain('>Lowongan<')
+        ->toContain('>Acara<')
+        ->toContain('>Komunitas<')
+        ->toContain('Lainnya')
+        ->not->toContain('Lowongan Saya')
+        ->not->toContain('Panel Admin')
+        ->and(strpos($mainNav, 'Lowongan'))->toBeLessThan(strpos($mainNav, 'Acara'))
+        ->and(strpos($mainNav, 'Acara'))->toBeLessThan(strpos($mainNav, 'Komunitas'))
+        ->and(strpos($mainNav, 'Komunitas'))->toBeLessThan(strpos($mainNav, 'Lainnya'))
+        ->and($overflow)
+        ->toContain('>Lamaran Saya<')
+        ->toContain('>Pelatihan<')
+        ->toContain('>Bahasa Isyarat<')
         ->toContain(route('applications.index'))
-        ->toContain('Bahasa Isyarat')
-        ->toContain('hidden md:block')
-        ->and(strpos($html, '>Beranda<'))->toBeLessThan(strpos($html, '>Acara<'))
-        ->and(strpos($html, '>Acara<'))->toBeLessThan(strpos($html, '>Lowongan<'))
-        ->and(strpos($html, '>Lowongan<'))->toBeLessThan(strpos($html, 'x-data="navDropdown"'))
-        ->and(strpos($html, 'x-data="navDropdown"'))->toBeLessThan(strpos($html, 'Pelatihan'));
+        ->and(substr_count($overflow, '<svg'))->toBe(3)
+        ->and($html)
+        ->toContain('id="account-menu"')
+        ->toContain('aria-label="Menu pengaturan akun"')
+        ->and(strpos($html, 'aria-controls="accessibility-panel-region"'))
+        ->toBeLessThan(strpos($html, 'aria-controls="account-menu"'));
 
-    $moreMenu = substr($html, (int) strpos($html, 'id="nav-more-menu"'));
-    $moreMenu = substr($moreMenu, 0, (int) strpos($moreMenu, '</nav>'));
-    expect($moreMenu)
-        ->not->toContain('>Beranda<')
+    $mobile = Blade::render('<x-layout.nav-links mode="mobile" />');
+    expect(substr_count($mobile, '<svg'))->toBe(8)
+        ->and($mobile)
+        ->toContain('Lowongan')
+        ->toContain('Acara')
         ->toContain('Komunitas')
+        ->toContain('Lamaran Saya')
         ->toContain('Pelatihan')
+        ->toContain('Bahasa Isyarat')
         ->toContain('Profil')
-        ->and(strpos($moreMenu, 'Lamaran Saya'))->toBeLessThan(strpos($moreMenu, 'Pelatihan'))
-        ->and(strpos($moreMenu, 'Pelatihan'))->toBeLessThan(strpos($moreMenu, 'Bahasa Isyarat'))
-        ->and(strpos($moreMenu, 'Pelatihan'))->toBeLessThan(strpos($moreMenu, 'Profil'));
-
-    $this->actingAs(User::factory()->general()->create());
-    $html = Blade::render('<x-layout.app title="Beranda"><h1>Halo</h1></x-layout.app>');
-
-    expect($html)
-        ->not->toContain('Lihat lebih banyak')
-        ->not->toContain('id="nav-more-menu"');
+        ->toContain('Keluar')
+        ->not->toContain('Beranda');
 });
 
-it('renders the general navbar with four primary links and an account settings dropdown', function () {
+it('renders the volunteer navbar with events, community, learning, and the rest in a dropdown', function () {
     $this->withoutVite();
 
     $this->actingAs(User::factory()->general()->create());
@@ -320,34 +369,49 @@ it('renders the general navbar with four primary links and an account settings d
 
     $mainNav = substr($html, (int) strpos($html, '<nav aria-label="Utama"'));
     $mainNav = substr($mainNav, 0, (int) strpos($mainNav, '</nav>'));
+    $overflow = substr($html, (int) strpos($html, 'id="nav-overflow-menu"'));
+    $overflow = substr($overflow, 0, (int) strpos($overflow, '</nav>'));
 
     expect($mainNav)
-        ->toContain('>Beranda<')
-        ->toContain('>Komunitas<')
         ->toContain('>Acara<')
+        ->toContain('>Komunitas<')
+        ->toContain('>Belajar<')
+        ->toContain('Lainnya')
+        ->not->toContain('Panel Admin')
+        ->and(strpos($mainNav, '>Acara<'))->toBeLessThan(strpos($mainNav, '>Komunitas<'))
+        ->and(strpos($mainNav, '>Komunitas<'))->toBeLessThan(strpos($mainNav, '>Belajar<'))
+        ->and(strpos($mainNav, '>Belajar<'))->toBeLessThan(strpos($mainNav, 'Lainnya'))
+        ->and($overflow)
+        ->toContain('>Acara Saya<')
         ->toContain('>Bahasa Isyarat<')
-        ->not->toContain('Profil')
-        ->not->toContain('Keluar')
-        ->not->toContain('Styleguide')
-        ->not->toContain('Verifikasi OTP')
-        ->and(strpos($mainNav, '>Beranda<'))->toBeLessThan(strpos($mainNav, '>Komunitas<'))
-        ->and(strpos($mainNav, '>Komunitas<'))->toBeLessThan(strpos($mainNav, '>Acara<'))
-        ->and(strpos($mainNav, '>Acara<'))->toBeLessThan(strpos($mainNav, '>Bahasa Isyarat<'));
+        ->not->toContain('>Pelatihan<')
+        ->and(substr_count($overflow, '<svg'))->toBe(2);
 
     $accountMenu = substr($html, (int) strpos($html, 'id="account-menu"'));
     $accountMenu = substr($accountMenu, 0, (int) strpos($accountMenu, '</nav>'));
 
     expect($html)
         ->toContain('aria-label="Menu pengaturan akun"')
-        ->and(strpos($html, 'aria-label="Menu pengaturan akun"'))->toBeLessThan(strpos($html, 'aria-controls="accessibility-panel-region"'))
+        ->and(strpos($html, 'aria-controls="accessibility-panel-region"'))
+        ->toBeLessThan(strpos($html, 'aria-controls="account-menu"'))
         ->and($accountMenu)
         ->toContain('Profil')
         ->toContain('Keluar')
-        ->not->toContain('Styleguide')
-        ->and(strpos($accountMenu, 'Profil'))->toBeLessThan(strpos($accountMenu, 'Keluar'));
+        ->and(substr_count($accountMenu, '<svg'))->toBe(2);
+
+    $mobile = Blade::render('<x-layout.nav-links mode="mobile" />');
+    expect(substr_count($mobile, '<svg'))->toBe(7)
+        ->and($mobile)
+        ->toContain('Acara')
+        ->toContain('Komunitas')
+        ->toContain('Belajar')
+        ->toContain('Acara Saya')
+        ->toContain('Bahasa Isyarat')
+        ->toContain('Profil')
+        ->toContain('Keluar');
 });
 
-it('renders the employer navbar with profile and logout in the account settings dropdown', function () {
+it('renders the employer navbar with lowongan saya, community, events, and lihat lebih banyak', function () {
     $this->withoutVite();
 
     $this->actingAs(User::factory()->employer()->create());
@@ -355,35 +419,41 @@ it('renders the employer navbar with profile and logout in the account settings 
 
     $mainNav = substr($html, (int) strpos($html, '<nav aria-label="Utama"'));
     $mainNav = substr($mainNav, 0, (int) strpos($mainNav, '</nav>'));
+    $overflow = substr($html, (int) strpos($html, 'id="nav-overflow-menu"'));
+    $overflow = substr($overflow, 0, (int) strpos($overflow, '</nav>'));
 
     expect($mainNav)
-        ->toContain('>Beranda<')
+        ->toContain('>Lowongan Saya<')
         ->toContain('>Komunitas<')
         ->toContain('>Acara<')
-        ->toContain('Lowongan Saya')
-        ->not->toContain('Profil')
-        ->not->toContain('Keluar');
+        ->toContain('Lihat lebih banyak')
+        ->and(strpos($mainNav, 'Lowongan Saya'))->toBeLessThan(strpos($mainNav, 'Komunitas'))
+        ->and(strpos($mainNav, 'Komunitas'))->toBeLessThan(strpos($mainNav, 'Acara'))
+        ->and(strpos($mainNav, 'Acara'))->toBeLessThan(strpos($mainNav, 'Lihat lebih banyak'))
+        ->and($overflow)
+        ->toContain('>Lowongan<')
+        ->toContain('>Pelatihan<')
+        ->toContain('>Bahasa Isyarat<')
+        ->and(substr_count($overflow, '<svg'))->toBe(3);
 
     $accountMenu = substr($html, (int) strpos($html, 'id="account-menu"'));
     $accountMenu = substr($accountMenu, 0, (int) strpos($accountMenu, '</nav>'));
 
     expect($html)
         ->toContain('aria-label="Menu pengaturan akun"')
-        ->toContain('aria-controls="account-menu"')
         ->and($accountMenu)
         ->toContain('Profil')
         ->toContain('Keluar')
-        ->not->toContain('Styleguide')
         ->and(strpos($accountMenu, 'Profil'))->toBeLessThan(strpos($accountMenu, 'Keluar'));
 
-    $mobile = Blade::render('<x-layout.nav-links :mobile="true" />');
+    $mobile = Blade::render('<x-layout.nav-links mode="mobile" />');
     expect($mobile)
         ->toContain('Lowongan Saya')
         ->toContain('Profil')
         ->toContain('Keluar');
 });
 
-it('renders the admin navbar with panel admin link and profile and logout in the settings dropdown', function () {
+it('renders the admin navbar with panel admin, community, events, and the rest in a dropdown', function () {
     $this->withoutVite();
 
     $this->actingAs(User::factory()->admin()->create());
@@ -391,13 +461,26 @@ it('renders the admin navbar with panel admin link and profile and logout in the
 
     $mainNav = substr($html, (int) strpos($html, '<nav aria-label="Utama"'));
     $mainNav = substr($mainNav, 0, (int) strpos($mainNav, '</nav>'));
+    $overflow = substr($html, (int) strpos($html, 'id="nav-overflow-menu"'));
+    $overflow = substr($overflow, 0, (int) strpos($overflow, '</nav>'));
 
     expect($mainNav)
         ->toContain('>Panel Admin<')
+        ->toContain('>Komunitas<')
+        ->toContain('>Acara<')
+        ->toContain('Lainnya')
         ->not->toContain('>Admin<')
         ->not->toContain('Profil')
         ->not->toContain('Keluar')
-        ->not->toContain('Lowongan Saya');
+        ->not->toContain('Lowongan Saya')
+        ->and(strpos($mainNav, 'Panel Admin'))->toBeLessThan(strpos($mainNav, 'Komunitas'))
+        ->and(strpos($mainNav, 'Komunitas'))->toBeLessThan(strpos($mainNav, 'Acara'))
+        ->and(strpos($mainNav, 'Acara'))->toBeLessThan(strpos($mainNav, 'Lainnya'))
+        ->and($overflow)
+        ->toContain('>Lowongan<')
+        ->toContain('>Pelatihan<')
+        ->toContain('>Bahasa Isyarat<')
+        ->and(substr_count($overflow, '<svg'))->toBe(3);
 
     $accountMenu = substr($html, (int) strpos($html, 'id="account-menu"'));
     $accountMenu = substr($accountMenu, 0, (int) strpos($accountMenu, '</nav>'));
@@ -408,14 +491,23 @@ it('renders the admin navbar with panel admin link and profile and logout in the
         ->and($accountMenu)
         ->toContain('Profil')
         ->toContain('Keluar')
-        ->not->toContain('Styleguide')
         ->and(strpos($accountMenu, 'Profil'))->toBeLessThan(strpos($accountMenu, 'Keluar'));
 
-    $mobile = Blade::render('<x-layout.nav-links :mobile="true" />');
+    $mobile = Blade::render('<x-layout.nav-links mode="mobile" />');
     expect($mobile)
         ->toContain('Panel Admin')
         ->toContain('Profil')
         ->toContain('Keluar');
+});
+
+it('puts the OTP verification link in the dropdown for unverified users', function () {
+    $this->actingAs(User::factory()->applicant()->unverified()->create());
+
+    $mobile = Blade::render('<x-layout.nav-links mode="mobile" />');
+
+    expect($mobile)
+        ->toContain('Verifikasi OTP')
+        ->toContain(route('otp.notice'));
 });
 
 it('styles nav links with an orange underline when active and a blue underline on hover', function () {
@@ -434,55 +526,4 @@ it('styles nav links with an orange underline when active and a blue underline o
         ->toContain('hover:underline')
         ->toContain('hover:decoration-brand')
         ->toContain('hover:decoration-2');
-});
-
-it('renders the guest navbar like the applicant navbar with a login button by accessibility', function () {
-    $this->withoutVite();
-    $html = Blade::render('<x-layout.app title="Beranda"><h1>Halo</h1></x-layout.app>');
-
-    expect($html)
-        ->toContain('Lihat lebih banyak')
-        ->toContain('id="nav-more-menu"')
-        ->toContain('bg-brand px-3 font-bold text-on-brand')
-        ->toContain('hover:bg-brand-hover')
-        ->toContain('href="'.route('login').'"')
-        ->and(strpos($html, '>Beranda<'))->toBeLessThan(strpos($html, '>Acara<'))
-        ->and(strpos($html, '>Acara<'))->toBeLessThan(strpos($html, '>Lowongan<'))
-        ->and(strpos($html, '>Lowongan<'))->toBeLessThan(strpos($html, 'x-data="navDropdown"'))
-        ->and(strpos($html, 'x-data="navDropdown"'))->toBeLessThan(strpos($html, 'Lihat lebih banyak'))
-        ->and(strpos($html, 'Lihat lebih banyak'))->toBeLessThan(strpos($html, 'id="nav-more-menu"'))
-        ->and(strpos($html, 'x-data="navDropdown"'))->toBeLessThan(strpos($html, 'Pelatihan'))
-        ->and(strpos($html, 'Aksesibilitas'))->toBeLessThan(strpos($html, 'bg-brand px-3'));
-
-    $moreMenu = substr($html, (int) strpos($html, 'id="nav-more-menu"'));
-    $moreMenu = substr($moreMenu, 0, (int) strpos($moreMenu, '</nav>'));
-    expect($moreMenu)
-        ->toContain('Komunitas')
-        ->toContain('Lamaran Saya')
-        ->toContain('Pelatihan')
-        ->toContain('Bahasa Isyarat')
-        ->not->toContain('Masuk')
-        ->not->toContain('Daftar')
-        ->not->toContain('Styleguide')
-        ->not->toContain('Profil')
-        ->not->toContain('Verifikasi OTP')
-        ->and(strpos($moreMenu, 'Lamaran Saya'))->toBeLessThan(strpos($moreMenu, 'Pelatihan'))
-        ->and(strpos($moreMenu, 'Pelatihan'))->toBeLessThan(strpos($moreMenu, 'Bahasa Isyarat'))
-        ->and(substr_count($moreMenu, '<svg'))->toBeGreaterThanOrEqual(4);
-
-    $mobile = Blade::render('<x-layout.nav-links :mobile="true" />');
-    expect(substr_count($mobile, '<svg'))->toBeGreaterThanOrEqual(8)
-        ->and($mobile)
-        ->toContain('Komunitas')
-        ->toContain('Lowongan')
-        ->toContain('Pelatihan')
-        ->toContain('Masuk')
-        ->not->toContain('Daftar')
-        ->not->toContain('Profil')
-        ->not->toContain('Keluar');
-
-    $this->get(route('jobs.index'))->assertRedirect(route('login'));
-    $this->get(route('trainings.index'))->assertRedirect(route('login'));
-    $this->get(route('events.index'))->assertRedirect(route('login'));
-    $this->get(route('community.index'))->assertRedirect(route('login'));
 });

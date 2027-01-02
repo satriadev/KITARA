@@ -71,17 +71,27 @@ it('rejects a step number outside the module over HTTP', function () {
     expect(TrainingProgress::query()->count())->toBe(0);
 });
 
-it('forbids guests and non-applicants from the training pages', function () {
+it('allows verified users to read trainings while redirecting guests and blocking admin progress', function () {
     $training = Training::factory()->create();
 
     $this->get(route('trainings.index'))->assertRedirect(route('login'));
 
     $this->actingAs(User::factory()->general()->create())
         ->get(route('trainings.index'))
-        ->assertForbidden();
+        ->assertOk();
 
     $this->actingAs(User::factory()->employer()->create())
         ->get(route('trainings.show', $training))
+        ->assertOk();
+
+    $admin = User::factory()->admin()->create();
+    $this->actingAs($admin)
+        ->get(route('trainings.index'))
+        ->assertOk()
+        ->assertSee('Mode baca saja');
+
+    $this->actingAs($admin)
+        ->post(route('trainings.steps.store', $training), ['step' => 1])
         ->assertForbidden();
 });
 

@@ -10,7 +10,9 @@
             </h1>
             <p class="max-w-2xl text-base leading-relaxed text-ink-muted">
                 {{ $event
-                    ? 'Perbarui rincian acara sesuai catatan Admin, lalu kirim ulang untuk ditinjau.'
+                    ? ($event->status->value === 'revision_requested'
+                        ? 'Perbarui rincian acara sesuai catatan Admin, lalu kirim ulang untuk ditinjau.'
+                        : 'Perbarui rincian acara Anda.')
                     : 'Lengkapi rincian acara inklusif Anda. Setelah dikirim, Admin meninjau acara sebelum tayang di halaman Acara.' }}
             </p>
         </header>
@@ -38,6 +40,14 @@
                                     {{ $latestReviewNote }}
                                 </x-ui.alert>
                             @endif
+                        </div>
+                    @endif
+
+                    @if ($event?->status->value === 'approved')
+                        <div class="mb-8">
+                            <x-ui.alert variant="info" title="Acara sudah tayang">
+                                Perubahan pada waktu, lokasi, atau nomor WhatsApp akan mengirim acara ke moderasi ulang.
+                            </x-ui.alert>
                         </div>
                     @endif
 
@@ -86,7 +96,9 @@
                 <div class="flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-end">
                     <x-ui.button :href="route('events.mine')" variant="secondary">Kembali ke acara saya</x-ui.button>
                     <x-ui.button type="submit" variant="primary">
-                        {{ $event ? 'Kirim ulang untuk moderasi' : 'Kirim untuk moderasi' }}
+                        {{ $event
+                            ? ($event->status->value === 'revision_requested' ? 'Kirim ulang untuk moderasi' : 'Simpan perubahan')
+                            : 'Kirim untuk moderasi' }}
                     </x-ui.button>
                 </div>
             </form>

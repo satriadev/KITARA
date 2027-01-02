@@ -139,10 +139,9 @@
                                         <span
                                             class="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-brand text-sm font-bold text-on-brand"
                                             aria-hidden="true"
-                                        >{{ mb_strtoupper(mb_substr($participant->name, 0, 1)) }}</span>
+                                        >{{ mb_strtoupper(mb_substr($participant['name'], 0, 1)) }}</span>
                                         <div class="min-w-0 flex-1">
-                                            <span class="font-bold text-ink block truncate">{{ $participant->name }}</span>
-                                            <span class="text-xs text-ink-muted block truncate">{{ $participant->email }}</span>
+                                            <span class="font-bold text-ink block truncate">{{ $participant['name'] }}</span>
                                         </div>
                                     </li>
                                 @endforeach

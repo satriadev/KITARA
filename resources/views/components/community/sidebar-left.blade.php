@@ -5,9 +5,6 @@
                 <x-community.avatar :name="auth()->user()->name" />
                 <div class="min-w-0">
                     <p class="truncate font-bold text-ink">Halo, {{ auth()->user()->name }}!</p>
-                    <x-ui.badge variant="brand" class="mt-1">
-                        {{ auth()->user()->role->label() }}
-                    </x-ui.badge>
                 </div>
             </div>
 
@@ -33,31 +30,27 @@
                     <x-heroicon-o-calendar-days class="size-5 shrink-0 text-ink-muted group-hover:text-brand" aria-hidden="true" />
                     <span>Acara Komunitas</span>
                 </a>
-                @if (in_array(auth()->user()->role->value, ['applicant', 'general'], true))
-                    <a
-                        href="{{ route('sign-lessons.index') }}"
-                        class="group flex min-h-11 items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-bold text-ink hover:bg-brand-soft hover:text-brand"
-                    >
-                        <x-heroicon-o-hand-raised class="size-5 shrink-0 text-ink-muted group-hover:text-brand" aria-hidden="true" />
-                        <span>Belajar Isyarat (BISINDO)</span>
-                    </a>
-                @endif
-                @if (auth()->user()->role->value === 'applicant')
-                    <a
-                        href="{{ route('jobs.index') }}"
-                        class="group flex min-h-11 items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-bold text-ink hover:bg-brand-soft hover:text-brand"
-                    >
-                        <x-heroicon-o-briefcase class="size-5 shrink-0 text-ink-muted group-hover:text-brand" aria-hidden="true" />
-                        <span>Info Lowongan</span>
-                    </a>
-                    <a
-                        href="{{ route('trainings.index') }}"
-                        class="group flex min-h-11 items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-bold text-ink hover:bg-brand-soft hover:text-brand"
-                    >
-                        <x-heroicon-o-academic-cap class="size-5 shrink-0 text-ink-muted group-hover:text-brand" aria-hidden="true" />
-                        <span>Pelatihan Keahlian</span>
-                    </a>
-                @endif
+                <a
+                    href="{{ route('sign-lessons.index') }}"
+                    class="group flex min-h-11 items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-bold text-ink hover:bg-brand-soft hover:text-brand"
+                >
+                    <x-heroicon-o-hand-raised class="size-5 shrink-0 text-ink-muted group-hover:text-brand" aria-hidden="true" />
+                    <span>Belajar Isyarat (BISINDO)</span>
+                </a>
+                <a
+                    href="{{ route('jobs.index') }}"
+                    class="group flex min-h-11 items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-bold text-ink hover:bg-brand-soft hover:text-brand"
+                >
+                    <x-heroicon-o-briefcase class="size-5 shrink-0 text-ink-muted group-hover:text-brand" aria-hidden="true" />
+                    <span>Info Lowongan</span>
+                </a>
+                <a
+                    href="{{ route('trainings.index') }}"
+                    class="group flex min-h-11 items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-bold text-ink hover:bg-brand-soft hover:text-brand"
+                >
+                    <x-heroicon-o-academic-cap class="size-5 shrink-0 text-ink-muted group-hover:text-brand" aria-hidden="true" />
+                    <span>Pelatihan Keahlian</span>
+                </a>
             </nav>
 
             <div class="border-t border-line pt-3">

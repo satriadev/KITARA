@@ -5,7 +5,7 @@ Monolit Laravel 13 (MVC berlapis service). Dokumen ini dimuat otomatis oleh agen
 ## 1. Alur permintaan
 
 ```
-Browser -> routes/{domain}.php -> Middleware (auth, otp.verified, role)
+Browser -> routes/{domain}.php -> Middleware (auth, otp.verified, can:)
         -> FormRequest (validasi) -> Controller (tipis)
         -> Service (logika bisnis) -> Model/Eloquent (relasi, scope) -> MySQL
         -> View Blade + Components (HTML semantik) -> Browser (Alpine.js, TTS)
@@ -115,18 +115,24 @@ Spesifikasi tes-nya ada di `docs/specs/MatchingServiceTest.php.stub` (salin ke `
 Aturan: semua foreign key bertipe `constrained()` dengan `cascadeOnDelete` yang disengaja; `AppServiceProvider::boot()` memanggil
 `Model::preventLazyLoading(! app()->isProduction())` agar N+1 ketahuan sejak dini.
 
-## 6. Matriks otorisasi
+## 6. Matriks otorisasi (Model Campuran)
+
+Rujukan prinsip: `docs/MODEL-OTORISASI-CAMPURAN.md` dan `docs/AUTHORIZATION-IMPLEMENTATION.md`. Daftar rute publik satu sumber berada di `config/authz.php`. Semua rute fitur umum wajib `auth` + `otp.verified` dan memakai `->can(...)` / Policy (tanpa `role:` pada rute baca dan tanpa `Gate::before`).
 
 | Aksi | applicant | general | employer | admin |
 |---|:-:|:-:|:-:|:-:|
-| Lihat & melamar lowongan | ✔ | | | |
-| Buat/kelola lowongan sendiri | | | ✔ | |
-| Moderasi lowongan/acara/laporan | | | | ✔ |
-| Pelatihan | ✔ | | | |
-| Bahasa isyarat & kuis | ✔ | ✔ | | |
-| Komunitas (post, komentar, lapor) | ✔ | ✔ | ✔ | ✔ |
-| Buat acara | | ✔ | | |
-| Daftar ke acara | ✔ | ✔ | ✔ | |
+| Baca halaman umum (lowongan terbuka, pelatihan, bahasa isyarat, komunitas, acara `approved`) | ✔ | ✔ | ✔ | ✔ |
+| Melamar lowongan & lihat riwayat lamaran sendiri | ✔ | | | |
+| Rekomendasi & persentase kecocokan lowongan | ✔ | | | |
+| Buat/kelola lowongan sendiri & lihat pelamar | | | ✔ | |
+| Moderasi lowongan/acara/laporan & panel `/admin/*` (`can:access-admin`) | | | | ✔ |
+| Bukti pendukung acara (`EventPolicy::viewEvidence`) | | | | ✔ |
+| Tandai progres pelatihan & kirim kuis bahasa isyarat | ✔ | ✔ | ✔ | |
+| Komunitas (post, komentar, lapor; hapus milik sendiri) | ✔ | ✔ | ✔ | ✔ |
+| Buat & kelola acara sendiri (lihat daftar nama peserta) | | ✔ | | |
+| Daftar/batal ke acara `approved` | ✔ | ✔ | ✔ | ✔ |
+
+Respons penolakan: tamu → login, belum OTP → OTP, objek milik orang lain lewat ID → **404** (`Response::denyAsNotFound()`), aksi terlarang bagi peran atau panel admin non-admin → **403**.
 
 ## 7. Frontend
 

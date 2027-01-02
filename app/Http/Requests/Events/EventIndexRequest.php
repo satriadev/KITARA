@@ -4,10 +4,16 @@ declare(strict_types=1);
 
 namespace App\Http\Requests\Events;
 
+use App\Models\Event;
 use Illuminate\Foundation\Http\FormRequest;
 
 final class EventIndexRequest extends FormRequest
 {
+    public function authorize(): bool
+    {
+        return $this->user()?->can('viewAny', Event::class) === true;
+    }
+
     /**
      * @return array<string, mixed>
      */

@@ -1,4 +1,4 @@
-<x-home.section
+<x-layout.section
     id="masalah"
     :heading="__('home.problem.heading')"
     :intro="__('home.problem.lead')"
@@ -16,4 +16,4 @@
             </li>
         @endforeach
     </ul>
-</x-home.section>
+</x-layout.section>

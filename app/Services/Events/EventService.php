@@ -19,34 +19,69 @@ use InvalidArgumentException;
 class EventService
 {
     public function __construct(
-        private EvidenceStorageService $evidence,
+        private EventPayloadService $payload,
     ) {}
 
     public function create(User $organizer, EventData $data, ?UploadedFile $evidenceFile = null): Event
     {
         return Event::create([
-            ...$this->attributes($data),
+            ...$this->payload->attributes($data),
             'organizer_id' => $organizer->id,
-            'evidence_path' => $this->storedEvidencePath($data, $evidenceFile),
+            'evidence_path' => $this->payload->storedEvidencePath($data, $evidenceFile),
             'status' => EventStatus::Pending,
         ]);
     }
 
     public function update(Event $event, EventData $data, ?UploadedFile $evidenceFile = null): Event
     {
-        if ($event->status !== EventStatus::RevisionRequested) {
-            throw new InvalidArgumentException('Hanya acara yang diminta direvisi yang dapat dikirim ulang.');
-        }
+        $this->ensureEditable($event);
 
-        // Resubmitting sends the event back to moderation (status
-        // pending) so the public listing only shows reviewed changes.
         $event->fill([
-            ...$this->attributes($data),
-            'evidence_path' => $this->updatedEvidencePath($event, $data, $evidenceFile),
-            'status' => EventStatus::Pending,
+            ...$this->payload->attributes($data),
+            'evidence_path' => $this->payload->updatedEvidencePath($event, $data, $evidenceFile),
+            'status' => $this->updatedStatus($event, $data),
         ])->save();
 
         return $event;
+    }
+
+    private function ensureEditable(Event $event): void
+    {
+        if (! in_array($event->status, [
+            EventStatus::Pending,
+            EventStatus::Approved,
+            EventStatus::RevisionRequested,
+        ], true)) {
+            throw new InvalidArgumentException('Acara berstatus ini tidak dapat diubah.');
+        }
+    }
+
+    /**
+     * Editing an approved event keeps it approved unless a critical field
+     * changes; those changes require moderation again (rule 3.8).
+     */
+    private function updatedStatus(Event $event, EventData $data): EventStatus
+    {
+        if ($event->status !== EventStatus::Approved) {
+            return EventStatus::Pending;
+        }
+
+        return $this->changesCriticalFields($event, $data)
+            ? EventStatus::Pending
+            : EventStatus::Approved;
+    }
+
+    private function changesCriticalFields(Event $event, EventData $data): bool
+    {
+        if (! $event->starts_at->equalTo($data->details->startsAt)) {
+            return true;
+        }
+
+        if ($event->location !== $data->details->location) {
+            return true;
+        }
+
+        return $event->whatsapp_number !== $data->contact->whatsappNumber;
     }
 
     public function join(User $user, Event $event): void
@@ -113,7 +148,7 @@ class EventService
      * Data for the event detail page. The participant list is only
      * loaded for the organizer, matching EventPolicy::viewParticipants.
      *
-     * @return array{event: Event, participants: Collection<int, User>, joined: bool, canJoin: bool, isOrganizer: bool}
+     * @return array{event: Event, participants: Collection<int, array{name: string}>, joined: bool, canJoin: bool, isOrganizer: bool, coordinates: array{lat: float, lng: float}|null}
      */
     public function detailFor(User $viewer, Event $event): array
     {
@@ -122,12 +157,26 @@ class EventService
 
         return [
             'event' => $event,
-            'participants' => $isOrganizer ? $event->participants()->get() : new Collection,
+            'participants' => $isOrganizer ? $this->participantNames($event) : new Collection,
             'joined' => $event->participants()->whereKey($viewer->id)->exists(),
             'canJoin' => $viewer->can('join', $event),
             'isOrganizer' => $isOrganizer,
             'coordinates' => $event->coordinates(),
         ];
+    }
+
+    /**
+     * Only display names are exposed to the organizer (rule 3.4).
+     *
+     * @return Collection<int, array{name: string}>
+     */
+    private function participantNames(Event $event): Collection
+    {
+        return $event->participants()
+            ->orderBy('users.name')
+            ->get(['users.id', 'users.name'])
+            ->map(fn (User $participant): array => ['name' => $participant->name])
+            ->values();
     }
 
     /**
@@ -170,60 +219,5 @@ class EventService
             'selectedNeedTypes' => $event?->needs['types'] ?? [],
             'latestReviewNote' => $event?->reviews()->latest()->first()?->note,
         ];
-    }
-
-    /**
-     * @return array<string, mixed>
-     */
-    private function attributes(EventData $data): array
-    {
-        return [
-            'title' => $data->details->title,
-            'description' => $data->details->description,
-            'starts_at' => $data->details->startsAt,
-            'location' => $data->details->location,
-            'is_online' => $data->details->isOnline,
-            'needs' => [
-                'types' => $data->needs->types,
-                'notes' => $data->needs->notes,
-            ],
-            'fund_plan' => $data->needs->fundPlan,
-            'organizer_name' => $data->contact->organizerName,
-            'city' => $data->contact->city,
-            'whatsapp_number' => $data->contact->whatsappNumber,
-            'contact_consent' => $data->contact->contactConsent,
-            'evidence_type' => $data->evidence->type,
-            'evidence_url' => $data->evidence->type === EvidenceType::SocialLink
-                ? $data->evidence->url
-                : null,
-        ];
-    }
-
-    private function updatedEvidencePath(Event $event, EventData $data, ?UploadedFile $evidenceFile): ?string
-    {
-        if ($evidenceFile !== null) {
-            return $this->evidence->replace($event, $evidenceFile);
-        }
-
-        if ($data->evidence->type === EvidenceType::SocialLink) {
-            $this->evidence->deletePath($event->evidence_path);
-
-            return null;
-        }
-
-        return $event->evidence_path;
-    }
-
-    private function storedEvidencePath(EventData $data, ?UploadedFile $evidenceFile): ?string
-    {
-        if ($data->evidence->type === EvidenceType::SocialLink) {
-            return null;
-        }
-
-        if ($evidenceFile === null) {
-            throw new InvalidArgumentException('Bukti pendukung wajib diunggah.');
-        }
-
-        return $this->evidence->store($evidenceFile);
     }
 }

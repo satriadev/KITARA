@@ -37,6 +37,9 @@
             </div>
         </div>
 
-        <x-auth.panel />
+        <x-auth.panel
+            illustration="images/view/login.webp"
+            illustration-alt="Ilustrasi untuk halaman masuk KITARA"
+        />
     </section>
 </x-layout.app>

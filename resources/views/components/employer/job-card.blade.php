@@ -75,7 +75,7 @@
                 <x-heroicon-o-users class="size-5 shrink-0" aria-hidden="true" />
                 <span>Lihat Pelamar</span>
             </x-ui.button>
-            @if ($job->status !== JobStatus::Closed)
+            @can('update', $job)
                 <x-ui.button
                     :href="route('employer.jobs.edit', $job)"
                     :variant="$job->status === JobStatus::Rejected ? 'primary' : 'secondary'"
@@ -83,10 +83,10 @@
                     <x-heroicon-o-pencil-square class="size-5 shrink-0" aria-hidden="true" />
                     <span>Ubah</span>
                 </x-ui.button>
-            @endif
+            @endcan
         </div>
 
-        @if ($job->status !== JobStatus::Closed)
+        @can('close', $job)
             <form method="post" action="{{ route('employer.jobs.close', $job) }}">
                 @csrf
                 <x-ui.button type="submit" variant="danger-ghost">
@@ -94,6 +94,6 @@
                     <span>Tutup Lowongan</span>
                 </x-ui.button>
             </form>
-        @endif
+        @endcan
     </div>
 </article>

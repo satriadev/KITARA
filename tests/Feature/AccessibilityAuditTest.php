@@ -44,13 +44,13 @@ it('renders Indonesian dates on the job detail', function () {
     $employer = User::factory()->employer()->create();
     $job = Job::factory()->approved()->create([
         'employer_id' => $employer->id,
-        'deadline_at' => '2026-12-25',
+        'deadline_at' => '2027-12-25',
     ]);
 
     $this->actingAs($applicant)
         ->get(route('jobs.show', $job))
         ->assertOk()
-        ->assertSee('25 Des 2026');
+        ->assertSee('25 Des 2027');
 });
 
 it('labels the login and interview practice fields', function () {
@@ -177,9 +177,10 @@ it('keeps admin queues labelled and offers the accessibility panel', function ()
         ->assertSee('aria-label="Abaikan laporan konten:', false);
 });
 
-it('keeps a visible focus style in the stylesheet', function () {
+it('keeps a visible focus style and smooth scrolling in the stylesheet', function () {
     $css = (string) file_get_contents(resource_path('css/app.css'));
 
     expect($css)->toContain(':focus-visible')
-        ->and($css)->toContain('outline: 3px solid');
+        ->and($css)->toContain('outline: 3px solid')
+        ->and($css)->toContain('scroll-behavior: smooth');
 });

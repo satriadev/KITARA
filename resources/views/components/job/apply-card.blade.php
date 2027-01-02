@@ -1,5 +1,6 @@
 @props([
     'scoredJob',
+    'isApplicant' => false,
 ])
 <aside aria-labelledby="apply-heading" class="overflow-hidden rounded-xl border border-line bg-surface shadow-sm lg:sticky lg:top-24">
     <div class="h-1.5 w-full bg-linear-to-r from-brand to-accent" aria-hidden="true"></div>
@@ -7,14 +8,18 @@
     <div class="space-y-4 p-5 md:p-6">
         <div class="flex flex-wrap items-center justify-between gap-2">
             <h2 id="apply-heading" class="text-xl font-bold text-ink">Lamar Pekerjaan Ini</h2>
-            <x-job.match-badge :percentage="$scoredJob->match->percentage" />
+            @if ($scoredJob->match !== null)
+                <span class="shrink-0">
+                    <x-job.match-badge :percentage="$scoredJob->match->percentage" />
+                </span>
+            @endif
         </div>
 
         <p class="text-sm text-ink-muted">
             Kirim lamaran Anda untuk <span class="font-bold text-ink">{{ $scoredJob->job->title }}</span>.
         </p>
 
-        @if (auth()->user()?->role->value === 'applicant')
+        @if ($isApplicant)
             <form method="post" action="{{ route('jobs.apply', $scoredJob->job) }}" class="space-y-4">
                 @csrf
 
@@ -65,9 +70,9 @@
                 <span>Lamaran diproses secara aman &amp; inklusif oleh {{ $scoredJob->job->employer->name }}.</span>
             </p>
         @else
-            <p class="rounded-lg border border-line bg-surface-alt p-3 text-sm text-ink-muted">
-                Fitur pengiriman lamaran langsung hanya tersedia untuk akun Pelamar.
-            </p>
+            <x-ui.alert variant="info">
+                Hanya akun pelamar yang dapat melamar.
+            </x-ui.alert>
         @endif
     </div>
 </aside>

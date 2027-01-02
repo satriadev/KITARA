@@ -9,6 +9,12 @@
             </p>
         </div>
 
+        @cannot('saveProgress', \App\Models\Training::class)
+            <x-ui.alert variant="info" title="Mode baca saja">
+                Akun admin dapat membaca modul pelatihan, tetapi tidak dapat menandai langkah atau menyimpan progres belajar.
+            </x-ui.alert>
+        @endcannot
+
         <section aria-labelledby="trainings-list-heading" class="space-y-5">
             <div class="flex items-center justify-between">
                 <h2 id="trainings-list-heading" class="text-xl font-bold text-ink">

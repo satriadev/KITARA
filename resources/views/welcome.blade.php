@@ -6,7 +6,7 @@
     <x-home.hero />
 
     <x-home.problem />
-    <x-home.section
+    <x-layout.section
         id="cara-kerja"
         :heading="__('home.steps.heading')"
         :intro="__('home.steps.intro')"
@@ -25,8 +25,8 @@
                 />
             @endforeach
         </ol>
-    </x-home.section>
-    <x-home.section
+    </x-layout.section>
+    <x-layout.section
         id="fitur"
         :heading="__('home.features.heading')"
         :intro="__('home.features.intro')"
@@ -39,8 +39,8 @@
                 />
             @endforeach
         </ul>
-    </x-home.section>
-    <x-home.section
+    </x-layout.section>
+    <x-layout.section
         id="aksesibilitas"
         :heading="__('home.accessibility.heading')"
         :intro="__('home.accessibility.intro')"
@@ -93,8 +93,8 @@
                 </div>
             </div>
         </div>
-    </x-home.section>
-    <x-home.section id="peran" :heading="__('home.roles.heading')">
+    </x-layout.section>
+    <x-layout.section id="peran" :heading="__('home.roles.heading')">
         <ul class="mt-8 grid gap-6 md:grid-cols-3">
             @foreach (__('home.roles.items') as $role)
                 <li>
@@ -107,8 +107,8 @@
                 </li>
             @endforeach
         </ul>
-    </x-home.section>
-    <x-home.section id="kepercayaan" :heading="__('home.trust.heading')" variant="alt">
+    </x-layout.section>
+    <x-layout.section id="kepercayaan" :heading="__('home.trust.heading')" variant="alt">
         <ul class="mt-8 grid gap-6 md:grid-cols-3">
             @foreach (__('home.trust.items') as $item)
                 <li class="flex items-start gap-3">
@@ -117,8 +117,8 @@
                 </li>
             @endforeach
         </ul>
-    </x-home.section>
-    <x-home.section id="mulai" :heading="__('home.cta.heading')" variant="brand">
+    </x-layout.section>
+    <x-layout.section id="mulai" :heading="__('home.cta.heading')" variant="brand">
         <div class="mt-6 flex flex-wrap gap-3">
             @guest
                 <x-ui.button :href="route('register')" size="lg" variant="accent">
@@ -135,5 +135,5 @@
                 </x-ui.button>
             @endauth
         </div>
-    </x-home.section>
+    </x-layout.section>
 </x-layout.app>

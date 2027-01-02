@@ -14,43 +14,61 @@
                 &middot; {{ $scoredJob->job->work_type->label() }}
             </p>
         </div>
-        <x-job.match-badge :percentage="$scoredJob->match->percentage" />
+        @if ($scoredJob->match !== null)
+            <x-job.match-badge :percentage="$scoredJob->match->percentage" />
+        @endif
     </div>
 
-    <div class="flex flex-wrap items-start gap-x-6 gap-y-3">
-        <section aria-labelledby="matched-skills-{{ $scoredJob->job->id }}" class="flex flex-wrap items-center gap-2">
-            <h3 id="matched-skills-{{ $scoredJob->job->id }}" class="text-sm font-bold text-ink">
-                Keahlian cocok:
-            </h3>
-            <ul class="flex flex-wrap gap-2">
-                @foreach ($scoredJob->job->skills as $skill)
-                    @if (in_array($skill->id, $scoredJob->match->matchedSkillIds, true))
-                        <li><x-ui.badge>{{ $skill->name }}</x-ui.badge></li>
-                    @endif
-                @endforeach
-            </ul>
-            @if ($scoredJob->match->matchedSkillIds === [])
-                <p class="text-sm text-ink-muted">Belum ada keahlian yang cocok.</p>
-            @endif
-        </section>
-
-        <section aria-labelledby="missing-skills-{{ $scoredJob->job->id }}" class="flex flex-wrap items-center gap-2">
-            <h3 id="missing-skills-{{ $scoredJob->job->id }}" class="text-sm font-bold text-ink">
-                Kekurangan:
-            </h3>
-            @if ($scoredJob->match->missingSkillIds === [])
-                <p class="text-sm text-ink-muted">Semua syarat terpenuhi.</p>
-            @else
+    @if ($scoredJob->match !== null)
+        <div class="flex flex-wrap items-start gap-x-6 gap-y-3">
+            <section aria-labelledby="matched-skills-{{ $scoredJob->job->id }}" class="flex flex-wrap items-center gap-2">
+                <h3 id="matched-skills-{{ $scoredJob->job->id }}" class="text-sm font-bold text-ink">
+                    Keahlian cocok:
+                </h3>
                 <ul class="flex flex-wrap gap-2">
                     @foreach ($scoredJob->job->skills as $skill)
-                        @if (in_array($skill->id, $scoredJob->match->missingSkillIds, true))
-                            <li><x-ui.badge variant="neutral">{{ $skill->name }}</x-ui.badge></li>
+                        @if (in_array($skill->id, $scoredJob->match->matchedSkillIds, true))
+                            <li><x-ui.badge>{{ $skill->name }}</x-ui.badge></li>
                         @endif
                     @endforeach
                 </ul>
-            @endif
+                @if ($scoredJob->match->matchedSkillIds === [])
+                    <p class="text-sm text-ink-muted">Belum ada keahlian yang cocok.</p>
+                @endif
+            </section>
+
+            <section aria-labelledby="missing-skills-{{ $scoredJob->job->id }}" class="flex flex-wrap items-center gap-2">
+                <h3 id="missing-skills-{{ $scoredJob->job->id }}" class="text-sm font-bold text-ink">
+                    Kekurangan:
+                </h3>
+                @if ($scoredJob->match->missingSkillIds === [])
+                    <p class="text-sm text-ink-muted">Semua syarat terpenuhi.</p>
+                @else
+                    <ul class="flex flex-wrap gap-2">
+                        @foreach ($scoredJob->job->skills as $skill)
+                            @if (in_array($skill->id, $scoredJob->match->missingSkillIds, true))
+                                <li><x-ui.badge variant="neutral">{{ $skill->name }}</x-ui.badge></li>
+                            @endif
+                        @endforeach
+                    </ul>
+                @endif
+            </section>
+        </div>
+    @elseif ($scoredJob->job->skills->isNotEmpty())
+        <section aria-labelledby="required-skills-{{ $scoredJob->job->id }}" class="space-y-2">
+            <h3 id="required-skills-{{ $scoredJob->job->id }}" class="text-sm font-bold text-ink">Keahlian yang dibutuhkan:</h3>
+            <ul class="flex flex-wrap gap-2">
+                @foreach ($scoredJob->job->skills as $skill)
+                    <li>
+                        <x-ui.badge variant="neutral">
+                            {{ $skill->name }}
+                            <span class="font-normal">({{ $skill->pivot->type === 'required' ? 'wajib' : 'pelengkap' }})</span>
+                        </x-ui.badge>
+                    </li>
+                @endforeach
+            </ul>
         </section>
-    </div>
+    @endif
 
     @if ($scoredJob->job->accommodations->isNotEmpty())
         <ul class="flex flex-wrap gap-2" aria-label="Akomodasi yang disediakan">

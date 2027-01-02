@@ -9,7 +9,6 @@
                 <div class="min-w-0">
                     <div class="flex flex-wrap items-center gap-2">
                         <h2 class="break-words font-bold text-ink">{{ $post->user->name }}</h2>
-                        <x-ui.badge variant="brand">{{ $post->user->role->label() }}</x-ui.badge>
                     </div>
                     <time datetime="{{ $post->created_at->toIso8601String() }}" class="mt-0.5 flex items-center gap-1 text-xs text-ink-muted">
                         <x-heroicon-o-clock class="size-3.5 shrink-0" aria-hidden="true" />

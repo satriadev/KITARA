@@ -4,6 +4,7 @@
     'workTypes',
     'skillOptions',
     'accommodationOptions',
+    'isApplicant' => true,
 ])
 <form
     method="get"
@@ -53,6 +54,7 @@
                     :work-types="$workTypes"
                     :skill-options="$skillOptions"
                     :accommodation-options="$accommodationOptions"
+                    :is-applicant="$isApplicant"
                     id-prefix="menu"
                 />
             </div>

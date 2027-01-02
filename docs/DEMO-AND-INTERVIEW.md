@@ -13,12 +13,12 @@ Aturan penting dari Technical Meeting: gagal menjelaskan kode bernilai 0, finali
 | 3:00 | Dari keahlian yang kurang, buka saran pelatihan, tandai satu langkah selesai | F3 |
 | 3:45 | Aktifkan kontras tinggi dan teks besar, operasikan dengan keyboard, tekan Bacakan | F6 |
 | 4:45 | Lamar lowongan, tampilkan riwayat status | F2 |
-| 5:15 | Pindah akun employer: lihat pelamar terurut kecocokan | F2 |
-| 5:45 | Akun admin: setujui lowongan dan acara, tindak satu laporan | F7 |
+| 5:15 | Pindah akun employer: buka lowongan (tanpa kecocokan) dan lihat pelamar terurut kecocokan (kontak muncul setelah Wawancara/Diterima) | F2 |
+| 5:45 | Akun admin: setujui lowongan dan acara, tindak satu laporan; tunjukkan mode baca saja pelatihan/kuis | F7 |
 | 6:45 | (Jika selesai) bahasa isyarat + kuis; Komunitas dan acara + tombol WhatsApp | F4, F5 |
 | 7:30 | Tunjukkan `composer check` hijau dan struktur kode (30 detik) | Clean Code |
 
-Persiapan: `migrate:fresh --seed` sebelum tampil, dua peramban/profil (pelamar & admin), koneksi cadangan, `MAIL_MAILER=log` dan terminal siap menampilkan OTP.
+Persiapan: `migrate:fresh --seed` sebelum tampil, dua peramban/profil (pelamar & admin; satu akun mana pun sudah bisa menjelajahi halaman baca umum), koneksi cadangan, `MAIL_MAILER=log` dan terminal siap menampilkan OTP.
 
 ## 2. Bank pertanyaan bedah kode (jawab dengan kata sendiri)
 
@@ -26,7 +26,7 @@ Persiapan: `migrate:fresh --seed` sebelum tampil, dua peramban/profil (pelamar &
 1. Jelaskan alur sebuah request dari rute sampai tampilan. Di mana validasi dan otorisasi terjadi?
 2. Mengapa logika kecocokan ada di `MatchingService`, bukan di controller atau model?
 3. Mengapa `MatchingService` dibuat murni tanpa akses database? Apa untungnya untuk tes?
-4. Apa bedanya Policy dan middleware peran? Kapan memakai masing-masing?
+4. Bagaimana Model Otorisasi Campuran memakai Policy dan Gate `access-admin` tanpa `Gate::before` dan tanpa middleware `role:` pada rute baca?
 5. Bagaimana Anda mencegah N+1 query?
 
 **Data dan state**

@@ -22,13 +22,13 @@ class RegistrationService
             throw new InvalidArgumentException('Public registration cannot create an admin user.');
         }
 
-        $user = User::create([
-            'name' => $data->name,
-            'email' => $data->email,
-            'password' => Hash::make($data->password),
-            'role' => $data->role,
-            'disability_type' => $data->role === Role::Applicant ? $data->disabilityType : null,
-        ]);
+        $user = new User;
+        $user->name = $data->name;
+        $user->email = $data->email;
+        $user->password = Hash::make($data->password);
+        $user->role = $data->role;
+        $user->disability_type = $data->role === Role::Applicant ? $data->disabilityType : null;
+        $user->save();
 
         $this->otpService->issue($user);
 

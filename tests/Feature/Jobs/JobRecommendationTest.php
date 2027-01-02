@@ -290,19 +290,31 @@ it('shows matched, missing skills, accommodations, and filters over HTTP', funct
         ->assertSee('Akomodasi yang Disediakan');
 });
 
-it('forbids pending job detail and non-applicant roles', function () {
+it('hides pending job detail from non-owners and shows approved jobs to employers without match data', function () {
     $employer = User::factory()->employer()->create();
     $applicant = User::factory()->applicant()->create();
     $pending = Job::factory()->create([
         'employer_id' => $employer->id,
         'status' => JobStatus::Pending,
     ]);
+    $approved = Job::factory()->approved()->create([
+        'employer_id' => $employer->id,
+        'title' => 'Staf Arsip Terbuka',
+    ]);
 
     $this->actingAs($applicant)
         ->get(route('jobs.show', $pending))
-        ->assertForbidden();
+        ->assertNotFound();
 
     $this->actingAs($employer)
         ->get(route('jobs.index'))
-        ->assertForbidden();
+        ->assertOk()
+        ->assertSee('Staf Arsip Terbuka')
+        ->assertDontSee('Kecocokan');
+
+    $this->actingAs($employer)
+        ->get(route('jobs.show', $approved))
+        ->assertOk()
+        ->assertSee('Hanya akun pelamar yang dapat melamar.')
+        ->assertDontSee('Kecocokan');
 });

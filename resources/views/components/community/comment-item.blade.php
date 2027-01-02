@@ -8,7 +8,6 @@
         <div class="flex flex-wrap items-start justify-between gap-2">
             <div class="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm">
                 <span class="break-words font-bold text-ink">{{ $comment->user->name }}</span>
-                <x-ui.badge variant="brand">{{ $comment->user->role->label() }}</x-ui.badge>
                 <time datetime="{{ $comment->created_at->toIso8601String() }}" class="flex items-center gap-1 text-xs text-ink-muted">
                     <x-heroicon-o-clock class="size-3.5 shrink-0" aria-hidden="true" />
                     {{ $comment->created_at->translatedFormat('d M Y, H:i') }}

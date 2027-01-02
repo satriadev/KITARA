@@ -1,9 +1,13 @@
 <x-layout.app title="Lowongan">
     <section aria-labelledby="jobs-heading" class="space-y-6">
         <header>
-            <h1 id="jobs-heading" class="text-3xl font-bold text-ink">Lowongan untuk Anda</h1>
+            <h1 id="jobs-heading" class="text-3xl font-bold text-ink">
+                {{ $isApplicant ? 'Lowongan untuk Anda' : 'Lowongan Kerja Inklusif' }}
+            </h1>
             <p class="mt-2 text-ink-muted">
-                Temukan pekerjaan yang sesuai dengan keahlian dan kebutuhan akomodasi Anda.
+                {{ $isApplicant
+                    ? 'Temukan pekerjaan yang sesuai dengan keahlian dan kebutuhan akomodasi Anda.'
+                    : 'Jelajahi lowongan kerja inklusif terbaru yang telah disetujui.' }}
             </p>
         </header>
 
@@ -14,6 +18,7 @@
                 :work-types="$workTypes"
                 :skill-options="$skillOptions"
                 :accommodation-options="$accommodationOptions"
+                :is-applicant="$isApplicant"
                 class="lg:col-span-3"
             />
 
@@ -25,27 +30,32 @@
                         :work-types="$workTypes"
                         :skill-options="$skillOptions"
                         :accommodation-options="$accommodationOptions"
+                        :is-applicant="$isApplicant"
                     />
                 </x-ui.card>
 
                 <p role="status" class="rounded-lg border border-line bg-surface-alt px-4 py-3 text-sm text-ink">
                     Menampilkan {{ $scoredJobs->firstItem() ?? 0 }}–{{ $scoredJobs->lastItem() ?? 0 }}
                     dari {{ $scoredJobs->total() }} lowongan kerja inklusif.
-                    Rekomendasi diurutkan berdasarkan kecocokan keahlian.
+                    {{ $isApplicant ? 'Rekomendasi diurutkan berdasarkan kecocokan keahlian.' : 'Lowongan diurutkan dari yang terbaru.' }}
                 </p>
 
                 @forelse ($scoredJobs as $scoredJob)
                     <x-job.card :scored-job="$scoredJob" />
                 @empty
-                    @if (! $hasChecklist)
+                    @if ($isApplicant && ! $hasChecklist)
                         <x-ui.empty-state title="Checklist keahlian belum diisi">
                             Lengkapi profil dan pilih keahlian agar lowongan dapat dihitung kecocokannya.
                             <x-slot:action>
                                 <x-ui.button :href="route('profile.edit')" variant="primary">Lengkapi Checklist</x-ui.button>
                             </x-slot:action>
                         </x-ui.empty-state>
-                    @else
+                    @elseif ($isApplicant)
                         <x-ui.empty-state title="Tidak ada lowongan yang cocok">
+                            Coba ubah kata kunci, tipe kerja, atau akomodasi pada filter.
+                        </x-ui.empty-state>
+                    @else
+                        <x-ui.empty-state title="Tidak ada lowongan yang sesuai">
                             Coba ubah kata kunci, tipe kerja, atau akomodasi pada filter.
                         </x-ui.empty-state>
                     @endif

@@ -95,6 +95,10 @@
             </div>
         </div>
 
-        <x-auth.panel />
+        <x-auth.panel
+            heading="Mulai perjalanan menuju dunia yang setara"
+            illustration="images/view/register.webp"
+            illustration-alt="Ilustrasi untuk halaman pendaftaran akun KITARA"
+        />
     </section>
 </x-layout.app>

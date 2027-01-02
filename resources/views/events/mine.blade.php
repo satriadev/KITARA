@@ -45,9 +45,11 @@
                         <x-heroicon-o-users class="size-5" aria-hidden="true" />
                         Lihat Pendaftar
                     </x-ui.button>
-                    @if ($event->status->value === 'revision_requested')
-                        <x-ui.button :href="route('events.edit', $event)" variant="primary">Ubah dan Kirim Ulang</x-ui.button>
-                    @endif
+                    @can('update', $event)
+                        <x-ui.button :href="route('events.edit', $event)" variant="primary">
+                            {{ $event->status->value === 'revision_requested' ? 'Ubah dan Kirim Ulang' : 'Ubah Acara' }}
+                        </x-ui.button>
+                    @endcan
                 </div>
             </x-ui.card>
         @empty
