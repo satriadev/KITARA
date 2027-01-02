@@ -6,6 +6,7 @@ namespace Database\Seeders;
 
 use App\Enums\DisabilityType;
 use App\Enums\Role;
+use App\Models\Skill;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 
@@ -16,50 +17,52 @@ class DemoUserSeeder extends Seeder
      */
     public function run(): void
     {
-        $users = [
-            [
-                'email' => 'admin@kitara.test',
-                'name' => 'Admin KITARA',
-                'role' => Role::Admin,
-                'disability_type' => null,
-            ],
-            [
-                'email' => 'employer@kitara.test',
-                'name' => 'PT Sinar Inklusif',
-                'role' => Role::Employer,
-                'disability_type' => null,
-            ],
-            [
-                'email' => 'applicant.deaf@kitara.test',
-                'name' => 'Rina Kartika',
-                'role' => Role::Applicant,
-                'disability_type' => DisabilityType::Deaf,
-            ],
-            [
-                'email' => 'applicant.physical@kitara.test',
-                'name' => 'Budi Santoso',
-                'role' => Role::Applicant,
-                'disability_type' => DisabilityType::Physical,
-            ],
-            [
-                'email' => 'volunteer@kitara.test',
-                'name' => 'Dewi Relawan',
-                'role' => Role::General,
-                'disability_type' => null,
-            ],
-        ];
+        /** @var list<array{email: string, name: string, role: Role, disability_type: ?DisabilityType, phone: string, bio: string, skills: list<string>}> $accounts */
+        $accounts = require database_path('seeders/data/demo_users.php');
+        $skillIds = Skill::query()->pluck('id', 'name');
 
-        foreach ($users as $user) {
-            User::query()->updateOrCreate(
-                ['email' => $user['email']],
-                [
-                    'name' => $user['name'],
-                    'password' => 'password',
-                    'role' => $user['role'],
-                    'disability_type' => $user['disability_type'],
-                    'email_verified_at' => now(),
-                ],
-            );
+        foreach ($accounts as $account) {
+            $user = $this->upsertUser($account);
+            $this->syncApplicantSkills($user, $account['skills'], $skillIds->all());
         }
+    }
+
+    /**
+     * @param  array{email: string, name: string, role: Role, disability_type: ?DisabilityType, phone: string, bio: string, skills: list<string>}  $account
+     */
+    private function upsertUser(array $account): User
+    {
+        return User::query()->updateOrCreate(
+            ['email' => $account['email']],
+            [
+                'name' => $account['name'],
+                'password' => 'password',
+                'role' => $account['role'],
+                'disability_type' => $account['disability_type'],
+                'phone' => $account['phone'],
+                'bio' => $account['bio'],
+                'email_verified_at' => now(),
+            ],
+        );
+    }
+
+    /**
+     * @param  list<string>  $skillNames
+     * @param  array<string, int>  $skillIdsByName
+     */
+    private function syncApplicantSkills(User $user, array $skillNames, array $skillIdsByName): void
+    {
+        if ($skillNames === []) {
+            return;
+        }
+
+        $ids = [];
+        foreach ($skillNames as $name) {
+            if (isset($skillIdsByName[$name])) {
+                $ids[] = $skillIdsByName[$name];
+            }
+        }
+
+        $user->skills()->sync($ids);
     }
 }

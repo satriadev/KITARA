@@ -20,8 +20,10 @@ class DatabaseSeeder extends Seeder
             AccommodationSeeder::class,
             DemoUserSeeder::class,
             JobSeeder::class,
-            CommunityDemoSeeder::class,
+            ApplicationSeeder::class,
             EventSeeder::class,
+            CommunityDemoSeeder::class,
+            DemoActivitySeeder::class,
         ]);
     }
 }

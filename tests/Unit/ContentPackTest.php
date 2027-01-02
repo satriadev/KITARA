@@ -77,13 +77,12 @@ it('has community demo posts, events, and reports pointing at real targets', fun
         $comments += count($post['comments']);
     }
 
-    expect($demo['extra_users'])->toHaveCount(2)
-        ->and($demo['posts'])->toHaveCount(6)
-        ->and($comments)->toBe(7)
+    expect($demo['posts'])->toHaveCount(12)
+        ->and($comments)->toBe(18)
         ->and(array_column($demo['events'], 'status'))
-        ->toBe(['approved', 'pending', 'revision_requested'])
-        ->and($demo['events'][0]['participants'])->toHaveCount(3)
-        ->and($demo['reports'])->toHaveCount(2);
+        ->toBe(['approved', 'approved', 'pending', 'pending', 'revision_requested', 'rejected', 'finished'])
+        ->and($demo['events'][0]['participants'])->toHaveCount(5)
+        ->and($demo['reports'])->toHaveCount(5);
 });
 
 it('keeps demo event contacts fictional and report targets valid', function () {
@@ -97,7 +96,7 @@ it('keeps demo event contacts fictional and report targets valid', function () {
     }
 
     foreach ($demo['reports'] as $report) {
-        expect($report['status'])->toBe('open')
+        expect($report['status'])->toBeIn(['open', 'actioned', 'dismissed'])
             ->and($report['target']['post_index'])
             ->toBeLessThan(count($demo['posts']));
     }

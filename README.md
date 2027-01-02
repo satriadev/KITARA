@@ -6,16 +6,6 @@ serta menyediakan pembelajaran bahasa isyarat, komunitas, dan acara inklusif yan
 
 Fitur mencakup F1 (akun + OTP), F2 (lowongan dan lamaran), F3 (pelatihan dan analisis kesenjangan keahlian),
 F4 (bahasa isyarat), F5 (komunitas dan acara), F6 (aksesibilitas), dan F7 (moderasi serta dashboard admin).
-Rencana dan status backlog tersedia di `docs/TASKS.md`.
-
-Dokumen rujukan:
-
-- [Arsitektur](docs/ARCHITECTURE.md)
-- [PRD](docs/PRD.md)
-- [Daftar tugas](docs/TASKS.md)
-- [Laporan audit](docs/AUDIT.md)
-- [Panduan demo dan wawancara](docs/DEMO-AND-INTERVIEW.md)
-
 ## Persyaratan
 
 | Kebutuhan | Versi |
@@ -51,15 +41,20 @@ baru tertulis di `storage/logs/laravel.log`.
 
 ## Akun demo
 
-Semua akun memakai kata sandi `password` dan sudah terverifikasi OTP.
+Semua akun memakai kata sandi `password`, sudah terverifikasi OTP, serta dilengkapi nomor telepon dan bio (tiga akun pelamar juga sudah memiliki checklist keahlian tercentang).
 
-| Email | Peran |
-|---|---|
-| `admin@kitara.test` | admin |
-| `employer@kitara.test` | employer |
-| `applicant.deaf@kitara.test` | applicant (deaf) |
-| `applicant.physical@kitara.test` | applicant (physical) |
-| `volunteer@kitara.test` | general |
+| Email | Peran | Nama |
+|---|---|---|
+| `rina@kitara.test` | applicant (deaf) | Rina Kartika |
+| `budi@kitara.test` | applicant (physical) | Budi Santoso |
+| `sari@kitara.test` | applicant (speech_impaired) | Sari Wulandari |
+| `hr@kitara.test` | employer | PT Sinar Inklusif |
+| `hr2@kitara.test` | employer | CV Karya Mandiri |
+| `hr3@kitara.test` | employer | Ruang Kopi Setara |
+| `dewi@kitara.test` | general | Dewi Lestari |
+| `ayu@kitara.test` | general | Ayu Pratama |
+| `spam@kitara.test` | general | Raka Wijaya |
+| `admin@kitara.test` | admin | Admin KITARA |
 
 ## Perintah
 
@@ -111,21 +106,22 @@ nesting ≤ 3, Larastan level 6 tanpa baseline, duplikasi JSCPD < 5%, dan tes ar
   dengan pesan cadangan bila peramban tidak mendukung.
 - Skip-link, landmark semantik, satu `h1` per halaman, label pada semua bidang,
   fokus terlihat, target sentuh minimum 44 px, dan mode kontras tinggi.
-- Detail dan angka audit: [docs/AUDIT.md](docs/AUDIT.md).
 
 ## Status mutu akhir
 
 | Alat | Hasil |
 |---|---|
-| Pest | 302 tes, 1.782 assertion |
+| Pest | 386 tes, 3.355 assertion |
 | Larastan | Level 6 tanpa baseline |
 | PHPMD | Bersih |
-| JSCPD | 4,79% duplikasi baris, di bawah ambang 5% |
+| JSCPD | 3,47% duplikasi total, di bawah ambang 5% |
 | ESLint | Bersih |
 | Vite | Build produksi berhasil |
 
+Lisensi repositori adalah **All rights reserved**: hak cipta tetap milik peserta/Tim Banzaii.
+
 CI menjalankan gerbang `composer check`, ESLint, dan build Vite pada matriks PHP 8.3 dan 8.5.
-Bukti audit aksesibilitas dan performa tersedia di [docs/AUDIT.md](docs/AUDIT.md).
+Bukti performa dan aksesibilitas dicatat pada status mutu akhir dan dokumentasi pengujian.
 
 ## Hook pre-commit
 

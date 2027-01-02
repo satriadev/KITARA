@@ -185,17 +185,15 @@ class EventSeeder extends Seeder
      */
     public function run(): void
     {
-        $organizer = User::query()->where('email', 'volunteer@kitara.test')->first()
-            ?? User::factory()->general()->create(['email' => 'volunteer@kitara.test', 'name' => 'Dewi Relawan']);
-
-        Event::query()
-            ->where('title', 'Webinar Nasional: Menembus Batas Karier Remote Global untuk Talenta Difabel')
-            ->update(['title' => 'Seminar Nasional: Menembus Batas Karier Remote Global untuk Talenta Difabel']);
+        $organizer = User::query()->where('email', 'dewi@kitara.test')->first()
+            ?? User::factory()->general()->create(['email' => 'dewi@kitara.test', 'name' => 'Dewi Lestari']);
 
         $participants = User::query()->whereIn('email', [
-            'applicant.deaf@kitara.test',
-            'applicant.physical@kitara.test',
-            'employer@kitara.test',
+            'rina@kitara.test',
+            'budi@kitara.test',
+            'sari@kitara.test',
+            'hr@kitara.test',
+            'ayu@kitara.test',
         ])->get();
 
         foreach (self::DEMO_EVENTS as $data) {

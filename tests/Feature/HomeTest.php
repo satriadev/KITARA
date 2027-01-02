@@ -142,3 +142,46 @@ it('exposes accessibility controls and speech demo on the home page', function (
         ->assertSee('data-speak-target="home-sample-text"', false)
         ->assertSee('Bacakan');
 });
+
+it('renders role cards with icons and points without register buttons', function () {
+    $html = (string) $this->get('/')->assertOk()->getContent();
+
+    preg_match('/<section[^>]*id="peran"[^>]*>.*?<\/section>/s', $html, $matches);
+    $section = $matches[0] ?? '';
+
+    expect($section)->not->toBe('')
+        ->toContain('Untuk siapa KITARA?')
+        ->toContain(__('home.roles.intro'))
+        ->not->toContain('href="'.route('register').'"');
+
+    foreach (__('home.roles.items') as $role) {
+        expect($section)
+            ->toContain($role['title'])
+            ->toContain($role['description']);
+
+        foreach ($role['points'] as $point) {
+            expect($section)->toContain($point);
+        }
+    }
+
+    expect(substr_count($section, '<svg'))->toBeGreaterThanOrEqual(3);
+});
+
+it('renders the centered bottom cta section with supporting points', function () {
+    $html = (string) $this->get('/')->assertOk()->getContent();
+
+    preg_match('/<section[^>]*id="mulai"[^>]*>.*?<\/section>/s', $html, $matches);
+    $section = $matches[0] ?? '';
+
+    expect($section)
+        ->toContain('data-surface="brand"')
+        ->toContain('text-center')
+        ->toContain(__('home.cta.heading'))
+        ->toContain(__('home.cta.description'))
+        ->toContain(__('home.cta.primary'))
+        ->toContain(__('home.cta.secondary'));
+
+    foreach (__('home.cta.points') as $point) {
+        expect($section)->toContain($point);
+    }
+});
