@@ -121,5 +121,5 @@ unggah video buatan pengguna, notifikasi push.
 
 ## 6. Akun demo (seeder)
 
-Semua kata sandi: `password`.
-`admin@kitara.test` (admin) · `employer@kitara.test` · `applicant.deaf@kitara.test` · `applicant.physical@kitara.test` · `volunteer@kitara.test` (general).
+Semua kata sandi: `password` (semua akun sudah dilengkapi profil dan pelamar memiliki keahlian awal).
+`admin@kitara.test` (admin) · `hr@kitara.test` · `hr2@kitara.test` · `hr3@kitara.test` (employer) · `rina@kitara.test` · `budi@kitara.test` · `sari@kitara.test` (applicant) · `dewi@kitara.test` · `ayu@kitara.test` · `spam@kitara.test` (general).

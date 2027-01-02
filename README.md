@@ -51,15 +51,20 @@ baru tertulis di `storage/logs/laravel.log`.
 
 ## Akun demo
 
-Semua akun memakai kata sandi `password` dan sudah terverifikasi OTP.
+Semua akun memakai kata sandi `password`, sudah terverifikasi OTP, serta dilengkapi nomor telepon dan bio (tiga akun pelamar juga sudah memiliki checklist keahlian tercentang).
 
-| Email | Peran |
-|---|---|
-| `admin@kitara.test` | admin |
-| `employer@kitara.test` | employer |
-| `applicant.deaf@kitara.test` | applicant (deaf) |
-| `applicant.physical@kitara.test` | applicant (physical) |
-| `volunteer@kitara.test` | general |
+| Email | Peran | Nama |
+|---|---|---|
+| `rina@kitara.test` | applicant (deaf) | Rina Kartika |
+| `budi@kitara.test` | applicant (physical) | Budi Santoso |
+| `sari@kitara.test` | applicant (speech_impaired) | Sari Wulandari |
+| `hr@kitara.test` | employer | PT Sinar Inklusif |
+| `hr2@kitara.test` | employer | CV Karya Mandiri |
+| `hr3@kitara.test` | employer | Ruang Kopi Setara |
+| `dewi@kitara.test` | general | Dewi Lestari |
+| `ayu@kitara.test` | general | Ayu Pratama |
+| `spam@kitara.test` | general | Raka Wijaya |
+| `admin@kitara.test` | admin | Admin KITARA |
 
 ## Perintah
 

@@ -5,7 +5,7 @@ Berisi data siap pakai untuk seeder. Data dipisah dari logika (berkas `return [.
 | Berkas | Isi |
 |---|---|
 | `database/seeders/data/sign_lessons.php` | **C-02**: 7 materi bahasa isyarat (level 1: 3, level 2: 2, level 3: 2), transkrip, dan 31 soal kuis |
-| `database/seeders/data/community_demo.php` | **C-03**: 2 akun tambahan, 6 postingan (5 wajar + 1 spam contoh), 7 komentar, 3 acara, 3 pendaftaran peserta, 2 laporan konten |
+| `database/seeders/data/community_demo.php` | **C-03**: 12 postingan (10 wajar + 2 bermasalah), 18 komentar, 7 acara (melengkapi 7 acara di `EventSeeder`), dan 5 laporan konten (3 `open`, 1 `actioned`, 1 `dismissed`) |
 | `docs/content/sign-lessons-preview.md` | Pratinjau materi dan kuis untuk dibaca dan ditinjau manusia |
 | `docs/content/media-visuals-plan.md` | Rencana media: kriteria verifikasi video (Bagian A, belum ada yang lolos), spesifikasi visual isyarat (Bagian B), dan spesifikasi visual pelatihan (Bagian C). Visual situasi 1.a, 6.a, 7.a sudah dibuat di `public/images/sign-lessons/` dan terpasang pada materi 1, 6, 7; spesifikasi bentuk tangan menunggu guru Tuli |
 | `docs/content/community-demo-preview.md` | Pratinjau data demo Komunitas dan acara |
@@ -80,12 +80,12 @@ Semua nama, organisasi, nomor, dan tautan **fiktif**. Nomor WhatsApp berformat `
 
 ### Akun yang dibutuhkan
 
-Selain lima akun di `docs/PRD.md` bagian 6, data ini memakai dua akun tambahan (dibuat dari kunci `extra_users`):
+Semua akun demo (termasuk pemberi kerja, pelamar, dan komunitas) dikelola terpusat oleh `DemoUserSeeder` dari `database/seeders/data/demo_users.php`:
 
 | Email | Peran | Fungsi |
 |---|---|---|
-| `volunteer2@kitara.test` | `general` | Penyelenggara acara kedua |
-| `spam.demo@kitara.test` | `general` | Pembuat konten bermasalah untuk demo moderasi |
+| `ayu@kitara.test` | `general` | Penyelenggara acara kedua |
+| `spam@kitara.test` | `general` | Raka Wijaya — pembuat konten bermasalah untuk demo moderasi |
 
 ### Isi dan skenario demo
 
