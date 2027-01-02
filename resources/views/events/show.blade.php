@@ -75,34 +75,34 @@
 
             {{-- Quick Highlights Grid --}}
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-2">
-                <div class="flex items-start gap-3 rounded-xl border border-orange-500 bg-surface p-3.5">
-                    <x-heroicon-o-calendar class="size-5 text-orange-700 shrink-0 mt-0.5" aria-hidden="true" />
+                <div class="flex items-start gap-3 rounded-xl border border-line/70 bg-neutral-50/50 p-3.5 dark:bg-neutral-800/30">
+                    <x-heroicon-o-calendar class="size-5 text-brand shrink-0 mt-0.5" aria-hidden="true" />
                     <div>
-                        <span class="block text-xs font-semibold text-orange-800">Waktu Pelaksanaan</span>
+                        <span class="block text-xs font-semibold text-ink-muted">Waktu Pelaksanaan</span>
                         <span class="text-sm font-bold text-ink">{{ $event->starts_at->translatedFormat('d M Y, H:i') }} WIB</span>
                     </div>
                 </div>
 
-                <div class="flex items-start gap-3 rounded-xl border border-orange-500 bg-surface p-3.5">
-                    <x-heroicon-o-map-pin class="size-5 text-orange-700 shrink-0 mt-0.5" aria-hidden="true" />
+                <div class="flex items-start gap-3 rounded-xl border border-line/70 bg-neutral-50/50 p-3.5 dark:bg-neutral-800/30">
+                    <x-heroicon-o-map-pin class="size-5 text-brand shrink-0 mt-0.5" aria-hidden="true" />
                     <div>
-                        <span class="block text-xs font-semibold text-orange-800">Lokasi / Format</span>
+                        <span class="block text-xs font-semibold text-ink-muted">Lokasi / Format</span>
                         <span class="text-sm font-bold text-ink">{{ $event->is_online ? 'Daring (Online)' : $event->city }}</span>
                     </div>
                 </div>
 
-                <div class="flex items-start gap-3 rounded-xl border border-orange-500 bg-surface p-3.5">
-                    <x-heroicon-o-users class="size-5 text-orange-700 shrink-0 mt-0.5" aria-hidden="true" />
+                <div class="flex items-start gap-3 rounded-xl border border-line/70 bg-neutral-50/50 p-3.5 dark:bg-neutral-800/30">
+                    <x-heroicon-o-users class="size-5 text-brand shrink-0 mt-0.5" aria-hidden="true" />
                     <div>
-                        <span class="block text-xs font-semibold text-orange-800">Jumlah Peserta</span>
+                        <span class="block text-xs font-semibold text-ink-muted">Jumlah Peserta</span>
                         <span class="text-sm font-bold text-ink">{{ $event->participants_count }} Peserta</span>
                     </div>
                 </div>
 
-                <div class="flex items-start gap-3 rounded-xl border border-orange-500 bg-surface p-3.5">
-                    <x-heroicon-o-user-group class="size-5 text-orange-700 shrink-0 mt-0.5" aria-hidden="true" />
+                <div class="flex items-start gap-3 rounded-xl border border-line/70 bg-neutral-50/50 p-3.5 dark:bg-neutral-800/30">
+                    <x-heroicon-o-user-group class="size-5 text-brand shrink-0 mt-0.5" aria-hidden="true" />
                     <div>
-                        <span class="block text-xs font-semibold text-orange-800">Penyelenggara</span>
+                        <span class="block text-xs font-semibold text-ink-muted">Penyelenggara</span>
                         <span class="text-sm font-bold text-ink truncate max-w-[140px] block" title="{{ $event->organizer_name }}">
                             {{ $event->organizer_name }}
                         </span>
@@ -191,7 +191,7 @@
                         </div>
                     @else
                         {{-- Venue Information Details --}}
-                        <div class="rounded-xl border border-brand bg-surface p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div class="rounded-xl border border-line/80 bg-neutral-50/60 p-4 dark:bg-neutral-800/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                             <div class="space-y-1">
                                 <div class="flex items-center gap-2">
                                     <span class="text-xs font-bold uppercase tracking-wider text-brand">Tempat / Venue</span>
@@ -270,7 +270,7 @@
                         <p class="text-ink leading-relaxed">{{ $event->needs['notes'] }}</p>
 
                         @if ($event->fund_plan)
-                            <div class="rounded-xl border border-orange-500 bg-surface p-4 text-ink space-y-1">
+                            <div class="rounded-xl border border-line/80 bg-neutral-50/70 p-4 dark:bg-neutral-800/40 text-ink space-y-1">
                                 <span class="font-bold text-sm text-ink block">Rencana penggunaan dana:</span>
                                 <p class="text-sm leading-relaxed text-ink">{{ $event->fund_plan }}</p>
                             </div>
